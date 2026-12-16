@@ -1,17 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import InsiderCTA from '../components/InsiderCTA.astro';
+import Hero from '../components/Hero.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
 ---
 <Base>
-  <InsiderCTA variant="top" />
-  <main>
+  <Hero />
+  <main class="home-posts site-width">
     <div class="post-grid">
       {posts.map((post) => (
         <a class="post-card" href={`/${post.id}/`}>
-          <img src={post.data.image} alt={post.data.title} loading="lazy" />
+          <img src={post.data.image} alt={post.data.title} />
           <h2>{post.data.title}</h2>
           <p>{post.data.description}</p>
         </a>

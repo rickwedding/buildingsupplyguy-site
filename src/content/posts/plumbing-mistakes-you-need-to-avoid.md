@@ -4,7 +4,7 @@ description: "Whether you're a homeowner tackling DIY repairs or just trying to 
 date: 2025-09-27
 category: "Pro Tips"
 words: 604
-image: "/images/plumbing-mistakes.jpg"
+image: "/post-plumbing.png"
 ---
 
 Whether you’re a homeowner tackling DIY repairs or just trying to maintain your plumbing system, some mistakes can lead to costly damage, water waste, and major headaches. Here are six critical plumbing mistakes you absolutely need to avoid.

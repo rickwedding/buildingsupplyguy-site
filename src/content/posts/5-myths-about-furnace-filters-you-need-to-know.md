@@ -4,7 +4,7 @@ description: "Your furnace filter is one of the hardest-working components in yo
 date: 2025-10-11
 category: "Pro Tips"
 words: 1311
-image: "/images/furnace-filters.jpg"
+image: "/post-furnace.png"
 ---
 
 Your furnace filter is one of the hardest-working components in your home, yet it’s probably the most misunderstood. Believing the wrong information about furnace filters can cost you hundreds of dollars in wasted energy, lead to expensive repairs, and compromise your indoor air quality. Let’s bust five common myths that might be costing you money and comfort right now.

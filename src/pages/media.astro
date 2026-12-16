@@ -2,17 +2,15 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base>
-  <main class="page">
-    <h2>Check out the podcast? Subscribe today!</h2>
-    <iframe
-      class="embed"
-      height="315"
-      src="https://share.transistor.fm/e/the-building-supply-guy-podcast/playlist/dark"
-      title="The Building Supply Guy Podcast"
-      loading="lazy"
-      style="border-radius: 6px;"
-    ></iframe>
-    <h2>Check us out on Youtube (Coming Soon)</h2>
-    <figure><img src="/bsg-media.png" alt="" /></figure>
+  <main class="inner-page imported-content">
+<h2>Check out the podcast? Subscribe today!</h2>
+
+<p></p>
+
+<p><iframe src="https://share.transistor.fm/e/the-building-supply-guy-podcast/playlist/dark" title="Embedded media" loading="lazy" allowfullscreen></iframe></p>
+
+<h2>Check us out on Youtube (Coming Soon)</h2>
+
+<figure><img fetchpriority="high" decoding="async" width="1024" height="576" src="/bsg-media.png" alt=""></figure>
   </main>
 </Base>

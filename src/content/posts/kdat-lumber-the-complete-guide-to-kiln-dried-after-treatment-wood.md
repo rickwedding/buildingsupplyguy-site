@@ -4,7 +4,7 @@ description: "When it comes to building decks, fences, and outdoor structures, c
 date: 2025-09-21
 category: "Decks and Outdoor Living"
 words: 1750
-image: "/images/kdat-lumber.jpg"
+image: "/post-kdat.png"
 ---
 
 When it comes to building decks, fences, and outdoor structures, choosing the right lumber can make all the difference between a project that lasts and one that warps, twists, and requires constant callbacks. That’s where KDAT (Kiln Dried After Treatment) lumber comes in—a game-changing innovation in treated wood that’s revolutionizing the construction industry.
@@ -17,7 +17,9 @@ This seemingly simple extra step addresses one of the biggest headaches in const
 
 Northern Crossarm Company has perfected this process since 1922, combining nearly a century of expertise with state-of-the-art kiln technology. Using controlled temperatures and carefully stacked lumber to ensure even airflow between each board, they achieve uniform drying that produces consistently superior results.
 
-<figure class="video-embed"><iframe src="https://www.youtube.com/embed/iNr3G6TCg7w" title="About Northern Crossarm Company" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></figure>
+<figure><div>
+<iframe src="https://www.youtube.com/embed/iNr3G6TCg7w?feature=oembed" title="Embedded media" loading="lazy" allowfullscreen></iframe>
+</div></figure>
 
 ## The KDAT Advantage: Six Key Benefits
 

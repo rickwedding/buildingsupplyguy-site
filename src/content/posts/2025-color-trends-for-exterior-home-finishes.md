@@ -4,7 +4,7 @@ description: "As 2025 is nearing the end, homeowners are embracing a fresh palet
 date: 2025-08-31
 category: "Exterior Finishes"
 words: 1087
-image: "/images/color-trends.jpg"
+image: "/post-colors.png"
 ---
 
 As 2025 is nearing the end, homeowners are embracing a fresh palette of exterior colors that balance timeless appeal with contemporary style. This year’s trends reflect a shift toward warmth, nature-inspired hues, and surprisingly bold accents that enhance curb appeal while maintaining long-term value.

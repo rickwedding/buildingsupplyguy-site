@@ -4,7 +4,7 @@ description: "Your home's electrical system works quietly behind the walls, keep
 date: 2025-10-04
 category: "Pro Tips"
 words: 970
-image: "/images/electrical-safety-checks.jpg"
+image: "/post-electrical.png"
 ---
 
 Your home’s electrical system works quietly behind the walls, keeping your lights on and devices running. But like any critical system, it needs regular attention to stay safe and functional. Electrical fires account for thousands of home fires each year, many of which could be prevented with simple annual safety checks.

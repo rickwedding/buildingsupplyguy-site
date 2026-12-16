@@ -15,7 +15,7 @@ Front matter:
     description: "Excerpt shown on the home page"
     date: 2026-12-20
     category: "Pro Tips"   # or "Decks and Outdoor Living" / "Exterior Finishes"
-    image: "/images/my-post.jpg"   # put the image in public/images/
+    image: "/post-my-post.png"   # put the image in public/
     ---
 
 Word count and read time are worked out automatically. The post appears on the

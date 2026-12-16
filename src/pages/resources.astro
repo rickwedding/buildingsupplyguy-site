@@ -5,7 +5,7 @@ import { getPosts, CATEGORIES } from '../lib/posts';
 const posts = await getPosts();
 ---
 <Base>
-  <main class="page resources">
+  <main class="inner-page resources-content">
     {CATEGORIES.map((cat) => {
       const list = posts.filter((p) => p.data.category === cat);
       return list.length > 0 && (

@@ -4,7 +4,7 @@ description: "When it comes to creating the perfect outdoor living area, choosin
 date: 2025-09-14
 category: "Decks and Outdoor Living"
 words: 645
-image: "/images/eclipse-decking.jpg"
+image: "/post-eclipse.png"
 ---
 
 When it comes to creating the perfect outdoor living area, choosing the right decking material can make all the difference. Eva-Last’s Eclipse decking line offers a compelling solution for homeowners and builders seeking durability, beauty, and sustainability in one innovative product.
@@ -25,7 +25,7 @@ One of Eclipse’s most impressive features is its GFR (glass fiber reinforced) 
 
 Eclipse features four-sided capping technology, meaning every surface of the board is protected by a fade, scratch, and stain-resistant layer. This comprehensive protection ensures your deck maintains its beautiful appearance even in high-traffic areas or harsh weather conditions. Whether it’s scorching sun, driving rain, or the occasional dropped grill tool, Eclipse’s protective cap has you covered.
 
-<figure><img src="/eclipse-board.jpg" alt="" loading="lazy" /></figure>
+<figure><img decoding="async" width="1024" height="559" src="/eclipse-board.jpg" alt=""></figure>
 
 ## Practical Benefits for Real Life
 
