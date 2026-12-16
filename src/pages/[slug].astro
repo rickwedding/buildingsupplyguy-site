@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import InsiderCTA from '../components/InsiderCTA.astro';
+import { render } from 'astro:content';
+import { getPosts, wordCount, readMinutes, shortDate, type Post } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const words = wordCount(post);
+---
+<Base
+  title={`${post.data.title} - Building Supply Guy - with Rick Wedding`}
+  description={post.data.description}
+  image={post.data.image}
+>
+  <InsiderCTA variant="top" />
+  <main class="post">
+    <h1 class="post__title">{post.data.title}</h1>
+    <div class="post__meta">
+      <span>
+        By Rick Wedding · <strong>Updated:</strong> {shortDate(post.data.date)} · {words.toLocaleString('en-US')} words · {readMinutes(words)} min read
+      </span>
+      <a href="/resources/">{post.data.category}</a>
+    </div>
+    <article class="post__body">
+      <Content />
+    </article>
+    <div class="author-box">
+      <strong>Rick Wedding</strong>
+      <p>Rick Wedding is the founder of Building Supply Guy and has been in the building materials industry since 1987. His mission is to make selecting products and services for your home less complicated.</p>
+    </div>
+    <InsiderCTA variant="bottom" />
+  </main>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, CATEGORIES } from '../lib/posts';
+
+const posts = await getPosts();
+---
+<Base>
+  <main class="page resources">
+    {CATEGORIES.map((cat) => {
+      const list = posts.filter((p) => p.data.category === cat);
+      return list.length > 0 && (
+        <section>
+          <h2>{cat}</h2>
+          <ul>
+            {list.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}
+          </ul>
+        </section>
+      );
+    })}
+  </main>
+</Base>

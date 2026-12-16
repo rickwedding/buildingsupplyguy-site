@@ -1,0 +1,10 @@
+---
+// Layout for simple Markdown pages (Terms, Disclaimers, Privacy Policy).
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter?.metaTitle}>
+  <main class="page">
+    <slot />
+  </main>
+</Base>
