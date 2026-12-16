@@ -7,15 +7,54 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /** Extra structured data (JSON-LD) for this page */
+  jsonLd?: Record<string, unknown>;
+  /** Keep this page out of search results */
+  noindex?: boolean;
 }
 
 const {
   title = 'Building Supply Guy | Home Improvement, Less Complicated',
-  description = 'Practical home improvement advice, product guidance and outdoor living ideas with Rick Wedding.',
+  description = 'Practical home improvement advice and product guidance for Greater Cincinnati homeowners from Rick Wedding, the Building Supply Guy.',
   image = '/rick-wedding.png',
+  jsonLd,
+  noindex = false,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const site = Astro.site!.toString().replace(/\/$/, '');
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      url: `${site}/`,
+      name: 'Building Supply Guy',
+      description: 'Home Improvement, Less Complicated',
+      publisher: { '@id': `${site}/#org` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${site}/#org`,
+      name: 'Building Supply Guy',
+      url: `${site}/`,
+      logo: `${site}/bsg-logo.png`,
+      founder: { '@id': `${site}/#rick` },
+      areaServed: 'Greater Cincinnati',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site}/#rick`,
+      name: 'Rick Wedding',
+      url: `${site}/about`,
+      image: `${site}/rick-wedding.png`,
+      jobTitle: 'Founder, Building Supply Guy',
+      knowsAbout: ['Building materials', 'Home improvement', 'Decking', 'Outdoor living'],
+    },
+  ],
+};
+
+const canonical = new URL(Astro.url.pathname.replace(/(\.html|\/index)$/, '').replace(/\/$/, '') || '/', Astro.site);
 const ogImage = new URL(image, Astro.site);
 ---
 <!doctype html>
@@ -25,7 +64,7 @@ const ogImage = new URL(image, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Building Supply Guy" />
     <meta property="og:title" content={title} />
@@ -35,6 +74,8 @@ const ogImage = new URL(image, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="antialiased">
     <Header />

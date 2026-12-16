@@ -10,7 +10,7 @@ const posts = await getPosts();
   <main class="home-posts site-width">
     <div class="post-grid">
       {posts.map((post) => (
-        <a class="post-card" href={`/${post.id}/`}>
+        <a class="post-card" href={`/${post.id}`}>
           <img src={post.data.image} alt={post.data.title} />
           <h2>{post.data.title}</h2>
           <p>{post.data.description}</p>

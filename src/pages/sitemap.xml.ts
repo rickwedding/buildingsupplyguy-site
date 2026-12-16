@@ -7,7 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
   const base = (site?.toString() ?? 'https://buildingsupplyguy.com/').replace(/\/$/, '');
   const posts = await getPosts();
   const urls = [
-    ...PAGES.map((p) => `${base}/${p}`.replace(/\/$/, '') || base),
+    ...PAGES.map((p) => p ? `${base}/${p}` : `${base}/`),
     ...posts.map((p) => `${base}/${p.id}`),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
