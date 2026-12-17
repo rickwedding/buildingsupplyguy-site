@@ -4,7 +4,7 @@ description: "Your home's electrical system works quietly behind the walls, keep
 date: 2025-10-04
 category: "Pro Tips"
 words: 970
-image: "/post-electrical.png"
+image: "/feature-electrical.jpg"
 ---
 
 Your home’s electrical system works quietly behind the walls, keeping your lights on and devices running. But like any critical system, it needs regular attention to stay safe and functional. Electrical fires account for thousands of home fires each year, many of which could be prevented with simple annual safety checks.
@@ -16,6 +16,8 @@ Whether you’re a new homeowner or have lived in your house for decades, these 
 Ground Fault Circuit Interrupter (GFCI) outlets are your first line of defense against electrical shock, especially in areas exposed to moisture like bathrooms, kitchens, and outdoor spaces. These outlets detect electrical imbalances and shut off power within milliseconds.
 
 Press the “TEST” button on each GFCI outlet—the “RESET” button should pop out, cutting power to the outlet. Then press “RESET” to restore power. If the outlet doesn’t trip when tested or won’t reset, it needs replacement. This simple test takes seconds but could save a life.
+
+<figure class="bsg-fig"><img src="/illustrations/gfci-locations.svg" alt="Cutaway house marking GFCI outlets in the bathroom, laundry, kitchen, garage, unfinished basement and outside, with steps to test one: press TEST and the power goes off, press RESET and it comes back on" width="900" height="600" loading="lazy"><figcaption>Newer homes have GFCI protection in these spots. Older homes may not, and adding it is one of the cheapest safety upgrades there is.</figcaption></figure>
 
 ## 2. Inspect All Visible Electrical Cords
 
@@ -59,6 +61,32 @@ Modern homes use significantly more electricity than they did even a decade ago.
 
 Take inventory of your electrical usage. Do circuit breakers trip frequently? Do lights dim when major appliances start? These are signs your system is overloaded. Consider having an electrician perform a load calculation to determine if your panel needs upgrading or circuits need rebalancing.
 
+## Your annual electrical scorecard
+
+Walk the house with your phone and tick off each check as it passes. Then answer the warning-sign questions honestly. Your checks stay saved on this device, so you can finish later.
+
+<div class="bsg-tool bsg-check" id="bsg-elec">
+<h4>Annual electrical safety scorecard</h4>
+<p class="bsg-sub">Part 1: tick each check that passed.</p>
+<label><input type="checkbox" data-g="pass"><span><b>GFCI outlets</b> all trip on TEST and come back on RESET.</span></label>
+<label><input type="checkbox" data-g="pass"><span><b>Cords</b> have no fraying, cracks, exposed wire or heat damage.</span></label>
+<label><input type="checkbox" data-g="pass"><span><b>Breaker panel</b> has no rust, scorch marks, buzzing or warm breakers.</span></label>
+<label><input type="checkbox" data-g="pass"><span><b>Smoke and CO alarms</b> sound on test and are under 10 years old.</span></label>
+<label><input type="checkbox" data-g="pass"><span><b>Outlets and switches</b> feel cool and show no brown or black marks.</span></label>
+<label><input type="checkbox" data-g="pass"><span><b>Extension cords</b> are temporary only, with no daisy-chained power strips.</span></label>
+<label><input type="checkbox" data-g="pass"><span><b>Outdoor outlets and fixtures</b> have covers that close and no moisture inside.</span></label>
+<label><input type="checkbox" data-g="pass"><span><b>Electrical load</b>: lights don't dim when big appliances start and breakers rarely trip.</span></label>
+<p class="bsg-sub" style="margin-top:18px">Part 2: tick any warning sign you noticed.</p>
+<label><input type="checkbox" data-g="flag"><span>Burning smell, sparks or smoke from an outlet, switch or appliance</span></label>
+<label><input type="checkbox" data-g="flag"><span>Breakers that trip often, or fuses that blow</span></label>
+<label><input type="checkbox" data-g="flag"><span>Lights flickering in more than one room</span></label>
+<label><input type="checkbox" data-g="flag"><span>Buzzing from outlets, switches or the panel</span></label>
+<label><input type="checkbox" data-g="flag"><span>Water stains or dampness near the panel, outlets or fixtures</span></label>
+<label><input type="checkbox" data-g="flag"><span>Aluminum wiring (common in homes built 1965–1973)</span></label>
+<div class="bsg-result" aria-live="polite"></div>
+<div class="bsg-btns"><button type="button" class="bsg-btn alt" data-reset>Start over</button></div>
+</div>
+
 ## When to Call a Professional
 
 While these checks can be performed by most homeowners, some situations require professional expertise. Call a licensed electrician if you discover:
@@ -75,3 +103,26 @@ While these checks can be performed by most homeowners, some situations require 
 Electrical safety isn’t something to take lightly or postpone. Setting aside a few hours each year to perform these eight essential checks can prevent fires, protect your family, and save you from costly repairs down the road.
 
 Mark your calendar now for your annual electrical safety inspection. Your future self—and your insurance company—will thank you. Remember, when in doubt, always consult with a licensed electrician. Electrical work is one area where professional expertise is worth every penny.
+
+<script>
+{
+const box=document.getElementById('bsg-elec');
+if(box){
+const KEY='bsg-elec-score',all=[...box.querySelectorAll('input[type=checkbox]')],out=box.querySelector('.bsg-result');
+try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');all.forEach((b,i)=>b.checked=!!d[i]);}catch(e){}
+const run=()=>{
+const pass=all.filter(b=>b.dataset.g=='pass'),flags=all.filter(b=>b.dataset.g=='flag');
+const p=pass.filter(b=>b.checked).length,f=flags.filter(b=>b.checked).length;
+let cls,v,t;
+if(f){cls='replace';v='Call a licensed electrician';t='You ticked '+f+' warning sign'+(f>1?'s':'')+'. These are not DIY fixes. If you see smoke or smell burning, turn off that circuit at the breaker and call right away.';}
+else if(p==8){cls='repair';v='All 8 checks passed';t='Nice work. Put the next check on your calendar for this time next year.';}
+else{cls='toss';v=p+' of 8 checks passed';t='Finish the rest. Anything that fails, like a GFCI that won\u2019t trip or a warm outlet, should be fixed before you call this done.';}
+out.className='bsg-result '+cls;out.innerHTML='<strong class="bsg-verdict">'+v+'</strong>'+t;
+try{localStorage.setItem(KEY,JSON.stringify(all.map(b=>b.checked)));}catch(e){}
+};
+box.addEventListener('change',run);
+box.querySelector('[data-reset]').addEventListener('click',()=>{all.forEach(b=>b.checked=false);run();});
+run();
+}
+}
+</script>

@@ -4,46 +4,8 @@ description: "House getting cold? Here are the first checks to make, when to cal
 date: 2026-12-17
 category: "Pro Tips"
 words: 1700
-image: "/post-furnace-went-out.jpg"
+image: "/feature-furnace-went-out.jpg"
 ---
-
-<style>
-.bsg-tool{background:#F4F5F6;border-top:6px solid #FA121A;padding:24px 26px 22px;margin:30px 0 34px;font-family:Arial,Helvetica,sans-serif}
-.bsg-tool h4{margin:0 0 4px;font:700 22px/1.3 Arial,Helvetica,sans-serif;color:#383E42}
-.bsg-tool .bsg-sub{margin:0 0 16px;font-size:15px;color:#5D666C}
-.bsg-tool label{display:block;font-size:15px;font-weight:700;color:#383E42}
-.bsg-check label{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;line-height:1.45;padding:9px 0;border-bottom:1px solid #DDE1E4;cursor:pointer}
-.bsg-check label:last-of-type{border-bottom:0}
-.bsg-check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#FA121A}
-.bsg-check input:checked+span{color:#8A9298;text-decoration:line-through}
-.bsg-check .bsg-stop{background:#383E42;color:#fff;padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.45}
-.bsg-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.bsg-btn{background:#383E42;color:#fff;border:0;padding:10px 16px;font:700 14px Arial,Helvetica,sans-serif;letter-spacing:.5px;cursor:pointer}
-.bsg-btn.alt{background:#fff;color:#383E42;border:2px solid #383E42;padding:8px 14px}
-.bsg-btn:hover{background:#FA121A;color:#fff;border-color:#FA121A}
-.bsg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
-.bsg-grid input,.bsg-grid select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;font:16px Arial,Helvetica,sans-serif;border:2px solid #B9C0C5;background:#fff}
-.bsg-grid input:focus,.bsg-grid select:focus{outline:none;border-color:#383E42}
-.bsg-result{margin-top:18px;background:#fff;border-left:10px solid #5D666C;padding:16px 18px}
-.bsg-result.repair{border-left-color:#2E8B57}.bsg-result.toss{border-left-color:#E0A100}.bsg-result.replace{border-left-color:#FA121A}
-.bsg-result strong.bsg-verdict{display:block;font-size:21px;color:#383E42;margin-bottom:8px}
-.bsg-result ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.5}
-.imported-content ul{list-style:disc}
-.bsg-fine{font-size:13px;color:#5D666C;margin:12px 0 0}
-.bsg-table{width:100%;border-collapse:collapse;margin:8px 0 26px;font-size:16px}
-.bsg-table th{background:#383E42;color:#fff;text-align:left;padding:10px 12px}
-.bsg-table td{padding:10px 12px;border-bottom:1px solid #DDE1E4}
-.bsg-table tr:nth-child(even) td{background:#F4F5F6}
-.bsg-table td:last-child{white-space:nowrap;font-weight:700}
-.bsg-alert{background:#FA121A;color:#fff;padding:18px 22px;margin:8px 0 26px;font-size:17px;line-height:1.5}
-.bsg-alert strong{font-size:19px}
-.bsg-tip{background:#383E42;color:#fff;padding:22px 24px;margin:26px 0}
-.bsg-tip .bsg-kicker{color:#FA121A;font-weight:700;letter-spacing:2px;font-size:13px;margin-bottom:6px}
-.bsg-tip p{margin:0}
-.imported-content figure.bsg-fig img{width:100%;height:auto;display:block}
-.imported-content figure.bsg-fig figcaption{font-size:14px;color:#5D666C;margin-top:8px}
-@media (max-width:600px){.bsg-grid{grid-template-columns:1fr}.bsg-tool{padding:20px 16px}}
-</style>
 
 It's 10 p.m., it's 18 degrees outside, and you just noticed the house is getting colder. Before you panic, take a breath. A lot of "dead" furnaces come back to life after a few simple checks. And if yours really is done, you want to make the next decision calmly, not at midnight with a contractor who knows you're desperate.
 

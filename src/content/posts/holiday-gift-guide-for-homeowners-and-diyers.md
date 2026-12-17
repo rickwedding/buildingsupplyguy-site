@@ -4,7 +4,7 @@ description: "Twelve practical gift ideas for new homeowners, weekend DIYers, an
 date: 2026-12-04
 category: "Pro Tips"
 words: 1203
-image: "/post-holiday-gifts.png"
+image: "/feature-holiday-gifts.jpg"
 ---
 
 The best home-improvement gift is the one that makes the next project easier. A flashy tool can be fun to unwrap, but an everyday item that solves a real problem usually gets used more often. This guide is for new homeowners, weekend DIYers, and the person who always seems to be fixing something around the house.
@@ -19,6 +19,14 @@ Start by thinking about the recipient's space and habits. Do they have a garage 
 - **Weekend DIYer:** A laser distance measure, clamps, or a portable work light.
 - **Outdoor project fan:** Quality work gloves, a hose reel, or a weather-resistant storage tote.
 - **Hard-to-shop-for pro:** Consumables, a store gift card, or an organized parts case.
+
+<div class="bsg-tool" id="bsg-gifts">
+<h4>Gift matcher</h4>
+<p class="bsg-sub">Who are you shopping for? Tap one, then add anything else you know about them.</p>
+<div class="bsg-chips" data-g="who"><button type="button" data-v="new" aria-pressed="true">New homeowner</button><button type="button" data-v="diy" aria-pressed="false">Weekend DIYer</button><button type="button" data-v="out" aria-pressed="false">Outdoor project fan</button><button type="button" data-v="pro" aria-pressed="false">Has every tool already</button></div>
+<div class="bsg-chips" data-g="extra" style="margin-top:12px"><button type="button" data-v="small" aria-pressed="false">Small home or apartment</button><button type="button" data-v="old" aria-pressed="false">Older house</button><button type="button" data-v="walls" aria-pressed="false">Always hanging things</button></div>
+<div class="bsg-result" aria-live="polite"></div>
+</div>
 
 ## 1. A well-rounded household tool kit
 
@@ -100,3 +108,25 @@ When someone has strong preferences about cordless battery systems, finishes, or
 - **Skip unverified claims.** Prices and availability change, and a product that fits one household may not fit another.
 
 A useful approach is to choose a gift that removes a small point of friction from a real project. That is how a practical present becomes the thing they reach for year after year.
+
+<script>
+{
+const box=document.getElementById('bsg-gifts');
+if(box){
+const G={1:['A household tool kit','1-a-well-rounded-household-tool-kit'],2:['A rechargeable work light','2-a-rechargeable-work-light'],3:['A laser distance measure','3-a-laser-distance-measure'],4:['Quick-grip clamps','4-a-set-of-quick-grip-clamps'],5:['A sturdy step stool','5-a-sturdy-step-stool'],6:['Water-leak alarms','6-water-leak-alarms'],7:['A parts organizer','7-a-parts-organizer'],8:['Durable work gloves','8-durable-work-gloves'],9:['A stud finder','9-a-magnetic-stud-finder-or-simple-electronic-model'],10:['A hose reel','10-a-garden-hose-reel-or-hose-storage-solution'],11:['A project notebook','11-a-project-notebook-and-pencil-set'],12:['A gift card for a project','12-a-gift-card-with-a-specific-project-in-mind']};
+const W={new:[1,6,5,2],diy:[3,4,2,11],out:[8,10,2],pro:[12,7,8]};
+const X={small:[5,7],old:[6,2],walls:[9,3]};
+const why={1:'covers most first-year fixes',2:'every under-sink job needs one',3:'room sizes in seconds',4:'an extra set of hands',5:'safer than a kitchen chair',6:'catches a leak before it ruins a floor',7:'ends the junk drawer hunt',8:'they will wear out the old pair',9:'for shelves and TVs',10:'tidy, kink-free watering',11:'keeps measurements in one place',12:'lets them pick the exact tool'};
+let who='new';const extra=new Set();
+const out=box.querySelector('.bsg-result');
+const run=()=>{
+const ids=[...W[who]];extra.forEach(k=>X[k].forEach(i=>{if(!ids.includes(i))ids.push(i);}));
+out.className='bsg-result repair';
+out.innerHTML='<strong class="bsg-verdict">Top picks</strong><ul>'+ids.slice(0,5).map(i=>'<li><a href="#'+G[i][1]+'">'+G[i][0]+'</a>: '+why[i]+'</li>').join('')+'</ul>';
+};
+box.querySelector('[data-g="who"]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.v;box.querySelectorAll('[data-g="who"] button').forEach(x=>x.setAttribute('aria-pressed',x==b));run();});
+box.querySelector('[data-g="extra"]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);on?extra.add(b.dataset.v):extra.delete(b.dataset.v);run();});
+run();
+}
+}
+</script>

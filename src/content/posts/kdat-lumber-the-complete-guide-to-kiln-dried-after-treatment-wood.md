@@ -4,7 +4,7 @@ description: "When it comes to building decks, fences, and outdoor structures, c
 date: 2025-09-21
 category: "Decks and Outdoor Living"
 words: 1750
-image: "/post-kdat.png"
+image: "/feature-kdat.jpg"
 ---
 
 When it comes to building decks, fences, and outdoor structures, choosing the right lumber can make all the difference between a project that lasts and one that warps, twists, and requires constant callbacks. That’s where KDAT (Kiln Dried After Treatment) lumber comes in—a game-changing innovation in treated wood that’s revolutionizing the construction industry.
@@ -14,6 +14,8 @@ When it comes to building decks, fences, and outdoor structures, choosing the ri
 KDAT stands for Kiln Dried After Treatment, and it represents a crucial additional step in the pressure-treating process. Here’s how it works: lumber is first pressure treated with preservative chemicals, just like traditional treated wood. But then, instead of being sold while still saturated with moisture, the wood undergoes an industrial kiln-drying process that removes up to 80% of the excess moisture and chemicals.
 
 This seemingly simple extra step addresses one of the biggest headaches in construction: wood movement. Traditional “wet” or “green” pressure-treated lumber contains significant moisture from the treatment process, and as this moisture evaporates over time (typically 8 months to a year), the wood naturally warps, cups, twists, checks, and shrinks.
+
+<figure class="bsg-fig"><img src="/illustrations/kdat-process.svg" alt="Regular treated lumber is shipped wet and dries in your deck over 8 to 12 months, cupping and twisting; KDAT is kiln dried at the plant and ships dry and stable" width="900" height="430" loading="lazy"></figure>
 
 Northern Crossarm Company has perfected this process since 1922, combining nearly a century of expertise with state-of-the-art kiln technology. Using controlled temperatures and carefully stacked lumber to ensure even airflow between each board, they achieve uniform drying that produces consistently superior results.
 
@@ -54,6 +56,8 @@ One of the most compelling reasons contractors are switching to KDAT involves co
 > “If you take an ordinary piece of lumber that’s been treated, it will still be wet when you use it because chemicals and water have been pressure-treated into it. Over time, that board will naturally shrink, which can be a big problem when you’re using them to create a deck frame. As the framing shrinks, it can warp and distort the composite or wood decking resting on it, which can lead to deck failure.”
 
 This is exactly why many professional deck builders have made Northern Crossarm’s KDAT their standard for all substructure work. By using joists that have already gone through their drying cycle in Northern Crossarm’s industrial kilns, they avoid the warping and movement that causes composite deck boards to buckle, gap, or develop that telltale “wave” appearance.
+
+<figure class="bsg-fig"><img src="/illustrations/composite-wave.svg" alt="Composite decking develops a wave over wet joists that shrink unevenly, but stays flat over dry KDAT joists" width="900" height="400" loading="lazy"></figure>
 
 The result? **Stable decks. Happy customers. Fewer callbacks.**
 
@@ -100,6 +104,20 @@ When you factor in:
 - The reputation boost from delivering superior results
 
 Most contractors find that Northern Crossarm’s KDAT more than pays for itself.
+
+<div class="bsg-tool" id="bsg-kdat">
+<h4>Deck framing: what would KDAT add?</h4>
+<p class="bsg-sub">A quick joist count for a simple rectangular deck, and the extra cost of framing it with KDAT.</p>
+<div class="bsg-grid">
+<label>Deck width along the house (ft)<input type="number" min="4" max="80" step="1" data-f="w" value="16"></label>
+<label>Deck depth out from the house (ft)<input type="number" min="4" max="24" step="1" data-f="d" value="12"></label>
+<label>Joist spacing<select data-f="sp"><option value="16">16 inches</option><option value="12">12 inches (diagonal or some composites)</option></select></label>
+<label>Price of one wet treated joist ($)<input type="number" min="0" step="1" data-f="price" value="25"></label>
+<label>KDAT premium: <span data-show="prem">20</span>%<input type="range" min="15" max="25" step="1" data-f="prem" value="20"></label>
+</div>
+<div class="bsg-out" aria-live="polite"></div>
+<p class="bsg-fine">The $25 joist price is a sample; use your yard's price for the joist size you need. Counts joists and the two rim boards only. Beams, posts, blocking and hardware are extra, and your joist size depends on the span, so check your plans or ask your supplier.</p>
+</div>
 
 ## What to Expect (and Not to Expect)
 
@@ -171,3 +189,26 @@ After nearly a century of pressure-treating lumber, Northern Crossarm has elevat
 With 98 years of innovation, rigorous quality control, and a commitment to customer service that spans three generations, Northern Crossarm Company stands behind every board they produce. When you choose their KDAT lumber, you’re not just buying treated wood—you’re investing in a legacy of quality that started in 1922 and continues stronger than ever today.
 
 **Ready to experience the KDAT difference?**
+
+<script>
+{
+const box=document.getElementById('bsg-kdat');
+if(box){
+const out=box.querySelector('.bsg-out'),v=k=>parseFloat(box.querySelector('[data-f="'+k+'"]').value)||0;
+const lens=[8,10,12,14,16,18,20,24];
+const run=()=>{
+const w=v('w'),d=v('d'),sp=v('sp'),price=v('price'),prem=v('prem');
+box.querySelector('[data-show="prem"]').textContent=prem;
+const joists=Math.ceil(w*12/sp)+1;
+const jl=lens.find(l=>l>=d)||24;
+const rimBoards=2*Math.ceil(w/16);
+const rimCost=rimBoards*price*(16/jl);
+const wet=joists*price+rimCost;
+const extra=wet*prem/100;
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+out.innerHTML='<div><b>'+joists+' joists</b><span>'+jl+' ft long, plus '+rimBoards+' rim boards (16 ft)</span></div><div><b>'+fmt(wet)+'</b><span>Framing in regular treated</span></div><div class="hot"><b>+'+fmt(extra)+'</b><span>Extra to frame it in KDAT</span></div>';
+};
+box.addEventListener('input',run);run();
+}
+}
+</script>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Where GFCI protection belongs, and how to test it</title>
+<desc id="d">A cutaway house marks GFCI outlets in the bathroom, kitchen, laundry, garage, unfinished basement and outdoors. To test, press TEST and the power should go off, then press RESET to turn it back on.</desc>
+<rect width="900" height="600" fill="#F4F5F6"/>
+<text x="40" y="50" font-size="26" font-weight="700" fill="#383E42">Where to find (and test) GFCI outlets</text>
+<!-- house -->
+<path d="M40 230 L300 90 L560 230 Z" fill="#9AA3A9" stroke="#383E42" stroke-width="3"/>
+<rect x="60" y="230" width="480" height="300" fill="#FFFFFF" stroke="#383E42" stroke-width="3"/>
+<path d="M60 380 H540" stroke="#383E42" stroke-width="3"/>
+<path d="M300 230 V380" stroke="#383E42" stroke-width="3"/>
+<path d="M220 380 V530" stroke="#383E42" stroke-width="3"/>
+<rect x="60" y="530" width="560" height="14" fill="#C9CED2"/>
+<!-- garage -->
+<rect x="540" y="300" width="80" height="230" fill="#E3E7EA" stroke="#383E42" stroke-width="3"/>
+<g fill="#5D666C"><rect x="552" y="330" width="56" height="8"/><rect x="552" y="350" width="56" height="8"/><rect x="552" y="370" width="56" height="8"/><rect x="552" y="390" width="56" height="8"/></g>
+<!-- basement below ground -->
+<rect x="60" y="544" width="480" height="46" fill="#C9CED2"/>
+<g font-size="15" font-weight="700" fill="#383E42" text-anchor="middle">
+<text x="180" y="256">Bathroom</text>
+<text x="420" y="256">Bedroom</text>
+<text x="140" y="406">Laundry</text>
+<text x="380" y="406">Kitchen</text>
+<text x="580" y="290">Garage</text>
+<text x="300" y="572">Unfinished basement</text>
+<text x="29" y="490" font-size="13">Outside</text>
+</g>
+<!-- fixtures -->
+<rect x="120" y="320" width="70" height="40" rx="6" fill="#E3E7EA" stroke="#383E42" stroke-width="2"/>
+<rect x="340" y="470" width="160" height="60" fill="#E3E7EA" stroke="#383E42" stroke-width="2"/>
+<rect x="100" y="455" width="70" height="75" rx="4" fill="#E3E7EA" stroke="#383E42" stroke-width="2"/><circle cx="135" cy="495" r="20" fill="#fff" stroke="#383E42" stroke-width="2"/>
+<!-- GFCI markers -->
+<g>
+<rect x="215" y="300" width="26" height="36" rx="3" fill="#FA121A"/>
+<rect x="185" y="420" width="26" height="36" rx="3" fill="#FA121A"/>
+<rect x="420" y="430" width="26" height="36" rx="3" fill="#FA121A"/>
+<rect x="567" y="430" width="26" height="36" rx="3" fill="#FA121A"/>
+<rect x="66" y="430" width="26" height="36" rx="3" fill="#FA121A" transform="translate(-50 0)"/>
+<rect x="420" y="552" width="26" height="30" rx="3" fill="#FA121A"/>
+</g>
+<g fill="#FFFFFF"><rect x="222" y="306" width="12" height="6"/><rect x="222" y="322" width="12" height="6"/><rect x="192" y="426" width="12" height="6"/><rect x="192" y="442" width="12" height="6"/><rect x="427" y="436" width="12" height="6"/><rect x="427" y="452" width="12" height="6"/><rect x="574" y="436" width="12" height="6"/><rect x="574" y="452" width="12" height="6"/><rect x="23" y="436" width="12" height="6"/><rect x="23" y="452" width="12" height="6"/><rect x="427" y="557" width="12" height="6"/><rect x="427" y="571" width="12" height="6"/></g>
+<rect x="390" y="300" width="22" height="34" rx="3" fill="#FFFFFF" stroke="#383E42" stroke-width="2"/>
+<text x="420" y="356" font-size="12" fill="#5D666C" text-anchor="middle">regular outlet</text>
+<!-- legend / steps -->
+<rect x="650" y="90" width="210" height="440" fill="#383E42"/>
+<rect x="670" y="112" width="22" height="30" rx="3" fill="#FA121A"/>
+<text x="702" y="134" font-size="15" font-weight="700" fill="#FFFFFF">= GFCI protection</text>
+<text x="670" y="186" font-size="18" font-weight="700" fill="#FFFFFF">Test it once a month</text>
+<!-- outlet face -->
+<rect x="705" y="206" width="100" height="150" rx="8" fill="#FFFFFF"/>
+<rect x="737" y="222" width="36" height="22" rx="3" fill="#383E42"/>
+<rect x="719" y="262" width="34" height="22" rx="3" fill="#FA121A"/><text x="736" y="277" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">TEST</text>
+<rect x="757" y="262" width="34" height="22" rx="3" fill="#5D666C"/><text x="774" y="277" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">RESET</text>
+<rect x="737" y="302" width="36" height="22" rx="3" fill="#383E42"/>
+<g font-size="15" fill="#FFFFFF">
+<text x="670" y="392"><tspan font-weight="700" fill="#FA121A">1</tspan> Plug in a lamp or tester</text>
+<text x="670" y="420"><tspan font-weight="700" fill="#FA121A">2</tspan> Press TEST: power off</text>
+<text x="670" y="448"><tspan font-weight="700" fill="#FA121A">3</tspan> Press RESET: power on</text>
+<text x="670" y="484" font-size="13" fill="#C9CED2">Doesn't trip or won't reset?</text>
+<text x="670" y="502" font-size="13" fill="#C9CED2">Replace it.</text>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">What can go down the toilet</title>
+<desc id="d">Only toilet paper and human waste should be flushed. Wipes, including ones labeled flushable, cotton swabs, dental floss, paper towels, feminine products and cooking grease belong in the trash.</desc>
+<rect width="900" height="380" fill="#F4F5F6"/>
+<rect x="40" y="40" width="300" height="300" fill="#383E42"/>
+<text x="190" y="90" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Flush</text>
+<text x="190" y="116" text-anchor="middle" font-size="15" fill="#C9CED2">The whole list</text>
+<g fill="#FFFFFF" font-size="18" text-anchor="middle"><text x="190" y="190">Toilet paper</text><text x="190" y="228">Human waste</text></g>
+<circle cx="190" cy="285" r="26" fill="#2E8B57"/><path d="M177 285 l9 9 l17 -18" fill="none" stroke="#fff" stroke-width="5"/>
+<rect x="360" y="40" width="500" height="300" fill="#FFFFFF" stroke="#383E42" stroke-width="3"/>
+<rect x="360" y="40" width="500" height="80" fill="#FA121A"/>
+<text x="610" y="90" text-anchor="middle" font-size="24" font-weight="700" fill="#FFFFFF">Trash can, every time</text>
+<g font-size="18" fill="#383E42">
+<text x="400" y="170">"Flushable" wipes</text><text x="400" y="210">Baby and cleaning wipes</text><text x="400" y="250">Cotton swabs</text><text x="400" y="290">Dental floss</text>
+<text x="640" y="170">Paper towels</text><text x="640" y="210">Feminine products</text><text x="640" y="250">Cooking grease</text><text x="640" y="290">Hair</text>
+</g>
+</svg>

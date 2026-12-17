@@ -4,10 +4,12 @@ description: "As 2025 is nearing the end, homeowners are embracing a fresh palet
 date: 2025-08-31
 category: "Exterior Finishes"
 words: 1087
-image: "/post-colors.png"
+image: "/feature-colors.jpg"
 ---
 
 As 2025 is nearing the end, homeowners are embracing a fresh palette of exterior colors that balance timeless appeal with contemporary style. This year’s trends reflect a shift toward warmth, nature-inspired hues, and surprisingly bold accents that enhance curb appeal while maintaining long-term value.
+
+<figure class="bsg-fig"><img src="/illustrations/color-trends-2025.svg" alt="Swatches of 2025 exterior body colors: sage green, warm sandstone, soft terracotta, charcoal gray-blue, smoky red, Pacific blue, flagstone gray-blue, soft white and warm gray, plus accent colors mustard, teal, forest green, burgundy and matte black" width="900" height="400" loading="lazy"><figcaption>Screen colors are approximate. Always look at a real paint or siding sample outside, in daylight, before you decide.</figcaption></figure>
 
 ## The Dominant Trend: Earthy and Warm Tones
 
@@ -87,6 +89,23 @@ Even if you’re not ready to commit to a bold primary color, 2025 is all about 
 
 These eye-catching hues work beautifully on front doors, shutters, and trim to add personality without overwhelming your home’s exterior. Black window frames and trim, in particular, are gaining popularity for their ability to create crisp, modern contrast.
 
+## Try the colors on a house
+
+Pick a body color, trim, front door and roof, or start from one of the pairings in this article. It's a quick way to see whether a combination works before you buy samples.
+
+<div class="bsg-tool" id="bsg-colors">
+<h4>Exterior color combo tester</h4>
+<p class="bsg-sub">Start from a pairing, then change any part.</p>
+<div class="bsg-chips" data-g="preset"></div>
+<svg viewBox="0 0 640 400" role="img" aria-label="House preview in your chosen colors" style="width:100%;height:auto;display:block;background:#DDE8EE"><rect x="0" y="340" width="640" height="60" fill="#8DB36B"/><polygon data-p="roof" points="90,170 320,50 550,170" fill="#3B3F44"/><rect data-p="trim" x="84" y="164" width="472" height="12" fill="#FFFFFF"/><rect data-p="body" x="110" y="176" width="420" height="166" fill="#9CAF88"/><g stroke="#000" stroke-opacity=".08" stroke-width="2"><path d="M110 196H530M110 216H530M110 236H530M110 256H530M110 276H530M110 296H530M110 316H530M110 336H530"/></g><rect data-p="trim" x="104" y="176" width="10" height="166" fill="#FFFFFF"/><rect data-p="trim" x="526" y="176" width="10" height="166" fill="#FFFFFF"/><rect data-p="trim" x="150" y="206" width="92" height="84" fill="#FFFFFF"/><rect x="158" y="214" width="76" height="68" fill="#BFD3DE"/><path d="M196 214V282M158 248H234" stroke="#FFFFFF" stroke-width="5" data-p="trimline"/><rect data-p="trim" x="398" y="206" width="92" height="84" fill="#FFFFFF"/><rect x="406" y="214" width="76" height="68" fill="#BFD3DE"/><path d="M444 214V282M406 248H482" stroke="#FFFFFF" stroke-width="5" data-p="trimline"/><rect data-p="shutter" x="128" y="206" width="20" height="84" fill="#2F4A35"/><rect data-p="shutter" x="244" y="206" width="20" height="84" fill="#2F4A35"/><rect data-p="shutter" x="376" y="206" width="20" height="84" fill="#2F4A35"/><rect data-p="shutter" x="492" y="206" width="20" height="84" fill="#2F4A35"/><rect data-p="trim" x="286" y="226" width="68" height="116" fill="#FFFFFF"/><rect data-p="door" x="294" y="234" width="52" height="108" fill="#D2A13A"/><circle cx="336" cy="290" r="3.5" fill="#C9A227"/><rect x="274" y="340" width="92" height="10" fill="#B9B4AA"/><rect x="0" y="350" width="640" height="4" fill="#7FA35E"/></svg>
+<p class="bsg-sub" style="margin:16px 0 0"><b>Body</b></p><div class="bsg-chips" data-g="body"></div>
+<p class="bsg-sub" style="margin:10px 0 0"><b>Trim</b></p><div class="bsg-chips" data-g="trim"></div>
+<p class="bsg-sub" style="margin:10px 0 0"><b>Front door</b></p><div class="bsg-chips" data-g="door"></div>
+<p class="bsg-sub" style="margin:10px 0 0"><b>Shutters</b></p><div class="bsg-chips" data-g="shutter"></div>
+<p class="bsg-sub" style="margin:10px 0 0"><b>Roof</b></p><div class="bsg-chips" data-g="roof"></div>
+<p class="bsg-fine">Screen colors are approximate and change with every monitor. Take your favorite combination to the paint or siding counter and look at real samples outside.</p>
+</div>
+
 ## Two-Tone and Color Blocking
 
 One of the more unexpected trends for 2025 involves earth-toned color blocking—using combinations of complementary colors like green and brown to create geometric sections on your home’s exterior. This technique works especially well on homes with distinct architectural features or vertical elements that naturally divide the facade.
@@ -112,3 +131,46 @@ While trends provide inspiration, the best exterior color for your home depends 
 The 2025 color trends for exterior home finishes emphasize warmth, organic connections to nature, and personal expression. Whether you gravitate toward the earthy calm of sage green, the unexpected charm of soft orange, the drama of deep charcoals, or the timeless appeal of crisp white, this year’s palette offers options for every style and comfort level.
 
 The most successful exterior color choices are those that enhance your home’s architecture, complement your landscape, and reflect your personal style—all while maintaining appeal for years to come. As you plan your exterior refresh, remember that quality paint application matters as much as color selection. Proper surface preparation and premium materials ensure your chosen color will look beautiful and perform well regardless of which trend you embrace.
+
+<script>
+{
+const box=document.getElementById('bsg-colors');
+if(box){
+const C={
+body:[['Sage green','#9CAF88'],['Warm sandstone','#D9C3A0'],['Soft terracotta','#C8775A'],['Charcoal gray-blue','#4A5560'],['Smoky red','#8E3B36'],['Pacific blue','#3F7CAC'],['Flagstone gray-blue','#8C9DAA'],['Soft white','#F2EFE6'],['Warm gray','#A39C90']],
+trim:[['Crisp white','#FFFFFF'],['Cream','#EFE6D2'],['Charcoal','#3E4348'],['Matte black','#222222'],['Natural wood','#A0703F']],
+door:[['Mustard','#D2A13A'],['Teal','#1F7A7A'],['Forest green','#2F4A35'],['Burgundy','#6B2232'],['Matte black','#222222'],['Natural wood','#A0703F'],['Soft terracotta','#C8775A']],
+shutter:[['None','none'],['Matte black','#222222'],['Forest green','#2F4A35'],['Charcoal','#3E4348'],['Burgundy','#6B2232'],['Natural wood','#A0703F']],
+roof:[['Charcoal','#3B3F44'],['Weathered gray','#6E7276'],['Brown','#5A4636'],['Black','#1E1E1E']]
+};
+const P=[
+['Sage + white + wood',{body:'Sage green',trim:'Crisp white',door:'Natural wood',shutter:'None',roof:'Charcoal'}],
+['Warm neutral + bold door',{body:'Warm sandstone',trim:'Crisp white',door:'Teal',shutter:'None',roof:'Brown'}],
+['Soft terracotta + cream',{body:'Soft terracotta',trim:'Cream',door:'Forest green',shutter:'None',roof:'Brown'}],
+['Charcoal gray-blue + white',{body:'Charcoal gray-blue',trim:'Crisp white',door:'Natural wood',shutter:'None',roof:'Black'}],
+['Smoky red + white',{body:'Smoky red',trim:'Crisp white',door:'Matte black',shutter:'None',roof:'Charcoal'}],
+['Pacific blue + white',{body:'Pacific blue',trim:'Crisp white',door:'Mustard',shutter:'None',roof:'Black'}],
+['Flagstone + charcoal',{body:'Flagstone gray-blue',trim:'Charcoal',door:'Burgundy',shutter:'None',roof:'Charcoal'}],
+['White + black',{body:'Soft white',trim:'Matte black',door:'Matte black',shutter:'Matte black',roof:'Black'}]
+];
+const pick={};
+const apply=()=>{
+for(const g in C){
+const hex=(C[g].find(c=>c[0]==pick[g])||C[g][0])[1];
+box.querySelectorAll('svg [data-p="'+g+'"]').forEach(el=>{if(g=='shutter')el.style.display=hex=='none'?'none':'';if(hex!='none')el.setAttribute('fill',hex);});
+if(g=='trim')box.querySelectorAll('svg [data-p="trimline"]').forEach(el=>el.setAttribute('stroke',hex));
+box.querySelectorAll('[data-g="'+g+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==pick[g]));
+}
+};
+for(const g in C){
+const row=box.querySelector('[data-g="'+g+'"]');
+row.innerHTML=C[g].map(c=>'<button type="button" data-v="'+c[0]+'" aria-pressed="false">'+(c[1]=='none'?'':'<span style="display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid #999;background:'+c[1]+'"></span>')+c[0]+'</button>').join('');
+row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick[g]=b.dataset.v;box.querySelectorAll('[data-g="preset"] button').forEach(x=>x.setAttribute('aria-pressed','false'));apply();});
+}
+const pr=box.querySelector('[data-g="preset"]');
+pr.innerHTML=P.map((p,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i==0)+'">'+p[0]+'</button>').join('');
+pr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(pick,P[+b.dataset.i][1]);pr.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));apply();});
+Object.assign(pick,P[0][1]);apply();
+}
+}
+</script>

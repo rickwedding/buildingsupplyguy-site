@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Wet treated lumber vs KDAT</title>
+<desc id="d">Regular treated lumber is shipped wet from the treating cylinder and dries on your job over the next 8 to 12 months, shrinking, cupping and twisting as it goes. KDAT goes from the treating cylinder into a kiln and ships already dry, so most of that movement has happened before you build.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#383E42"/></marker></defs>
+<rect width="900" height="430" fill="#F4F5F6"/>
+<text x="40" y="50" font-size="26" font-weight="700" fill="#383E42">Where the drying happens</text>
+<text x="40" y="78" font-size="16" fill="#5D666C">Treated wood has to dry either way. The question is whether it dries before or after it's in your deck.</text>
+<!-- row labels -->
+<text x="40" y="150" font-size="20" font-weight="700" fill="#383E42">Regular</text>
+<text x="40" y="174" font-size="20" font-weight="700" fill="#383E42">treated</text>
+<text x="40" y="310" font-size="20" font-weight="700" fill="#FA121A">KDAT</text>
+<!-- step boxes row1 -->
+<g font-size="15" text-anchor="middle">
+<rect x="160" y="112" width="170" height="80" fill="#383E42"/><text x="245" y="148" fill="#fff" font-weight="700">Pressure</text><text x="245" y="168" fill="#fff" font-weight="700">treated</text>
+<path d="M330 152 H372" stroke="#383E42" stroke-width="3" marker-end="url(#m)"/>
+<rect x="376" y="112" width="170" height="80" fill="#FFFFFF" stroke="#383E42" stroke-width="2"/><text x="461" y="148" fill="#383E42" font-weight="700">Shipped wet</text><text x="461" y="168" fill="#5D666C">heavy, damp</text>
+<path d="M546 152 H588" stroke="#383E42" stroke-width="3" marker-end="url(#m)"/>
+<rect x="592" y="112" width="268" height="80" fill="#FFFFFF" stroke="#FA121A" stroke-width="3"/><text x="726" y="144" fill="#383E42" font-weight="700">Dries in your deck</text><text x="726" y="166" fill="#5D666C">8–12 months of shrinking,</text><text x="726" y="184" fill="#5D666C">cupping and twisting</text>
+<!-- row2 -->
+<rect x="160" y="272" width="170" height="80" fill="#383E42"/><text x="245" y="308" fill="#fff" font-weight="700">Pressure</text><text x="245" y="328" fill="#fff" font-weight="700">treated</text>
+<path d="M330 312 H372" stroke="#383E42" stroke-width="3" marker-end="url(#m)"/>
+<rect x="376" y="272" width="170" height="80" fill="#FA121A"/><text x="461" y="308" fill="#fff" font-weight="700">Kiln dried</text><text x="461" y="328" fill="#fff">at the plant</text>
+<path d="M546 312 H588" stroke="#383E42" stroke-width="3" marker-end="url(#m)"/>
+<rect x="592" y="272" width="268" height="80" fill="#FFFFFF" stroke="#383E42" stroke-width="2"/><text x="726" y="304" fill="#383E42" font-weight="700">Ships dry and stable</text><text x="726" y="326" fill="#5D666C">ready to build, stain or paint</text>
+</g>
+<!-- board end views -->
+<g>
+<path d="M640 210 q40 -12 80 0 v30 q-40 12 -80 0 z" fill="#D8C48A" stroke="#383E42" stroke-width="2" transform="rotate(-4 680 225)"/>
+<text x="740" y="232" font-size="13" fill="#5D666C">cupped board end</text>
+<rect x="640" y="366" width="80" height="30" fill="#D8C48A" stroke="#383E42" stroke-width="2"/>
+<text x="740" y="386" font-size="13" fill="#5D666C">stays flat</text>
+</g>
+</svg>

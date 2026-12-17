@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">What each MERV range catches</title>
+<desc id="d">MERV 1 to 4 catches lint, carpet fibers and large dust. MERV 5 to 8 adds mold spores, pet dander and dust mite debris. MERV 9 to 12 adds fine dust and lead dust. MERV 13 to 16 adds smoke and bacteria but restricts airflow more. MERV 8 to 11 is the sweet spot for most homes.</desc>
+<rect width="900" height="470" fill="#F4F5F6"/>
+<text x="40" y="52" font-size="26" font-weight="700" fill="#383E42">What each MERV range catches</text>
+<text x="40" y="80" font-size="16" fill="#5D666C">Higher numbers catch smaller particles, but they also make your blower work harder.</text>
+<g font-size="16">
+<rect x="40" y="110" width="200" height="190" fill="#FFFFFF" stroke="#B9C0C5" stroke-width="2"/>
+<rect x="240" y="110" width="200" height="190" fill="#FFFFFF" stroke="#B9C0C5" stroke-width="2"/>
+<rect x="440" y="110" width="200" height="190" fill="#FFFFFF" stroke="#383E42" stroke-width="4"/>
+<rect x="640" y="110" width="220" height="190" fill="#FFFFFF" stroke="#B9C0C5" stroke-width="2"/>
+<rect x="240" y="110" width="400" height="44" fill="#383E42"/>
+<rect x="40" y="110" width="200" height="44" fill="#9AA3A9"/>
+<rect x="640" y="110" width="220" height="44" fill="#9AA3A9"/>
+<text x="140" y="139" text-anchor="middle" font-weight="700" fill="#fff" font-size="19">MERV 1–4</text>
+<text x="340" y="139" text-anchor="middle" font-weight="700" fill="#fff" font-size="19">MERV 5–8</text>
+<text x="540" y="139" text-anchor="middle" font-weight="700" fill="#fff" font-size="19">MERV 9–12</text>
+<text x="750" y="139" text-anchor="middle" font-weight="700" fill="#fff" font-size="19">MERV 13–16</text>
+<text x="140" y="184" text-anchor="middle" fill="#383E42">Lint</text>
+<text x="140" y="208" text-anchor="middle" fill="#383E42">Carpet fibers</text>
+<text x="140" y="232" text-anchor="middle" fill="#383E42">Large dust</text>
+<text x="140" y="256" text-anchor="middle" fill="#383E42">Pollen</text>
+<text x="340" y="184" text-anchor="middle" fill="#383E42">Everything at left, plus</text>
+<text x="340" y="208" text-anchor="middle" fill="#383E42">Mold spores</text>
+<text x="340" y="232" text-anchor="middle" fill="#383E42">Pet dander</text>
+<text x="340" y="256" text-anchor="middle" fill="#383E42">Dust mite debris</text>
+<text x="540" y="184" text-anchor="middle" fill="#383E42">Everything at left, plus</text>
+<text x="540" y="208" text-anchor="middle" fill="#383E42">Fine household dust</text>
+<text x="540" y="232" text-anchor="middle" fill="#383E42">Lead dust</text>
+<text x="540" y="256" text-anchor="middle" fill="#383E42">Some smaller allergens</text>
+<text x="750" y="184" text-anchor="middle" fill="#383E42">Everything at left, plus</text>
+<text x="750" y="208" text-anchor="middle" fill="#383E42">Smoke</text>
+<text x="750" y="232" text-anchor="middle" fill="#383E42">Bacteria</text>
+<text x="750" y="256" text-anchor="middle" fill="#383E42">Sneeze droplets</text>
+</g>
+<!-- airflow bar -->
+<text x="40" y="336" font-size="15" font-weight="700" fill="#383E42">Airflow resistance</text>
+<rect x="40" y="348" width="820" height="16" fill="#E3E7EA"/>
+<rect x="40" y="348" width="140" height="16" fill="#9AA3A9"/>
+<rect x="180" y="348" width="300" height="16" fill="#5D666C"/>
+<rect x="480" y="348" width="200" height="16" fill="#383E42"/>
+<rect x="680" y="348" width="180" height="16" fill="#FA121A"/>
+<text x="40" y="384" font-size="13" fill="#5D666C">Low</text>
+<text x="860" y="384" font-size="13" fill="#5D666C" text-anchor="end">High: check your furnace manual first</text>
+<!-- sweet spot -->
+<path d="M340 300 V300" />
+<rect x="40" y="404" width="820" height="50" fill="#FFFFFF"/>
+<rect x="40" y="404" width="10" height="50" fill="#FA121A"/>
+<text x="66" y="435" font-size="16" fill="#383E42"><tspan font-weight="700">The sweet spot for most homes: MERV 8–11.</tspan> Go to 13 only if your system is rated for it.</text>
+</svg>
