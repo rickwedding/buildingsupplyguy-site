@@ -172,3 +172,4 @@ img{max-width:100%}
 .bsg-chips button[aria-pressed=true]{background:#383E42;border-color:#383E42;color:#fff}
 .bsg-chips button:focus-visible,.bsg-btn:focus-visible{outline:3px solid #FA121A;outline-offset:2px}
 .bsg-grid input[type=range]{padding:0;border:0;accent-color:#FA121A;background:transparent;height:32px}
+.imported-content iframe[src*="youtube.com"],.imported-content iframe[src*="youtu.be"]{aspect-ratio:16/9;height:auto;min-height:0;margin:24px 0}
