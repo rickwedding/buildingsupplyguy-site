@@ -4,7 +4,7 @@ import { getPosts, CATEGORIES } from '../lib/posts';
 
 const posts = await getPosts();
 ---
-<Base title="Home Improvement Resources | Building Supply Guy" description="Home improvement guides from Building Supply Guy: decks and outdoor living, exterior finishes, and pro tips for homeowners.">
+<Base title="Home Improvement Resources | Building Supply Guy" description="Home improvement guides from Building Supply Guy: decks and outdoor living, exterior finishes, and pro tips for Greater Cincinnati homeowners.">
   <main class="inner-page resources-content">
     {CATEGORIES.map((cat) => {
       const list = posts.filter((p) => p.data.category === cat);
