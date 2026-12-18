@@ -2,7 +2,7 @@
 title: "6 Plumbing Mistakes You NEED to Avoid"
 description: "Whether you're a homeowner tackling DIY repairs or just trying to maintain your plumbing system, some mistakes can lead to costly damage, water waste, and major headaches. Here are six critical plumbing mistakes you absolutely need to avoid."
 date: 2025-09-27
-category: "Heating, Cooling, Plumbing and Electrical"
+category: "HVAC, Plumbing and Electrical"
 words: 604
 image: "/feature-plumbing.jpg"
 ---

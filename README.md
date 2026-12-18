@@ -22,7 +22,7 @@ Categories (exact spelling):
 - Decks and Outdoor Living: decks, railing, fencing, patios, pavers, outdoor kitchens
 - Outside the House: roofing, siding, gutters, windows, exterior doors, paint
 - Inside the House: kitchens, bathrooms, basements, flooring, interior doors and trim
-- Heating, Cooling, Plumbing and Electrical: furnaces, AC, water heaters, plumbing, electrical
+- HVAC, Plumbing and Electrical: furnaces, AC, water heaters, plumbing, electrical
 - Pro Tips: short advice that applies to any project, and gift guides
 
 A category only shows on the Guides page once it has a post.

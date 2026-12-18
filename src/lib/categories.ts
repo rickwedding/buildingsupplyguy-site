@@ -3,7 +3,7 @@ export const CATEGORIES = [
   'Decks and Outdoor Living',
   'Outside the House',
   'Inside the House',
-  'Heating, Cooling, Plumbing and Electrical',
+  'HVAC, Plumbing and Electrical',
   'Pro Tips',
 ] as const;
 

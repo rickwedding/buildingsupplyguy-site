@@ -2,7 +2,7 @@
 title: "Furnace Went Out? Where Do I Even Start?"
 description: "House getting cold? Here are the first checks to make, when to call an HVAC pro, and how to decide whether to repair or replace your furnace."
 date: 2026-12-17
-category: "Heating, Cooling, Plumbing and Electrical"
+category: "HVAC, Plumbing and Electrical"
 words: 1700
 image: "/feature-furnace-went-out.jpg"
 ---
