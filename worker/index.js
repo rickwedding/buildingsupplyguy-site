@@ -103,6 +103,7 @@ Serving Greater Cincinnati & Northern Kentucky
 https://buildingsupplyguy.com
 
 You're getting this because you signed up at buildingsupplyguy.com.
+Building Supply Guy · 2621 Autumn Harvest Dr, Loveland, OH 45140
 Don't want these emails? Unsubscribe: ${unsubUrl}`;
   const html = text
     .split('\n\n')
