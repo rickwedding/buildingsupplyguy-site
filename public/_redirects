@@ -9,3 +9,6 @@
 /sitemap_index.xml /sitemap.xml 301
 /blog/ / 301
 /blog / 301
+
+# Retired posts -> their replacements
+/2025-color-trends-for-exterior-home-finishes /exterior-home-color-trends 301

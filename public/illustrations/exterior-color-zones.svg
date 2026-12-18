@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d"><title id="t">Where your exterior colors go</title><desc id="d">A house front divided into color zones. The body color covers about 60 percent, the trim color about 30 percent, and the accent color on the front door and shutters about 10 percent. The roof, brick and stone are fixed colors you choose paint around.</desc>
+<rect width="900" height="500" fill="#F4F5F6"/>
+<text x="40" y="50" font-size="26" font-weight="700" fill="#383E42">Where your exterior colors go</text>
+<text x="40" y="76" font-size="15" fill="#5D666C">A simple 60 / 30 / 10 split keeps a house from looking busy.</text>
+
+<!-- house -->
+<g transform="translate(70,105)">
+  <polygon points="0,130 200,20 400,130" fill="#4B4F53"/>
+  <rect x="20" y="130" width="360" height="210" fill="#6E6B4B"/>
+  <rect x="20" y="270" width="360" height="70" fill="#A65A3F"/>
+  <g stroke="#8E4A33" stroke-width="2">
+    <line x1="20" y1="287" x2="380" y2="287"/><line x1="20" y1="305" x2="380" y2="305"/><line x1="20" y1="323" x2="380" y2="323"/>
+  </g>
+  <rect x="14" y="124" width="372" height="10" fill="#EFEAE0"/>
+  <rect x="14" y="130" width="10" height="212" fill="#EFEAE0"/>
+  <rect x="376" y="130" width="10" height="212" fill="#EFEAE0"/>
+  <rect x="60" y="160" width="70" height="80" fill="#EFEAE0"/><rect x="68" y="168" width="54" height="64" fill="#9FB4C2"/>
+  <rect x="40" y="160" width="16" height="80" fill="#3D5747"/><rect x="134" y="160" width="16" height="80" fill="#3D5747"/>
+  <rect x="270" y="160" width="70" height="80" fill="#EFEAE0"/><rect x="278" y="168" width="54" height="64" fill="#9FB4C2"/>
+  <rect x="250" y="160" width="16" height="80" fill="#3D5747"/><rect x="344" y="160" width="16" height="80" fill="#3D5747"/>
+  <rect x="168" y="232" width="64" height="108" fill="#EFEAE0"/><rect x="176" y="240" width="48" height="100" fill="#3D5747"/>
+  <circle cx="214" cy="292" r="3.5" fill="#D9C28A"/>
+  <rect x="150" y="340" width="100" height="12" fill="#B9C0C5"/>
+  <polygon points="200,46 222,58 178,58" fill="#EFEAE0"/>
+</g>
+
+<!-- callouts -->
+<g font-size="15" fill="#383E42">
+  <line x1="240" y1="268" x2="556" y2="129" stroke="#383E42" stroke-width="2"/>
+  <rect x="560" y="116" width="26" height="26" fill="#6E6B4B" stroke="#B9C0C5"/>
+  <text x="598" y="128" font-weight="700" font-size="17">Body color, about 60%</text>
+  <text x="598" y="148">Siding or the main painted walls</text>
+
+  <line x1="451" y1="250" x2="556" y2="193" stroke="#383E42" stroke-width="2"/>
+  <rect x="560" y="180" width="26" height="26" fill="#EFEAE0" stroke="#B9C0C5"/>
+  <text x="598" y="192" font-weight="700" font-size="17">Trim color, about 30%</text>
+  <text x="598" y="212">Window and door casing, corners, fascia</text>
+
+  <line x1="272" y1="372" x2="556" y2="257" stroke="#383E42" stroke-width="2"/>
+  <rect x="560" y="244" width="26" height="26" fill="#3D5747" stroke="#B9C0C5"/>
+  <text x="598" y="256" font-weight="700" font-size="17">Accent color, about 10%</text>
+  <text x="598" y="276">Front door and shutters</text>
+
+  <line x1="380" y1="200" x2="556" y2="317" stroke="#383E42" stroke-width="2"/>
+  <line x1="425" y1="412" x2="556" y2="328" stroke="#383E42" stroke-width="2"/>
+  <rect x="560" y="308" width="13" height="26" fill="#4B4F53"/><rect x="573" y="308" width="13" height="26" fill="#A65A3F"/>
+  <text x="598" y="320" font-weight="700" font-size="17">Fixed colors: roof, brick, stone</text>
+  <text x="598" y="340">You can't repaint these easily,</text>
+  <text x="598" y="358">so choose your paint around them.</text>
+</g>
+<text x="40" y="478" font-size="14" fill="#5D666C">Shown: an olive body (like Grounded), warm white trim and a deep green accent (like Webster Green) over red brick.</text>
+</svg>

@@ -213,3 +213,7 @@ img{max-width:100%}
 .signup-form .signup-status[data-state=ok]{font-weight:700}
 
 @media (max-width:600px){.author-box{flex-direction:column;align-items:flex-start}}
+.bsg-table.bsg-wrap td:last-child{white-space:normal;font-weight:400}
+.bsg-table.bsg-wrap td:first-child{font-weight:700}
+.bsg-table.bsg-wrap td,.bsg-table.bsg-wrap th{word-break:normal;overflow-wrap:normal;hyphens:manual}
+@media (max-width:600px){.bsg-table.bsg-wrap{font-size:14px}.bsg-table.bsg-wrap th,.bsg-table.bsg-wrap td{padding:8px 6px}}
