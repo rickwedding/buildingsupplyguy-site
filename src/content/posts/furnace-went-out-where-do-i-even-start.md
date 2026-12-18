@@ -144,7 +144,7 @@ If you hear "cracked heat exchanger" on a furnace that's under 15 years old, get
 
 Safety check. Five quick checks. Write down the blink code. Call a real, local HVAC company. Then use the age, the 50% rule and the $5,000 rule to decide whether to repair or replace, and don't let anyone rush you into a decision at midnight.
 
-Want help hiring the right contractor before your next breakdown? [Become a Building Supply Guy Insider](/insider) and get my checklists and the straight answers I'd give a friend.
+Want help hiring the right contractor before your next breakdown? [Sign up for my weekly email](#signup-post) and get the straight answers I'd give a friend.
 
 <script>
 (function(){

@@ -34,7 +34,7 @@ img{max-width:100%}
 .hero-button:hover{background:#c40511}
 .hero-copy .hero-eyebrow{margin:0 0 10px;font:700 14px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e6e8ea}
 .hero-copy .hero-note{margin:12px 0 0;font-size:15px;color:#d3d6da}
-#signup{scroll-margin-top:24px}
+.signup-form{scroll-margin-top:320px}
 .home-posts{padding:98px 16px 115px}
 .post-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:43px 32px;display:grid}
 .post-card{text-decoration:none;display:block}
@@ -188,5 +188,3 @@ img{max-width:100%}
 .signup-form .signup-status:empty{display:none}
 .signup-form .signup-status[data-state=error]{color:#ffd0d3}
 .signup-form .signup-status[data-state=ok]{font-weight:700}
-.insider-signup{background:#383e42;color:#fff;border-radius:4px;padding:28px;margin:24px 0}
-.insider-signup p.signup-fine{margin:4px 0 0;font-size:15px;color:#d3d6da}

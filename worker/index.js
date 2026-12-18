@@ -194,6 +194,10 @@ export default {
       if (request.method !== 'POST') return json({ ok: false, message: 'Method not allowed' }, 405);
       return subscribe(request, env, ctx);
     }
+    // The old Insider signup page now lives on the homepage.
+    if (url.pathname === '/insider' || url.pathname === '/insider/') {
+      return Response.redirect(`${url.origin}/#signup-hero`, 301);
+    }
     if (url.pathname === '/unsubscribe') {
       if (request.method !== 'GET' && request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
       return unsubscribe(request, env);
