@@ -30,8 +30,11 @@ img{max-width:100%}
 .hero-portrait{object-fit:cover;object-position:center;width:231px;height:231px}
 .hero-copy h2{letter-spacing:-.025em;margin:0 0 22px;font:700 30px/1.32 Arial,Helvetica,sans-serif}
 .hero-copy p{margin:0 0 17px;font:18px/1.6 Arial,Helvetica,sans-serif}
-.hero-button{color:#fff;background:#fa121a;border-radius:3px;padding:13px 25px;font-size:22px;font-weight:700;text-decoration:none;display:inline-block}
-.hero-button:hover{background:#e41017}
+.hero-button{color:#fff;background:#e30613;border-radius:3px;padding:13px 25px;font-size:22px;font-weight:700;text-decoration:none;display:inline-block}
+.hero-button:hover{background:#c40511}
+.hero-copy .hero-eyebrow{margin:0 0 10px;font:700 14px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e6e8ea}
+.hero-copy .hero-note{margin:12px 0 0;font-size:15px;color:#d3d6da}
+#signup{scroll-margin-top:24px}
 .home-posts{padding:98px 16px 115px}
 .post-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:43px 32px;display:grid}
 .post-card{text-decoration:none;display:block}
