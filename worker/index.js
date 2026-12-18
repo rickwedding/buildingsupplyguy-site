@@ -91,7 +91,7 @@ function welcomeEmail(firstName, unsubUrl) {
 
 Thanks for signing up for the Building Supply Guy newsletter, a weekly email for homeowners around Greater Cincinnati and Northern Kentucky.
 
-A quick hello: I'm Rick Wedding. I've spent more than 30 years in building supply, from whole-house material packages to decks and outdoor living. I see the same costly mistakes over and over, and most of them happen before the first nail goes in.
+A quick hello: I'm Rick Wedding. I've spent 39 years in building supply, from whole-house material packages to decks and outdoor living. I see the same costly mistakes over and over, and most of them happen before the first nail goes in.
 
 Each week I'll send you one short email: what to buy, what to skip, what things really cost, and how to pick a contractor you can trust.
 
