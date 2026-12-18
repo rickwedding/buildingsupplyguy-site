@@ -119,7 +119,7 @@ Most contractors find that Northern Crossarm’s KDAT more than pays for itself.
 <p class="bsg-fine">The $25 joist price is a sample; use your yard's price for the joist size you need. Counts joists and the two rim boards only. Beams, posts, blocking and hardware are extra, and your joist size depends on the span, so check your plans or ask your supplier.</p>
 </div>
 
-<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Ask your lumber yard whether KDAT is in stock or a special order before you lock in a build date. Plenty of yards only stock the common sizes, and a special order can add a week or two. Get the framing package ordered when you sign the contract, not the week the crew shows up.</p></div>
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Before you sign, ask your contractor: "Is this framed with KDAT lumber?" If the answer is no, ask for it as an upgrade. It's dried after treatment, so your deck stays straighter and tighter for years. In the Cincinnati area that runs about $500 on a 16' x 20' deck. Get it written into the contract, and if it has to be special-ordered, have them order it the day you sign.</p></div>
 
 ## What to Expect (and Not to Expect)
 
