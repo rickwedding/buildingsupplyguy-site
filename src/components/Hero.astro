@@ -3,11 +3,11 @@
 // Used under the header, and again at the end of each post (styled smaller there by CSS).
 // The form adds people to Resend (see worker/index.js).
 import SignupForm from './SignupForm.astro';
-const { formId = 'signup-hero' } = Astro.props;
+const { formId = 'signup-hero', portrait = true } = Astro.props;
 ---
 <section class="site-hero">
-  <div class="site-width hero-inner">
-    <img src="/rick-portrait.jpg" alt="Rick Wedding, the Building Supply Guy" class="hero-portrait" width="336" height="420" />
+  <div class={`site-width hero-inner${portrait ? '' : ' no-portrait'}`}>
+    {portrait && <img src="/rick-portrait.jpg" alt="Rick Wedding, the Building Supply Guy" class="hero-portrait" width="336" height="420" />}
     <div class="hero-copy">
       <p class="hero-eyebrow">A weekly email for Greater Cincinnati homeowners</p>
       <h2>Know what to buy and who to call before you spend a dime.</h2>
