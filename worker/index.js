@@ -73,7 +73,7 @@ async function subscribe(request, env, ctx) {
     return json({ ok: false, message: 'Signups open very soon. Please check back in a day or two.' }, 503);
   }
 
-  const contact = { email, unsubscribed: false, properties: { source: 'website' } };
+  const contact = { email, unsubscribed: false };
   if (firstName) contact.first_name = firstName;
   if (env.RESEND_SEGMENT_ID) contact.segments = [{ id: env.RESEND_SEGMENT_ID }];
 
