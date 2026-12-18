@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d"><title id="t">Ways to try a trend color, from small to big</title><desc id="d">Six ways to use a trend paint color, from the smallest commitment to the biggest: a front door, about a quart to a gallon; a powder room, about a gallon; an accent wall, about a gallon; a kitchen island or bathroom vanity, about a quart to a gallon; a whole room, about two gallons; and a whole-house exterior, often 15 gallons or more.</desc>
+<rect width="900" height="470" fill="#F4F5F6"/>
+<text x="40" y="50" font-size="26" font-weight="700" fill="#383E42">Try a trend color without regretting it</text>
+<text x="40" y="76" font-size="15" fill="#5D666C">Start small. If you still love it in six months, go bigger.</text>
+<g font-size="16" fill="#383E42">
+  <rect x="40" y="104" width="150" height="46" fill="#DCD999"/><text x="210" y="124" font-weight="700">1. Front door</text><text x="210" y="143" fill="#5D666C" font-size="14">A quart to a gallon. A weekend job.</text>
+  <rect x="40" y="162" width="240" height="46" fill="#9A6B5F"/><text x="300" y="182" font-weight="700">2. Powder room</text><text x="300" y="201" fill="#5D666C" font-size="14">About a gallon. Small room, big personality.</text>
+  <rect x="40" y="220" width="330" height="46" fill="#7D8E9B"/><text x="390" y="240" font-weight="700">3. Accent wall</text><text x="390" y="259" fill="#5D666C" font-size="14">About a gallon. Easy to paint over.</text>
+  <rect x="40" y="278" width="420" height="46" fill="#3D5747"/><text x="480" y="298" font-weight="700">4. Kitchen island or vanity</text><text x="480" y="317" fill="#5D666C" font-size="14">A quart to a gallon of cabinet enamel.</text>
+  <rect x="40" y="336" width="510" height="46" fill="#6E6B4B"/><text x="570" y="356" font-weight="700">5. A whole room</text><text x="570" y="375" fill="#5D666C" font-size="14">2 to 3 gallons for a typical bedroom.</text>
+  <rect x="40" y="394" width="600" height="46" fill="#6E7E89"/><text x="660" y="414" font-weight="700">6. Whole house outside</text><text x="660" y="433" fill="#5D666C" font-size="14">Often 15 gallons or more.</text>
+</g>
+<g fill="#fff" font-size="13" font-weight="700" letter-spacing="1">
+  <text x="56" y="132" fill="#383E42">SMALLEST</text>
+  <text x="56" y="422">BIGGEST COMMITMENT</text>
+</g>
+</svg>
