@@ -162,6 +162,13 @@ img{max-width:100%}
 .bsg-tip{background:#383E42;color:#fff;padding:22px 24px;margin:26px 0}
 .bsg-tip .bsg-kicker{color:#FA121A;font-weight:700;letter-spacing:2px;font-size:13px;margin-bottom:6px}
 .bsg-tip p{margin:0}
+.mid-signup{border-top:1px solid #DDE1E4;border-bottom:1px solid #DDE1E4;border-left:4px solid #FA121A;background:#F7F8F9;padding:18px 22px;margin:34px 0}
+.mid-signup>p{margin:0 0 12px;font-size:17px;line-height:1.5;color:#383E42}
+.mid-signup .signup-row input[type=email]{height:46px;font-size:16px}
+.mid-signup .signup-row .hero-button{height:46px;font-size:16px;padding:0 20px;background:#383E42}
+.mid-signup .signup-row .hero-button:hover{background:#22272a}
+.mid-signup .signup-status[data-state=error]{color:#c40511}
+.mid-signup[hidden]{display:none}
 .imported-content figure.bsg-fig img{width:100%;height:auto;display:block}
 .imported-content figure.bsg-fig figcaption{font-size:14px;color:#5D666C;margin-top:8px}
 @media (max-width:600px){.bsg-grid{grid-template-columns:1fr}.bsg-tool{padding:20px 16px}}

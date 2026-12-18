@@ -1,7 +1,7 @@
 ---
 // Newsletter signup form. Posts to /api/subscribe (worker/index.js), which adds the
 // person to Resend Contacts and sends a welcome email.
-const { id = 'signup' } = Astro.props;
+const { id = 'signup', button = 'Send Me the Newsletter' } = Astro.props;
 ---
 <form class="signup-form" id={id} action="/api/subscribe" method="post" novalidate>
   <div class="signup-row">
@@ -11,7 +11,7 @@ const { id = 'signup' } = Astro.props;
       <label for={`${id}-company`}>Company</label>
       <input id={`${id}-company`} name="company" type="text" tabindex="-1" autocomplete="off" />
     </div>
-    <button type="submit" class="hero-button">Send Me the Newsletter</button>
+    <button type="submit" class="hero-button">{button}</button>
   </div>
   <p class="signup-status" role="status" aria-live="polite"></p>
 </form>

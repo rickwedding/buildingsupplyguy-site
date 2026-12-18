@@ -91,6 +91,8 @@ Backward installation can also increase resistance to airflow, making your furna
 
 Before you slide that filter in, take two seconds to check the arrow. It seems like a small detail, but it makes a real difference in both equipment protection and air quality.
 
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Buy filters by the case, not one at a time. A multi-pack is usually cheaper per filter, and when the next one is already sitting beside the furnace, you'll actually change it. Write the install date on the cardboard frame with a marker so you never have to guess how long it's been in there.</p></div>
+
 ## The Bottom Line: Smart Filter Choices Save Money
 
 Furnace filters might seem like a minor detail in home maintenance, but the myths surrounding them can lead to expensive mistakes. Understanding how filters really work helps you make smarter choices that protect both your equipment and your wallet.

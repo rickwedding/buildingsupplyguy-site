@@ -87,6 +87,8 @@ Walk the house with your phone and tick off each check as it passes. Then answer
 <div class="bsg-btns"><button type="button" class="bsg-btn alt" data-reset>Start over</button></div>
 </div>
 
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Label your breaker panel this year. With a helper, flip one breaker at a time, see what goes dead, and write it on the panel door. When something trips at 10 p.m., or an electrician is billing you by the hour to hunt for the right circuit, a labeled panel saves real time and money.</p></div>
+
 ## When to Call a Professional
 
 While these checks can be performed by most homeowners, some situations require professional expertise. Call a licensed electrician if you discover:

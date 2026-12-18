@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import SignupForm from '../components/SignupForm.astro';
 import { render } from 'astro:content';
 import { getPosts, wordCount, readMinutes, shortDate, type Post } from '../lib/posts';
 
@@ -12,6 +13,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const { Content } = await render(post);
 const words = wordCount(post);
+// Long posts get a quiet signup strip partway down, in addition to the full one at the end.
+const showMidSignup = words >= 1000;
 const site = Astro.site!.toString().replace(/\/$/, '');
 const url = `${site}/${post.id}`;
 const jsonLd = {
@@ -36,7 +39,6 @@ const jsonLd = {
   image={post.data.image}
   jsonLd={jsonLd}
 >
-  <Hero />
   <main class="article-page">
     <h1>{post.data.title}</h1>
     <div class="article-meta">
@@ -46,6 +48,36 @@ const jsonLd = {
     <article class="imported-content">
       <Content />
     </article>
+    {showMidSignup && (
+      <aside class="mid-signup" id="mid-signup" hidden>
+        <p><strong>Finding this useful?</strong> Get one short email a week with straight answers like these.</p>
+        <SignupForm id="signup-mid" button="Sign Me Up" />
+      </aside>
+    )}
+    {showMidSignup && (
+      <script is:inline>
+        (function () {
+          // Move the strip to just before the section heading closest to the middle of the article.
+          var box = document.getElementById('mid-signup');
+          var article = document.querySelector('.article-page .imported-content');
+          if (!box || !article) return;
+          var heads = Array.prototype.filter.call(article.children, function (el) { return el.tagName === 'H2'; });
+          if (heads.length < 3) return;
+          var total = article.textContent.length, best = null, bestGap = Infinity, seen = 0;
+          for (var el = article.firstElementChild; el; el = el.nextElementSibling) {
+            var i = heads.indexOf(el);
+            if (i > 0 && i < heads.length - 1) {
+              var gap = Math.abs(seen / total - 0.5);
+              if (gap < bestGap) { bestGap = gap; best = el; }
+            }
+            seen += el.textContent.length;
+          }
+          if (!best) return;
+          article.insertBefore(box, best);
+          box.hidden = false;
+        })();
+      </script>
+    )}
     <div class="author-box"><strong>Rick Wedding</strong><p>Rick Wedding is the founder of Building Supply Guy and has been in the building materials industry since 1987. His mission is to make selecting products and services for your home less complicated.</p></div>
     <Hero formId="signup-post" />
   </main>

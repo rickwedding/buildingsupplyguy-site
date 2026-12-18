@@ -126,6 +126,8 @@ While trends provide inspiration, the best exterior color for your home depends 
 
 **Longevity:** If you’re not planning to repaint for 10-15 years, consider leaning toward the more timeless end of the trend spectrum.
 
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Never pick an exterior color from a little chip under store lights. Buy a sample quart, paint a 2-by-2-foot board, and look at it on the sunny side and the shady side of the house, in the morning and late afternoon. Colors almost always read lighter outside, so if you're torn between two, the darker one is usually the one you actually wanted.</p></div>
+
 ## The Bottom Line
 
 The 2025 color trends for exterior home finishes emphasize warmth, organic connections to nature, and personal expression. Whether you gravitate toward the earthy calm of sage green, the unexpected charm of soft orange, the drama of deep charcoals, or the timeless appeal of crisp white, this year’s palette offers options for every style and comfort level.

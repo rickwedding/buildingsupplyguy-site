@@ -119,6 +119,8 @@ Most contractors find that Northern Crossarm’s KDAT more than pays for itself.
 <p class="bsg-fine">The $25 joist price is a sample; use your yard's price for the joist size you need. Counts joists and the two rim boards only. Beams, posts, blocking and hardware are extra, and your joist size depends on the span, so check your plans or ask your supplier.</p>
 </div>
 
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Ask your lumber yard whether KDAT is in stock or a special order before you lock in a build date. Plenty of yards only stock the common sizes, and a special order can add a week or two. Get the framing package ordered when you sign the contract, not the week the crew shows up.</p></div>
+
 ## What to Expect (and Not to Expect)
 
 While Northern Crossarm’s KDAT dramatically improves lumber performance, it’s important to have realistic expectations:

@@ -63,6 +63,8 @@ Confidence is great, but overestimating your plumbing skills can lead to disaste
 
 **What to do instead:** Know your limits. Simple tasks like replacing a faucet or fixing a running toilet are great DIY projects. However, for anything involving your home’s main systems, gas lines, or repairs you’re uncertain about, hire a licensed plumber. The cost of professional service is far less than fixing a DIY disaster.
 
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Find your main water shutoff today, make sure it turns, and hang a tag on it so everyone in the house knows where it is. If it's an old valve that won't budge, have a plumber swap it for a quarter-turn ball valve next time they're out. It's a small job on a normal day and a big one during a burst pipe.</p></div>
+
 ## The Bottom Line
 
 Avoiding these common plumbing mistakes will save you money, prevent water damage, and keep your plumbing system running smoothly for years to come. When in doubt, remember that prevention and proper maintenance are always cheaper than emergency repairs. Take care of your plumbing, and it will take care of you.

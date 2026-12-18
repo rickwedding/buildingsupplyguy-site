@@ -100,6 +100,8 @@ When someone has strong preferences about cordless battery systems, finishes, or
 
 <figure><a href="https://www.homedepot.com/c/gift-cards" target="_blank" rel="noopener noreferrer"><img src="/gift-giftcard-photo.jpg" alt="Photo of The Home Depot gift card" loading="lazy"></a><figcaption><strong>The Home Depot gift card</strong><br>Available as physical or digital delivery; add a note about their next project.<br><a href="https://www.homedepot.com/c/gift-cards" target="_blank" rel="noopener noreferrer">View at Home Depot</a><br><span>Photo: The Home Depot gift card via Giant Eagle</span></figcaption></figure>
 
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Buying a cordless tool? Find out which battery brand the person already owns first. Most cordless lines only take their own batteries, and the "tool only" version in the right brand costs a lot less than a kit and doesn't leave them with a second set of chargers cluttering up the garage.</p></div>
+
 ## Before you buy
 
 - **Check what they already own.** A second drill may be less welcome than accessories for their current one.

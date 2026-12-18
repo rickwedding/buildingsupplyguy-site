@@ -77,6 +77,8 @@ In an age where sustainability matters more than ever, Eclipse delivers an eco-f
 
 The Eclipse color range captures the subtle beauty of natural wood tones and textures while eliminating the drawbacks of traditional lumber. You get the warm, organic look you love without the splitting, splintering, or rotting that comes with real wood.
 
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Before you choose a composite color, get real sample boards and leave them outside for a few days. Look at them in full sun and in shade, and step on one barefoot on a hot afternoon. Darker colors look rich in the showroom, but they get noticeably hotter underfoot than lighter ones.</p></div>
+
 ## Is Eclipse Right for Your Project?
 
 Whether you’re building a new deck from scratch, replacing an aging wooden deck, or designing an elaborate outdoor living space, Eclipse composite decking deserves serious consideration. Its combination of durability, low maintenance, environmental benefits, and aesthetic appeal makes it suitable for a wide range of residential and commercial applications.
