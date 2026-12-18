@@ -145,6 +145,12 @@ async function subscribe(request, env, ctx) {
     const detail = await res.text();
     if (/already exists|duplicate/i.test(detail)) {
       alreadyOnList = true;
+      // They signed up again, so put them back on the list if they had unsubscribed.
+      await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ unsubscribed: false }),
+      });
     } else {
       console.log('Resend contact error', res.status, detail);
       return json({ ok: false, message: 'Something went wrong. Please try again in a minute.' }, 502);
