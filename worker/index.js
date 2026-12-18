@@ -89,7 +89,7 @@ function welcomeEmail(firstName, unsubUrl) {
   const hi = firstName ? `Hi ${firstName},` : 'Hi there,';
   const text = `${hi}
 
-Thanks for signing up for the Building Supply Guy newsletter.
+Thanks for signing up for the Building Supply Guy newsletter, a weekly email for homeowners around Greater Cincinnati and Northern Kentucky.
 
 A quick hello: I'm Rick Wedding. I've spent more than 30 years in building supply, from whole-house material packages to decks and outdoor living. I see the same costly mistakes over and over, and most of them happen before the first nail goes in.
 
@@ -99,6 +99,7 @@ One favor: hit reply and tell me the next project on your list. I read every rep
 
 Rick
 The Building Supply Guy
+Serving Greater Cincinnati & Northern Kentucky
 https://buildingsupplyguy.com
 
 You're getting this because you signed up at buildingsupplyguy.com.
