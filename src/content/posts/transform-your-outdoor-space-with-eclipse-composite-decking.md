@@ -2,7 +2,7 @@
 title: "Transform Your Outdoor Space with Eclipse Composite Decking"
 description: "When it comes to creating the perfect outdoor living area, choosing the right decking material can make all the difference. Eva-Last's Eclipse decking line offers a compelling solution for homeowners and builders seeking durability, beauty, and sustainability in one innovative product."
 date: 2025-09-14
-category: "Decks and Outdoor Living"
+category: "Decks"
 words: 645
 image: "/feature-eclipse.jpg"
 ---

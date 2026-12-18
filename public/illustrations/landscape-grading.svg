@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Grade and beds around a house</title>
+<desc id="d">Side view of a house wall with a planting bed and lawn. The ground falls about 6 inches in the first 10 feet away from the foundation. The bed has 2 to 3 inches of mulch, kept a few inches below the siding. Taller shrubs are in back and lower plants in front, and a downspout extension carries water 4 to 6 feet away.</desc>
+<rect width="900" height="470" fill="#F4F5F6"/>
+<text x="40" y="48" font-size="26" font-weight="700" fill="#383E42">Get the water going the right way first</text>
+<text x="40" y="76" font-size="16" fill="#5D666C">Side view. Plants can be moved later. A wet basement is harder to fix.</text>
+<!-- house -->
+<rect x="40" y="100" width="110" height="250" fill="#DDE1E4" stroke="#383E42" stroke-width="2"/>
+<rect x="40" y="300" width="110" height="140" fill="#BFC4C8" stroke="#383E42" stroke-width="2"/>
+<text x="95" y="380" font-size="13" font-weight="700" fill="#5D666C" text-anchor="middle">FOUNDATION</text>
+<line x1="40" y1="296" x2="150" y2="296" stroke="#383E42" stroke-width="2"/>
+<!-- downspout -->
+<rect x="150" y="120" width="12" height="190" fill="#B9C0C5" stroke="#383E42" stroke-width="1.5"/>
+<path d="M150 306 L162 306 L268 324 L264 334 L150 316 Z" fill="#B9C0C5" stroke="#383E42" stroke-width="1.5"/>
+<!-- ground: slope from 312 at house to 336 at x=630, then flat -->
+<path d="M150 312 L630 336 L860 340 L860 470 L150 470 Z" fill="#B79A72"/>
+<path d="M150 312 L330 321 L330 312 L150 303 Z" fill="#5B3A24"/>
+<path d="M330 321 L630 336 L860 340" stroke="#6F9A4F" stroke-width="8" fill="none"/>
+<!-- plants -->
+<ellipse cx="200" cy="270" rx="34" ry="44" fill="#4F7F3E"/>
+<ellipse cx="268" cy="292" rx="26" ry="22" fill="#6F9A4F"/>
+<ellipse cx="312" cy="306" rx="14" ry="10" fill="#8DB56A"/>
+<!-- water arrows -->
+<g fill="#4A90C8"><path d="M300 332 L380 344 L378 334 L398 347 L376 356 L378 348 L298 340 Z"/><path d="M500 346 L580 354 L578 344 L598 357 L576 366 L578 358 L498 354 Z"/></g>
+<!-- dimensions -->
+<g stroke="#383E42" stroke-width="2"><line x1="150" y1="420" x2="630" y2="420"/><line x1="150" y1="412" x2="150" y2="428"/><line x1="630" y1="412" x2="630" y2="428"/></g>
+<text x="390" y="446" font-size="16" font-weight="700" fill="#383E42" text-anchor="middle">First 10 feet: at least 6 in of fall away from the house</text>
+<g font-size="16" fill="#383E42">
+<line x1="160" y1="300" x2="420" y2="190" stroke="#383E42" stroke-width="1.5"/><text x="426" y="186" font-weight="700">Keep soil and mulch a few inches</text><text x="426" y="206" font-weight="700">below the siding</text>
+<line x1="270" y1="314" x2="520" y2="244" stroke="#383E42" stroke-width="1.5"/><text x="526" y="240" font-weight="700">2 to 3 in of mulch</text><text x="526" y="260" font-size="14" fill="#5D666C">pulled back from stems and trunks</text>
+<line x1="230" y1="236" x2="420" y2="120" stroke="#383E42" stroke-width="1.5"/><text x="426" y="118" font-weight="700">Tall in back, low in front</text><text x="426" y="138" font-size="14" fill="#5D666C">beds 4 to 6 ft deep look right beside a deck</text>
+<line x1="266" y1="330" x2="700" y2="300" stroke="#383E42" stroke-width="1.5"/><text x="706" y="296" font-weight="700">Downspouts out</text><text x="706" y="316" font-size="14" fill="#5D666C">4 to 6 ft from the house</text>
+</g>
+</svg>

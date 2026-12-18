@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">How a fence post should be set</title>
+<desc id="d">Cross-section of a fence post set in the ground. About one third of the post is buried, at least 2 feet, and below the local frost line where required. The hole is about three times the post width. A few inches of gravel at the bottom lets water drain, concrete fills around the post, and the top of the concrete slopes away from the post so water runs off.</desc>
+<rect width="900" height="480" fill="#F4F5F6"/>
+<text x="40" y="48" font-size="26" font-weight="700" fill="#383E42">How a fence post should be set</text>
+<text x="40" y="76" font-size="16" fill="#5D666C">Boards can be swapped in an afternoon. A leaning post means digging out concrete.</text>
+<rect x="0" y="230" width="900" height="250" fill="#B79A72"/><rect x="0" y="224" width="900" height="8" fill="#6F9A4F"/>
+<!-- hole -->
+<rect x="230" y="232" width="120" height="226" fill="#C9A982"/>
+<!-- gravel -->
+<rect x="230" y="420" width="120" height="38" fill="#9AA0A5"/>
+<g fill="#6F767B"><circle cx="246" cy="432" r="5"/><circle cx="268" cy="444" r="6"/><circle cx="292" cy="430" r="5"/><circle cx="318" cy="446" r="6"/><circle cx="338" cy="432" r="5"/><circle cx="256" cy="450" r="4"/><circle cx="306" cy="452" r="4"/></g>
+<!-- concrete -->
+<path d="M230 420 L350 420 L350 240 L300 226 L280 226 L230 240 Z" fill="#BFC4C8" stroke="#383E42" stroke-width="2"/>
+<!-- post -->
+<rect x="272" y="96" width="36" height="334" fill="#D9C48A" stroke="#383E42" stroke-width="2"/>
+<!-- rails/boards hint -->
+<rect x="308" y="112" width="160" height="12" fill="#C9B072" stroke="#383E42" stroke-width="2"/>
+<rect x="308" y="196" width="160" height="12" fill="#C9B072" stroke="#383E42" stroke-width="2"/>
+<!-- frost line -->
+<line x1="40" y1="400" x2="860" y2="400" stroke="#383E42" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="860" y="392" font-size="14" fill="#383E42" text-anchor="end">Local frost line (varies by state)</text>
+<!-- dims -->
+<g stroke="#383E42" stroke-width="2"><line x1="200" y1="232" x2="200" y2="430"/><line x1="192" y1="232" x2="208" y2="232"/><line x1="192" y1="430" x2="208" y2="430"/></g>
+<text x="186" y="320" font-size="16" font-weight="700" fill="#383E42" text-anchor="end">About 1/3</text>
+<text x="186" y="340" font-size="14" fill="#5D666C" text-anchor="end">of the post,</text>
+<text x="186" y="358" font-size="14" fill="#5D666C" text-anchor="end">at least 2 ft</text>
+<g stroke="#383E42" stroke-width="2"><line x1="230" y1="468" x2="350" y2="468"/><line x1="230" y1="462" x2="230" y2="474"/><line x1="350" y1="462" x2="350" y2="474"/></g>
+<g font-size="16" fill="#383E42">
+<line x1="304" y1="230" x2="520" y2="250" stroke="#383E42" stroke-width="2"/><text x="526" y="248" font-weight="700">Slope the top away</text><text x="526" y="268" font-size="14" fill="#5D666C">so water runs off, not into the post</text>
+<line x1="350" y1="330" x2="520" y2="322" stroke="#383E42" stroke-width="2"/><text x="526" y="320" font-weight="700">Concrete</text><text x="526" y="340" font-size="14" fill="#5D666C">hole about 3 times the post width</text><text x="526" y="356" font-size="14" fill="#5D666C">(10 to 12 in for a 4x4)</text>
+<line x1="350" y1="440" x2="520" y2="440" stroke="#383E42" stroke-width="2"/><text x="526" y="438" font-weight="700">3 to 4 in of gravel</text><text x="526" y="458" font-size="14" fill="#5D666C">lets water drain away from the end</text>
+<text x="526" y="132" font-weight="700">Posts 6 to 8 ft apart</text><text x="526" y="152" font-size="14" fill="#5D666C">Gate posts: go one size up and deeper</text>
+</g>
+</svg>

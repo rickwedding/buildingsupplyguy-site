@@ -11,4 +11,12 @@
 /blog / 301
 
 # Retired posts -> their replacements
-/2025-color-trends-for-exterior-home-finishes /paint-color-trends 301
+
+# Retired posts (site went all outdoor living, Dec 2026) -> Guides
+/2025-color-trends-for-exterior-home-finishes /guides 301
+/paint-color-trends /guides 301
+/holiday-gift-guide-for-homeowners-and-diyers /guides 301
+/furnace-went-out-where-do-i-even-start /guides 301
+/8-electrical-safety-checks-homeowners-should-do-annually /guides 301
+/5-myths-about-furnace-filters-you-need-to-know /guides 301
+/plumbing-mistakes-you-need-to-avoid /guides 301

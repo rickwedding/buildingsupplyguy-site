@@ -124,14 +124,6 @@ img{max-width:100%}
 }
 .article-page{width:min(1100px,100% - 40px)}
 .article-page>.imported-content,.article-page>.article-meta,.article-page>.author-box{width:min(800px,100%);margin-left:auto;margin-right:auto}
-.imported-content figure:has(img[src^=\/gift-]){background:#f9faf9;border:1px solid #d9dfdc;border-radius:10px;grid-template-columns:210px 1fr;align-items:center;gap:20px;margin:20px 0 32px;padding:16px;display:grid}
-.imported-content figure:has(img[src^=\/gift-]) img{border-radius:6px;width:100%;height:auto;display:block}
-.imported-content figure:has(img[src^=\/gift-]) figcaption{font-size:16px;line-height:1.55}
-.imported-content figure:has(img[src^=\/gift-]) figcaption strong{color:#263039;font-size:19px}
-.imported-content figure:has(img[src^=\/gift-]) figcaption a{color:#fff;background:#c6342d;border-radius:4px;margin-top:10px;padding:8px 14px;font-weight:700;text-decoration:none;display:inline-block}
-.imported-content figure:has(img[src^=\/gift-]) figcaption a:hover{background:#9f2722}
-@media (max-width:600px){.imported-content figure:has(img[src^=\/gift-]){grid-template-columns:1fr}
-.imported-content figure:has(img[src^=\/gift-]) img{object-fit:contain;max-height:240px}
 }
 @media (min-width:901px){.article-page{width:min(1200px,100% - 40px)}
 .article-page h1{font-size:56px}
@@ -217,3 +209,9 @@ img{max-width:100%}
 .bsg-table.bsg-wrap td:first-child{font-weight:700}
 .bsg-table.bsg-wrap td,.bsg-table.bsg-wrap th{word-break:normal;overflow-wrap:normal;hyphens:manual}
 @media (max-width:600px){.bsg-table.bsg-wrap{font-size:14px}.bsg-table.bsg-wrap th,.bsg-table.bsg-wrap td{padding:8px 6px}}
+.bsg-check.bsg-found input:checked+span{color:#383E42;text-decoration:none;font-weight:700}
+.bsg-check h5{margin:18px 0 4px;font:700 13px Arial,Helvetica,sans-serif;letter-spacing:1.5px;color:#FA121A;text-transform:uppercase}
+.bsg-list{margin:14px 0 0;background:#fff;padding:14px 18px;font-size:15px;line-height:1.55}
+.bsg-list table{width:100%;border-collapse:collapse}.bsg-list td{padding:5px 0;border-bottom:1px solid #EEF0F2}.bsg-list td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.bsg-check .bsg-grid label{display:block;padding:0;border:0;font-weight:700;font-size:15px;cursor:default}
+.bsg-check .bsg-grid input{width:100%;height:auto;margin-top:6px}

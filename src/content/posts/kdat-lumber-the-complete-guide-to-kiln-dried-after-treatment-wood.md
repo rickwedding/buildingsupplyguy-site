@@ -2,7 +2,7 @@
 title: "KDAT Lumber: The Complete Guide to Kiln Dried After Treatment Wood"
 description: "When it comes to building decks, fences, and outdoor structures, choosing the right lumber can make all the difference between a project that lasts and one that warps, twists, and requires constant callbacks."
 date: 2025-09-21
-category: "Decks and Outdoor Living"
+category: "Decks"
 words: 1750
 image: "/feature-kdat.jpg"
 ---

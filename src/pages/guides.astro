@@ -4,11 +4,11 @@ import { getPosts, CATEGORIES, categoryId } from '../lib/posts';
 
 const posts = await getPosts();
 ---
-<Base title="Home Improvement Guides | Building Supply Guy" description="Home improvement guides from Building Supply Guy: decks and outdoor living, roofing and siding, kitchens and baths, HVAC, plumbing and electrical, and pro tips for Greater Cincinnati homeowners.">
+<Base title="Outdoor Living Guides | Building Supply Guy" description="Outdoor living guides from Building Supply Guy: decks, railings, fencing, concrete patios, pavers and hardscape, outdoor kitchens, pergolas and landscaping, with calculators and straight answers for homeowners.">
   <main class="inner-page resources-content">
     <header class="guides-intro">
       <h1>Guides</h1>
-      <p>Straight answers from your Greater Cincinnati home improvement guide.</p>
+      <p>Straight answers on decks, fences, patios and everything else in your backyard.</p>
     </header>
     {CATEGORIES.map((cat) => {
       const list = posts.filter((p) => p.data.category === cat);
