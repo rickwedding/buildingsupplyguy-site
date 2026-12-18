@@ -1,10 +1,28 @@
 <header class="site-header">
   <div class="site-width nav">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
     <a href="/" class="brand"><img src="/bsg-logo.png" alt="Building Supply Guy" /></a>
-    <nav aria-label="Main navigation">
+    <nav id="main-nav" aria-label="Main navigation">
       <a href="/resources">Resources</a>
       <a href="/about">About</a>
       <a href="/media">Media</a>
     </nav>
   </div>
 </header>
+
+<script>
+  // Mobile hamburger menu: opens and closes the nav on small screens.
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const header = document.querySelector('.site-header');
+  if (toggle && header) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  }
+</script>
