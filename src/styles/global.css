@@ -176,3 +176,15 @@ img{max-width:100%}
 .bsg-chips button:focus-visible,.bsg-btn:focus-visible{outline:3px solid #FA121A;outline-offset:2px}
 .bsg-grid input[type=range]{padding:0;border:0;accent-color:#FA121A;background:transparent;height:32px}
 .imported-content iframe[src*="youtube.com"],.imported-content iframe[src*="youtu.be"]{aspect-ratio:16/9;height:auto;min-height:0;margin:24px 0}
+
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.signup-form{max-width:680px}
+.signup-row{display:flex;flex-wrap:wrap;gap:12px}
+.signup-row input[type=email]{flex:1 1 260px;min-width:0;height:56px;box-sizing:border-box;padding:0 18px;font:18px Arial,Helvetica,sans-serif;border:1px solid #9aa0a6;border-radius:3px;background:#fff;color:#1f2124}
+.signup-row .hero-button{border:0;cursor:pointer;font-family:Arial,Helvetica,sans-serif;height:56px;padding:0 25px}
+.signup-row .hero-button:disabled{opacity:.7;cursor:wait}
+.signup-form .signup-status{margin:10px 0 0;font-size:16px;min-height:1.4em}
+.signup-form .signup-status[data-state=error]{color:#ffd0d3}
+.signup-form .signup-status[data-state=ok]{font-weight:700}
+.insider-signup{background:#383e42;color:#fff;border-radius:4px;padding:28px;margin:24px 0}
+.insider-signup p.signup-fine{margin:4px 0 0;font-size:15px;color:#d3d6da}

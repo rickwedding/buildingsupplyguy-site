@@ -1,10 +1,15 @@
 {
-  // Cloudflare Worker that serves the built static site from ./dist
+  // Cloudflare Worker: serves the built static site from ./dist,
+  // and worker/index.js handles newsletter signups at /api/subscribe (Resend).
   "name": "buildingsupplyguy-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
 }

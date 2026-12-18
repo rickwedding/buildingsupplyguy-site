@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SignupForm from '../components/SignupForm.astro';
 ---
 <Base title="BSG Insider | Building Supply Guy" description="Join BSG Insider for expert home improvement tips, help choosing contractors and trades, project ideas, and live Q&A with Rick Wedding.">
   <main class="inner-page imported-content">
@@ -37,7 +38,7 @@ import Base from '../layouts/Base.astro';
 
 <p><strong>Sign up below and get instant access to our Insider community.</strong></p>
 
-<iframe id="signup" src="https://subscribe-forms.beehiiv.com/4f6f8d11-10be-4fb5-aae5-9e56bae26660" title="Embedded media" loading="lazy" allowfullscreen></iframe>
+<div class="insider-signup"><SignupForm id="signup" /><p class="signup-fine">Free. No spam. Unsubscribe anytime.</p></div>
 
 <p></p>
   </main>

@@ -1,0 +1,50 @@
+---
+// Newsletter signup form. Posts to /api/subscribe (worker/index.js), which adds the
+// person to Resend Contacts and sends a welcome email.
+const { id = 'signup' } = Astro.props;
+---
+<form class="signup-form" id={id} action="/api/subscribe" method="post" novalidate>
+  <div class="signup-row">
+    <label class="visually-hidden" for={`${id}-email`}>Email address</label>
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" placeholder="Your email address" required />
+    <div class="visually-hidden" aria-hidden="true">
+      <label for={`${id}-company`}>Company</label>
+      <input id={`${id}-company`} name="company" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <button type="submit" class="hero-button">Send Me the Newsletter</button>
+  </div>
+  <p class="signup-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.signup-form').forEach((form) => {
+    if (form.dataset.ready) return;
+    form.dataset.ready = '1';
+    const status = form.querySelector<HTMLElement>('.signup-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        status.dataset.state = 'error';
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Signing you up…';
+      status.dataset.state = '';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = await res.json();
+        status.textContent = data.message || (data.ok ? "You're in!" : 'Something went wrong. Please try again.');
+        status.dataset.state = data.ok ? 'ok' : 'error';
+        if (data.ok) form.reset();
+      } catch {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.dataset.state = 'error';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
