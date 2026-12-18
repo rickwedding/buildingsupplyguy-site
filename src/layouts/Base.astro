@@ -15,7 +15,7 @@ interface Props {
 
 const {
   title = 'Building Supply Guy | Home Improvement, Less Complicated',
-  description = 'Practical home improvement advice and product guidance for Greater Cincinnati homeowners from Rick Wedding, the Building Supply Guy.',
+  description = 'Practical home improvement advice and product guidance for homeowners from Rick Wedding, the Building Supply Guy.',
   image = '/rick-wedding.png',
   jsonLd,
   noindex = false,
@@ -40,7 +40,7 @@ const siteSchema = {
       url: `${site}/`,
       logo: `${site}/bsg-logo.png`,
       founder: { '@id': `${site}/#rick` },
-      areaServed: 'Greater Cincinnati',
+      areaServed: { '@type': 'Country', name: 'United States' },
     },
     {
       '@type': 'Person',
