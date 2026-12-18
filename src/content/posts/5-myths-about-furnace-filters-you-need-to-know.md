@@ -2,7 +2,7 @@
 title: "5 Myths About Furnace Filters You Need to Stop Believing"
 description: "Your furnace filter is one of the hardest-working components in your home, yet it's probably the most misunderstood. Believing the wrong information about furnace filters can cost you hundreds of dollars in wasted energy."
 date: 2025-10-11
-category: "Pro Tips"
+category: "Heating, Cooling, Plumbing and Electrical"
 words: 1311
 image: "/feature-furnace-filters.jpg"
 ---

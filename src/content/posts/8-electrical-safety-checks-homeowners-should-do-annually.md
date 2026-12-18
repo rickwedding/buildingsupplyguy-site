@@ -2,7 +2,7 @@
 title: "8 Electrical Safety Checks Homeowners Should Do Annually"
 description: "Your home's electrical system works quietly behind the walls, keeping your lights on and devices running. But like any critical system, it needs regular attention to stay safe and functional."
 date: 2025-10-04
-category: "Pro Tips"
+category: "Heating, Cooling, Plumbing and Electrical"
 words: 970
 image: "/feature-electrical.jpg"
 ---

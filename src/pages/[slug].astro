@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import SignupForm from '../components/SignupForm.astro';
 import { render } from 'astro:content';
-import { getPosts, wordCount, readMinutes, shortDate, type Post } from '../lib/posts';
+import { getPosts, wordCount, readMinutes, shortDate, categoryId, type Post } from '../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -43,7 +43,7 @@ const jsonLd = {
     <h1>{post.data.title}</h1>
     <div class="article-meta">
       <span>By Rick Wedding · <strong>Updated:</strong> {shortDate(post.data.date)} · {words.toLocaleString('en-US')} words · {readMinutes(words)} min read</span>
-      <a href="/guides">{post.data.category}</a>
+      <a href={`/guides#${categoryId(post.data.category)}`}>{post.data.category}</a>
     </div>
     <article class="imported-content">
       <Content />

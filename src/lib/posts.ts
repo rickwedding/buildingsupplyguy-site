@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'posts'>;
 
-export const CATEGORIES = ['Decks and Outdoor Living', 'Exterior Finishes', 'Pro Tips'] as const;
+export { CATEGORIES, categoryId } from './categories';
 
 /** All published posts, newest first. */
 export async function getPosts(): Promise<Post[]> {

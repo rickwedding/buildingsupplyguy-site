@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getPosts, CATEGORIES } from '../lib/posts';
+import { getPosts, CATEGORIES, categoryId } from '../lib/posts';
 
 const posts = await getPosts();
 ---
-<Base title="Home Improvement Guides | Building Supply Guy" description="Home improvement guides from Building Supply Guy: decks and outdoor living, exterior finishes, and pro tips for Greater Cincinnati homeowners.">
+<Base title="Home Improvement Guides | Building Supply Guy" description="Home improvement guides from Building Supply Guy: decks and outdoor living, roofing and siding, kitchens and baths, heating, cooling, plumbing and electrical, and pro tips for Greater Cincinnati homeowners.">
   <main class="inner-page resources-content">
     <header class="guides-intro">
       <h1>Guides</h1>
@@ -13,7 +13,7 @@ const posts = await getPosts();
     {CATEGORIES.map((cat) => {
       const list = posts.filter((p) => p.data.category === cat);
       return list.length > 0 && (
-        <section>
+        <section id={categoryId(cat)}>
           <h2>{cat}</h2>
           <ul>
             {list.map((p) => <li><a href={`/${p.id}`}>{p.data.title}</a></li>)}

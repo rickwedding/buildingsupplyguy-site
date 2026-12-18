@@ -14,9 +14,18 @@ Front matter:
     title: "Post title"
     description: "Excerpt shown on the home page"
     date: 2026-12-20
-    category: "Pro Tips"   # or "Decks and Outdoor Living" / "Exterior Finishes"
+    category: "Pro Tips"   # see the list below
     image: "/post-my-post.png"   # put the image in public/
     ---
+
+Categories (exact spelling):
+- Decks and Outdoor Living: decks, railing, fencing, patios, pavers, outdoor kitchens
+- Outside the House: roofing, siding, gutters, windows, exterior doors, paint
+- Inside the House: kitchens, bathrooms, basements, flooring, interior doors and trim
+- Heating, Cooling, Plumbing and Electrical: furnaces, AC, water heaters, plumbing, electrical
+- Pro Tips: short advice that applies to any project, and gift guides
+
+A category only shows on the Guides page once it has a post.
 
 Word count and read time are worked out automatically. The post appears on the
 home page, the Guides page and the sitemap.
