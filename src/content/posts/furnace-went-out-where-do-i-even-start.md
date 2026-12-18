@@ -13,14 +13,14 @@ Here's the order I'd go in: safety first, five quick checks, then the right phon
 
 ## Safety first
 
-<div class="bsg-alert"><strong>Smell gas? Stop reading.</strong><br>Get everyone out of the house. Don't flip light switches, don't start the car in an attached garage, and don't use your phone until you're outside. Then call 911 or your gas company's emergency line. It's printed on your gas bill, so save it in your phone today, before you ever need it. If a carbon monoxide alarm is going off, same thing: get out and call 911.</div>
+<div class="bsg-alert"><strong>Smell gas? Stop reading.</strong><br>Get everyone out of the house. Don't flip light switches, don't start the car in an attached garage, and don't use your phone until you're outside. Then call 911 or Duke Energy's gas leak line at 800-634-4300. If a carbon monoxide alarm is going off, same thing: get out and call 911.</div>
 
 No gas smell and no CO alarm? Good. Work through the checklist below. You can tick items off as you go, and print it to keep by the furnace for next time.
 
 <div class="bsg-tool bsg-check" id="bsg-checklist">
 <h4>Furnace out: first-hour checklist</h4>
 <p class="bsg-sub">Work top to bottom. Most "dead" furnaces are fixed by one of the first five.</p>
-<div class="bsg-stop">Smell gas or hear a CO alarm? Skip this list. Leave the house, then call 911 or your gas company's emergency line.</div>
+<div class="bsg-stop">Smell gas or hear a CO alarm? Skip this list. Leave the house and call 911 or Duke Energy at 800-634-4300.</div>
 <label><input type="checkbox"><span><b>Thermostat:</b> set to HEAT, set 3–5 degrees above room temperature, new batteries if it takes them.</span></label>
 <label><input type="checkbox"><span><b>Breaker:</b> find the furnace breaker in the panel. If it tripped, reset it once. If it trips again, leave it off and call.</span></label>
 <label><input type="checkbox"><span><b>Service switch:</b> the light switch on or near the furnace is ON.</span></label>
@@ -90,7 +90,7 @@ Once you have a repair quote, plug it in here. If you don't have a replacement q
 
 ## Rough budget
 
-Here's what these jobs typically cost in 2026, parts and labor together. These are national ranges. Your quotes will vary by where you live, and they'll depend on the furnace, how easy it is to get to, and whether it's an after-hours call.
+Here's what these jobs typically cost in 2026, parts and labor together. These are national ranges. Your quotes in Greater Cincinnati and Northern Kentucky will depend on the furnace, how easy it is to get to, and whether it's an after-hours call.
 
 <table class="bsg-table">
 <thead><tr><th>Job</th><th>Typical cost</th></tr></thead>
@@ -168,7 +168,7 @@ Want help hiring the right contractor before your next breakdown? [Sign up for m
       var items=Array.prototype.map.call(box.querySelectorAll('label span'),function(s){return '<li>'+s.innerHTML+'</li>';}).join('');
       var w=window.open('','_blank');
       if(!w){window.print();return;}
-      w.document.write('<!doctype html><title>Furnace out: first-hour checklist</title><style>body{font:16px/1.5 Arial,Helvetica,sans-serif;color:#222;max-width:680px;margin:30px auto;padding:0 20px}h1{font-size:24px;margin:0 0 4px}.s{background:#FA121A;color:#fff;padding:10px 12px;font-weight:700;margin:14px 0}ul{list-style:none;padding:0}li{padding:9px 0 9px 34px;border-bottom:1px solid #ccc;position:relative}li:before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border:2px solid #383E42}.f{font-size:13px;color:#555;margin-top:18px}</'+'style><h1>Furnace out: first-hour checklist</h1><div>Building Supply Guy · buildingsupplyguy.com</div><div class="s">Smell gas or hear a CO alarm? Leave the house. Call 911 or your gas company\'s emergency line.</div><ul>'+items+'</ul><p class="f">My HVAC company: ______________________ &nbsp; Phone: ______________<br>Furnace age: ______ &nbsp; Blink code: ______</p>');
+      w.document.write('<!doctype html><title>Furnace out: first-hour checklist</title><style>body{font:16px/1.5 Arial,Helvetica,sans-serif;color:#222;max-width:680px;margin:30px auto;padding:0 20px}h1{font-size:24px;margin:0 0 4px}.s{background:#FA121A;color:#fff;padding:10px 12px;font-weight:700;margin:14px 0}ul{list-style:none;padding:0}li{padding:9px 0 9px 34px;border-bottom:1px solid #ccc;position:relative}li:before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border:2px solid #383E42}.f{font-size:13px;color:#555;margin-top:18px}</'+'style><h1>Furnace out: first-hour checklist</h1><div>Building Supply Guy · buildingsupplyguy.com</div><div class="s">Smell gas or hear a CO alarm? Leave the house. Call 911 or Duke Energy at 800-634-4300.</div><ul>'+items+'</ul><p class="f">My HVAC company: ______________________ &nbsp; Phone: ______________<br>Furnace age: ______ &nbsp; Blink code: ______</p>');
       w.document.close();w.focus();w.print();
     });
   }
