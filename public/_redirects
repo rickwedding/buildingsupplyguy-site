@@ -1,5 +1,7 @@
 # Old WordPress addresses -> new pages
-/category/* /resources 301
+/resources /guides 301
+/resources/ /guides 301
+/category/* /guides 301
 /:slug/feed/ /:slug 301
 /:slug/feed /:slug 301
 /feed/ / 301

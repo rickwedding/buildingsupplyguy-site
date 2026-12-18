@@ -136,6 +136,10 @@ img{max-width:100%}
 .resources-content{margin-bottom:155px;padding-left:15px}
 .resources-content ul{list-style:outside}
 .resources-content section{margin-bottom:35px}
+.guides-intro{margin:0 0 45px}
+.guides-intro h1{letter-spacing:-.03em;margin:0 0 8px;font:800 52px/1.1 Arial,Helvetica,sans-serif}
+.guides-intro p{margin:0;font-size:20px;color:#555}
+@media (max-width:650px){.guides-intro h1{font-size:40px}.guides-intro p{font-size:18px}}
 .inner-page.imported-content:not(.legal-content) h2{margin-bottom:35px;line-height:1.2}
 .inner-page.imported-content:not(.legal-content) p{margin-bottom:35px}
 /* Building Supply Guy post tools and illustrations */

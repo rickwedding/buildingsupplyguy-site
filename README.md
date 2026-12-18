@@ -19,7 +19,7 @@ Front matter:
     ---
 
 Word count and read time are worked out automatically. The post appears on the
-home page, the Resources page and the sitemap.
+home page, the Guides page and the sitemap.
 
 ## Deploy to Cloudflare
 Push this repo to GitHub, then in Cloudflare: Workers & Pages → Create → Import a
