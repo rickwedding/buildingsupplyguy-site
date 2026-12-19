@@ -245,7 +245,7 @@ async function upsertContact(env, email, firstName, props) {
   if (/already exists|duplicate/i.test(detail)) {
     // Already on the list: resubscribe them and record what they're working on now.
     const upd = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}`, {
-      method: 'PATCH', headers: auth, body: JSON.stringify({ unsubscribed: false, properties: props.source === 'calculator' ? { project: props.project } : props }),
+      method: 'PATCH', headers: auth, body: JSON.stringify({ unsubscribed: false, properties: props }),
     });
     if (!upd.ok) {
       console.log('Resend contact update error', upd.status, await upd.text());
@@ -349,7 +349,8 @@ async function estimate(request, env, ctx) {
 
   let unsubUrl = '';
   if (data.subscribe === true || data.subscribe === 'on' || data.subscribe === 'true') {
-    const c = await upsertContact(env, email, '', { project, timeline: 'soon', source: 'calculator' });
+    // No timeline here, so a calculator visit doesn't overwrite what they told us at signup.
+    const c = await upsertContact(env, email, '', { project, source: 'calculator' });
     if (c.ok) unsubUrl = await unsubscribeUrl(env, origin, email);
   }
   sendEmail(env, ctx, email, estimateEmail(est, project, unsubUrl), unsubUrl);
