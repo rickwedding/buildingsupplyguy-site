@@ -394,6 +394,7 @@ img{max-width:100%}
 .dir-field .req{color:#e30613}
 .dir-field input,.dir-field select,.dir-field textarea{font:16px/1.4 Arial,Helvetica,sans-serif;color:#1f2124;border:1.5px solid #b9c0c5;border-radius:4px;padding:11px 12px;background:#fff;width:100%;min-width:0}
 .dir-field textarea{min-height:130px;resize:vertical}
+.dir-field select{appearance:none;-webkit-appearance:none;height:auto;line-height:1.4;cursor:pointer;padding-right:36px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235D666C' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 14px center no-repeat}
 .dir-field input:focus,.dir-field select:focus,.dir-field textarea:focus{outline:none;border-color:#383e42;box-shadow:0 0 0 3px rgba(56,62,66,.12)}
 .dir-counter{font:400 12px Arial;color:#5d666c;align-self:flex-end}
 .dir-pills{display:flex;flex-wrap:wrap;gap:8px}

@@ -30,7 +30,7 @@ const thisYear = new Date().getFullYear();
             </div>
             <label class="dir-field">Your name <span class="req">*</span><input name="contact_name" required maxlength="80" autocomplete="name" /></label>
             <label class="dir-field">Phone <span class="req">*</span><input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="(555) 555-5555" /></label>
-            <label class="dir-field">Email <span class="req">*</span> <small>Private unless you choose to show it. Used to approve and edit your listing.</small><input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+            <label class="dir-field">Email <span class="req">*</span><input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="you@yourcompany.com" /><small>Private unless you choose to show it. Used to approve and edit your listing.</small></label>
             <label class="dir-field">Website<input name="website" maxlength="300" placeholder="yourcompany.com" autocomplete="url" /></label>
             <div class="dir-field full">
               <label class="dir-check"><input type="checkbox" name="show_phone" checked /> Show my phone number on my listing</label>
@@ -49,7 +49,7 @@ const thisYear = new Date().getFullYear();
               <select name="state" required><option value="">Choose a state</option>{STATES.map(([k, l]) => <option value={k}>{l}</option>)}</select>
             </label>
             <label class="dir-field">ZIP code <span class="req">*</span><input name="zip" required maxlength="10" inputmode="numeric" autocomplete="postal-code" /></label>
-            <label class="dir-field">Hours <small>e.g. Mon–Fri 7–5, Sat by appointment</small><input name="hours" maxlength="150" /></label>
+            <label class="dir-field">Hours<input name="hours" maxlength="150" placeholder="e.g. Mon–Fri 7–5, Sat by appointment" /></label>
             <label class="dir-field full">Service area <small>Cities, counties or how far you'll travel</small><textarea name="service_area" maxlength="400" style="min-height:80px" placeholder="Mason, West Chester, Lebanon, Loveland, all of Warren and Butler counties, about 30 miles"></textarea></label>
             <label class="dir-check full"><input type="checkbox" name="show_address" /> Show my street address on my listing</label>
           </div>
