@@ -46,7 +46,7 @@ img{max-width:100%}
 .site-footer{color:#fff;text-align:center;background:#383e42;padding:46px 10px;font:700 14px/1.6 Arial,Helvetica,sans-serif}
 .site-footer a{color:#fff;margin-left:6px;text-decoration:underline}
 .footer-promo{margin-bottom:12px;white-space:nowrap}
-@media (max-width:700px){.footer-promo .promo-tail{display:none}.footer-promo{font-size:13px}}
+@media (max-width:780px){.footer-promo .promo-tail{display:none}.footer-promo{font-size:13px}}
 .inner-page{width:min(800px,100% - 40px);min-height:360px;margin:95px auto 100px}
 .resources-content h2{letter-spacing:-.03em;margin:0 0 10px;font:800 44px/1.18 Arial,Helvetica,sans-serif}
 .resources-content ul{margin:0;padding-left:39px}
