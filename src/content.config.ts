@@ -8,6 +8,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(), // set when a post is meaningfully revised; used for the sitemap's lastmod
     category: z.enum(CATEGORIES),
     image: z.string(),
     words: z.number().optional(),
