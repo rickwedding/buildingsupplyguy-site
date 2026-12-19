@@ -1,0 +1,142 @@
+---
+// Rick's approval screen for Find a Pro. Nothing a contractor sends goes live until it's approved here.
+// Admins are listed in wrangler.jsonc -> DIRECTORY_ADMIN_EMAILS. Sign in with an emailed link.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Review Listings | Find a Pro Admin" noindex>
+  <main class="dir-admin">
+    <div class="dir-admin-top">
+      <h1>Find a Pro: review listings</h1>
+      <div id="admin-user"></div>
+    </div>
+    <div id="admin-root"><div class="dir-skel" style="height:220px"></div></div>
+  </main>
+</Base>
+
+<script>
+  const root = document.getElementById('admin-root')!;
+  const userBox = document.getElementById('admin-user')!;
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const TABS: [string, string][] = [['pending', 'New'], ['changes', 'Changes'], ['live', 'Live'], ['rejected', 'Declined'], ['hidden', 'Hidden']];
+  let tab = new URLSearchParams(location.search).get('tab') || 'pending';
+  let trades: Record<string, string> = {};
+
+  const FIELDS: [string, string][] = [
+    ['name', 'Business'], ['trades', 'Trades'], ['contact_name', 'Contact'], ['phone', 'Phone'], ['email', 'Email'], ['website', 'Website'],
+    ['address', 'Street address'], ['city', 'City'], ['state', 'State'], ['zip', 'ZIP'], ['service_area', 'Service area'], ['hours', 'Hours'],
+    ['year_started', 'Started'], ['licensed', 'Licensed'], ['license_number', 'License #'], ['insured', 'Insured'], ['bonded', 'Bonded'],
+    ['free_estimates', 'Free estimates'], ['financing', 'Financing'], ['warranty', 'Warranty'], ['services', 'Services'], ['brands', 'Brands'],
+    ['about', 'About'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['google', 'Google profile'],
+    ['show_phone', 'Show phone'], ['show_email', 'Show email'], ['show_address', 'Show address'],
+  ];
+  function fmt(k: string, v: any) {
+    if (v === true) return 'Yes';
+    if (v === false || v == null || v === '') return '—';
+    if (k === 'trades') return v.map((t: string) => trades[t] || t).join(', ');
+    if (Array.isArray(v)) return v.join(', ') || '—';
+    if (/^https?:\/\//.test(String(v))) return `<a href="${esc(v)}" target="_blank" rel="noopener" style="color:#2753bc">${esc(v)}</a>`;
+    return esc(v).replace(/\n/g, '<br>');
+  }
+  function details(l: any) {
+    const now = l.pending || l.live || {};
+    const old = l.pending && l.live ? l.live : null;
+    return `<dl class="dir-kv">${FIELDS.map(([k, label]) => {
+      const a = fmt(k, now[k]); const changed = old && JSON.stringify(old[k] ?? null) !== JSON.stringify(now[k] ?? null);
+      return `<dt>${label}</dt><dd class="${changed ? 'chg' : ''}">${changed ? `<s>${fmt(k, old[k])}</s>` : ''}${a}</dd>`;
+    }).join('')}</dl>`;
+  }
+  function media(l: any) {
+    const work = l.photos.filter((p: any) => p.kind === 'work');
+    const logos = l.photos.filter((p: any) => p.kind === 'logo');
+    const fig = (p: any, cap: string) => `<figure class="${p.approved ? '' : 'new'}"><a href="${esc(p.url)}" target="_blank"><img src="${esc(p.url)}" alt=""></a><figcaption>${p.approved ? cap : `NEW · ${cap}`}</figcaption><button data-photo="${esc(p.id)}" title="Remove this photo">Remove</button></figure>`;
+    return `${l.pending_video ? `<p class="dir-h3">${l.video ? 'New video (waiting)' : 'Video intro'}</p><div class="dir-video-frame" style="margin-bottom:6px"><iframe src="${esc(l.pending_video)}" allowfullscreen></iframe></div>
+        <p style="font-size:13px;color:#5d666c;margin:0 0 6px">A just-uploaded video takes a few minutes to process before it plays.</p><button class="dir-btn" data-video="pending" style="padding:5px 10px;font-size:13px;margin-bottom:16px">Remove this video</button>` : ''}
+      ${l.video ? `<p class="dir-h3">${l.pending_video ? 'Current live video' : 'Video intro'}</p><div class="dir-video-frame" style="margin-bottom:6px"><iframe src="${esc(l.video)}" allowfullscreen></iframe></div><button class="dir-btn" data-video="live" style="padding:5px 10px;font-size:13px;margin-bottom:16px">Remove live video</button>` : ''}
+      ${!l.video && !l.pending_video ? '<p class="dir-h3">Video intro</p><p style="font-size:15px;color:#5d666c;margin:0 0 16px">No video.</p>' : ''}
+      <p class="dir-h3">Logo</p>${logos.length ? `<div class="dir-mini-photos">${logos.map((p: any) => fig(p, 'Logo')).join('')}</div>` : '<p style="font-size:15px;color:#5d666c">No logo.</p>'}
+      <p class="dir-h3">Work photos (${work.length} of 6)</p>${work.length ? `<div class="dir-mini-photos">${work.map((p: any, i: number) => fig(p, i === 0 ? 'Cover' : `#${i + 1}`)).join('')}</div>` : '<p style="font-size:15px;color:#5d666c">No photos.</p>'}`;
+  }
+  function card(l: any) {
+    const d = l.pending || l.live || {};
+    const isChange = !!l.live && (l.pending || l.pending_video || l.photos.some((p: any) => !p.approved));
+    const when = new Date(l.updated_at).toLocaleString();
+    const actions = [];
+    if (l.status === 'pending' || isChange || l.status === 'rejected') actions.push(`<button class="dir-btn dir-btn-red" data-act="approve">${isChange ? 'Approve changes' : 'Approve & publish'}</button>`);
+    if (l.status === 'pending' || isChange) actions.push(`<textarea placeholder="Note to the contractor (optional): what to fix" data-note></textarea><button class="dir-btn" data-act="reject">${isChange ? 'Decline changes' : 'Decline'}</button>`);
+    if (l.status === 'approved') actions.push(`<a class="dir-btn" href="/pros/${esc(l.slug)}" target="_blank">View live</a><button class="dir-btn" data-act="hide">Hide</button>`);
+    if (l.status === 'hidden') actions.push(`<button class="dir-btn" data-act="unhide">Show again</button>`);
+    actions.push(`<button class="dir-btn" data-act="delete" style="border-color:#9b0a12;color:#9b0a12;margin-left:auto">Delete</button>`);
+    return `<article class="dir-review" data-id="${esc(l.id)}">
+      <div class="dir-review-head"><div><h2>${esc(d.name)}</h2><p>${esc(d.city)}, ${esc(d.state)} · ${esc(l.owner_email)} · updated ${esc(when)}</p>
+        ${l.reject_note ? `<p style="color:#9b0a12;margin-top:6px">Declined note: ${esc(l.reject_note)}</p>` : ''}</div>
+        ${isChange ? '<span class="dir-badge" style="background:#fff6d6;color:#7a5a00">Changes highlighted in yellow</span>' : ''}</div>
+      <div class="dir-review-body"><div>${details(l)}</div><div>${media(l)}</div></div>
+      <div class="dir-review-actions">${actions.join('')}</div></article>`;
+  }
+
+  async function api(method: string, url: string, body?: unknown) {
+    const res = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) { const e: any = new Error(d.error || 'Something went wrong'); e.status = res.status; throw e; }
+    return d;
+  }
+
+  function signIn() {
+    root.innerHTML = `<div class="dir-sec" style="max-width:560px"><p style="margin:0 0 14px">Sign in with your admin email. I'll send a link.</p>
+      <form id="login" style="display:flex;gap:10px;flex-wrap:wrap"><input class="dir-field" name="email" type="email" required style="flex:1 1 240px;font:16px Arial;border:1.5px solid #b9c0c5;border-radius:4px;padding:11px" placeholder="you@buildingsupplyguy.com"><button class="dir-btn dir-btn-red">Email me a link</button></form><p class="dir-status" id="st"></p></div>`;
+    document.getElementById('login')!.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = ((e.target as HTMLFormElement).elements.namedItem('email') as HTMLInputElement).value;
+      try { const d = await api('POST', '/api/directory/login', { email, admin: true }); document.getElementById('st')!.textContent = d.message; }
+      catch (err) { document.getElementById('st')!.textContent = (err as Error).message; }
+    });
+  }
+
+  async function load() {
+    try {
+      const d = await api('GET', `/api/directory/admin/listings?tab=${tab}`);
+      trades = d.trades;
+      const c = d.counts || {};
+      root.innerHTML = `${d.video_ready ? '' : '<div class="dir-alert info">Video uploads are off until the bunny.net key (BUNNY_STREAM_API_KEY) is added to this site in Cloudflare. Listings still work without video.</div>'}
+        <div class="dir-tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}<span class="c">${c[k] || 0}</span></button>`).join('')}</div>
+        ${d.listings.length ? d.listings.map(card).join('') : `<div class="dir-empty"><h3>Nothing here.</h3><p>${tab === 'pending' ? "No new listings waiting. You'll get an email when one comes in." : ''}</p></div>`}`;
+      userBox.innerHTML = `<a class="dir-btn" href="/directory" target="_blank">Open directory</a>`;
+    } catch (e: any) {
+      if (e.status === 401) signIn(); else root.innerHTML = `<div class="dir-alert err">${esc(e.message)}</div>`;
+    }
+  }
+
+  root.addEventListener('click', async (e) => {
+    const t = e.target as HTMLElement;
+    const tabBtn = t.closest<HTMLButtonElement>('[data-tab]');
+    if (tabBtn) { tab = tabBtn.dataset.tab!; history.replaceState(null, '', `?tab=${tab}`); load(); return; }
+    const art = t.closest<HTMLElement>('.dir-review');
+    if (!art) return;
+    const id = art.dataset.id;
+    const btn = t.closest<HTMLButtonElement>('button');
+    if (!btn) return;
+    try {
+      if (btn.dataset.photo) {
+        if (!confirm('Remove this photo? This cannot be undone.')) return;
+        btn.disabled = true; await api('DELETE', `/api/directory/admin/photos/${btn.dataset.photo}`); load(); return;
+      }
+      if (btn.dataset.video) {
+        if (!confirm('Remove this video? This cannot be undone.')) return;
+        btn.disabled = true; await api('POST', `/api/directory/admin/listings/${id}/remove-video`, { which: btn.dataset.video }); load(); return;
+      }
+      const act = btn.dataset.act;
+      if (!act) return;
+      if (act === 'delete') {
+        if (!confirm('Delete this listing for good, with its photos and video? This cannot be undone.')) return;
+        btn.disabled = true; await api('DELETE', `/api/directory/admin/listings/${id}`); load(); return;
+      }
+      if (act === 'reject' && !confirm('Decline this? The contractor gets an email with your note.')) return;
+      btn.disabled = true;
+      const note = (art.querySelector('[data-note]') as HTMLTextAreaElement | null)?.value || '';
+      await api('POST', `/api/directory/admin/listings/${id}/${act}`, { note });
+      load();
+    } catch (err) { alert((err as Error).message); btn.disabled = false; }
+  });
+
+  load();
+</script>

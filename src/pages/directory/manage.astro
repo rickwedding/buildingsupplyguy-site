@@ -1,0 +1,50 @@
+---
+// Contractors sign in with an emailed link (no password) to edit their Find a Pro listing.
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Edit My Listing | Find a Pro | Building Supply Guy" noindex>
+  <main class="inner-page" style="max-width:640px">
+    <h1 style="font:800 40px/1.15 Arial,Helvetica,sans-serif;letter-spacing:-.03em;margin:0 0 12px">Edit my listing</h1>
+    <div id="manage-root"><div class="dir-skel" style="height:160px"></div></div>
+  </main>
+</Base>
+
+<script>
+  const root = document.getElementById('manage-root')!;
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const label: Record<string, string> = { pending: 'Waiting for approval', approved: 'Live', rejected: 'Needs changes', hidden: 'Hidden' };
+
+  function signIn(note = '') {
+    root.innerHTML = `${note}<p style="margin:0 0 20px;color:#444">Enter the email you used for your listing. I'll send you a sign-in link. No password needed.</p>
+      <form id="login" class="dir-sec" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label class="dir-field" style="flex:1 1 260px">Email<input name="email" type="email" required autocomplete="email"></label>
+        <button class="dir-btn dir-btn-red" type="submit">Email me a link</button>
+      </form><p class="dir-status" id="login-status"></p>
+      <p style="font-size:15px;color:#5d666c">Not listed yet? <a href="/directory/join" style="color:#2753bc">Get your business listed</a>.</p>`;
+    const f = document.getElementById('login') as HTMLFormElement;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = document.getElementById('login-status')!;
+      const btn = f.querySelector('button')!; btn.disabled = true;
+      const res = await fetch('/api/directory/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: (f.elements.namedItem('email') as HTMLInputElement).value }) });
+      const d = await res.json().catch(() => ({}));
+      st.dataset.state = res.ok ? 'ok' : 'error';
+      st.textContent = res.ok ? d.message : d.error || 'Something went wrong.';
+      btn.disabled = false;
+    });
+  }
+
+  async function start() {
+    const expired = new URLSearchParams(location.search).get('expired');
+    const me = await fetch('/api/directory/me').then((r) => r.json()).catch(() => ({ signed_in: false }));
+    if (!me.signed_in) return signIn(expired ? '<div class="dir-alert err">That sign-in link expired or was already used. Send yourself a new one.</div>' : '');
+    root.innerHTML = `<p style="margin:0 0 20px;color:#444">Signed in as <strong>${esc(me.email)}</strong>. <button class="dir-btn" id="out" style="padding:4px 10px;font-size:13px;margin-left:6px">Sign out</button>
+      ${me.admin ? `<a class="dir-btn dir-btn-dark" href="/directory/admin" style="padding:4px 10px;font-size:13px;margin-left:6px">Admin: review listings</a>` : ''}</p>
+      ${me.listings.length ? me.listings.map((l: any) => `<div class="dir-sec" style="display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap">
+        <div><h2 style="font:800 22px Arial;margin:0 0 4px">${esc(l.name)}</h2><span class="dir-badge" style="${l.status === 'approved' ? '' : 'background:#fff6d6;color:#7a5a00'}">${label[l.status] || l.status}${l.has_changes && l.status !== 'pending' ? ' · changes waiting' : ''}</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${l.status === 'approved' ? `<a class="dir-btn" href="/pros/${esc(l.slug)}">View</a>` : ''}<a class="dir-btn dir-btn-red" href="/directory/join?edit=${esc(l.id)}">Edit</a></div></div>`).join('')
+        : '<p>No listings for this email yet. <a href="/directory/join" style="color:#2753bc">Get listed</a>.</p>'}`;
+    document.getElementById('out')!.addEventListener('click', async () => { await fetch('/api/directory/logout', { method: 'POST' }); location.reload(); });
+  }
+  start();
+</script>

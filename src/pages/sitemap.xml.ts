@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getPosts } from '../lib/posts';
 
-const PAGES = ['', 'about', 'guides', 'media', 'disclaimers', 'privacy-policy', 'terms-conditions'];
+const PAGES = ['', 'about', 'guides', 'directory', 'directory/join', 'disclaimers', 'privacy-policy', 'terms-conditions'];
 
 export const GET: APIRoute = async ({ site }) => {
   const base = (site?.toString() ?? 'https://buildingsupplyguy.com/').replace(/\/$/, '');

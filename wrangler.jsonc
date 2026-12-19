@@ -1,6 +1,7 @@
 {
   // Cloudflare Worker: serves the built static site from ./dist,
-  // and worker/index.js handles newsletter signups at /api/subscribe (Resend).
+  // and worker/index.js handles newsletter signups at /api/subscribe (Resend)
+  // and the Find a Pro directory (worker/directory.js).
   "name": "buildingsupplyguy-site",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
@@ -9,7 +10,20 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/unsubscribe", "/insider", "/insider/"]
+    "run_worker_first": ["/api/*", "/unsubscribe", "/insider", "/insider/", "/pros/*", "/directory/photo/*", "/sitemap.xml"]
+  },
+  // Find a Pro directory database. Wrangler creates it automatically on the first deploy.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "bsg-directory" }
+  ],
+  // Keep any variables added in the Cloudflare dashboard when deploying.
+  "keep_vars": true,
+  "vars": {
+    // Who can approve directory listings (comma-separated)
+    "DIRECTORY_ADMIN_EMAILS": "rick@buildingsupplyguy.com",
+    // bunny.net Stream library for the 60-second video intros (the same library AI Tool Belt uses).
+    // Also add the Secret BUNNY_STREAM_API_KEY in Cloudflare for videos to work.
+    "BUNNY_LIBRARY_ID": "846918"
   },
   "observability": { "enabled": true }
 }

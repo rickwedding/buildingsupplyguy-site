@@ -1,0 +1,165 @@
+---
+// Find a Pro: homeowners search approved contractors by trade, state and city.
+// Listings come from /api/directory/search (worker/directory.js).
+import Base from '../layouts/Base.astro';
+import { TRADES, STATES } from '../../worker/directory-data.js';
+---
+<Base title="Find a Deck, Fence or Patio Contractor Near You | Building Supply Guy" description="Find outdoor living pros near you: deck builders, fence contractors, concrete and paver patio pros, outdoor kitchens, pergolas, landscapers and pool builders. Every listing is reviewed by Rick Wedding, the Building Supply Guy.">
+  <section class="dir-hero">
+    <div class="site-width">
+      <p class="dir-eyebrow">Find a Pro</p>
+      <h1>Find an outdoor living pro near you.</h1>
+      <p class="dir-lede">Deck builders, fence and patio contractors, landscapers and more, all across the country. I review every listing before it goes live, and most come with a 60-second video so you can meet them first.</p>
+      <form class="dir-search" id="dir-search" role="search">
+        <label>What do you need?
+          <select name="trade">
+            <option value="">All outdoor pros</option>
+            {TRADES.map(([k, l]) => <option value={k}>{l}</option>)}
+          </select>
+        </label>
+        <label>State
+          <select name="state">
+            <option value="">Any state</option>
+            {STATES.map(([k, l]) => <option value={k}>{l}</option>)}
+          </select>
+        </label>
+        <label>City
+          <input name="city" list="dir-cities" placeholder="Any city" autocomplete="off" />
+          <datalist id="dir-cities"></datalist>
+        </label>
+        <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Search</button>
+      </form>
+      <div class="dir-chips" id="dir-chips" aria-label="Quick pick a trade">
+        {TRADES.map(([k, l]) => <button type="button" data-trade={k} aria-pressed="false">{l}</button>)}
+      </div>
+    </div>
+  </section>
+
+  <main class="dir-results site-width">
+    <div class="dir-results-head">
+      <h2 id="dir-title">Outdoor living pros</h2>
+      <p id="dir-sub"></p>
+    </div>
+    <div id="dir-list" class="dir-grid" aria-live="polite">
+      <div class="dir-skel"></div><div class="dir-skel"></div><div class="dir-skel"></div>
+    </div>
+    <div class="dir-more" id="dir-more" hidden><button class="dir-btn" type="button">Show more pros</button></div>
+  </main>
+
+  <section class="dir-cta">
+    <div class="site-width dir-cta-inner">
+      <div>
+        <h2>Build decks, fences or patios? Get your business listed.</h2>
+        <p>Homeowners come to Building Supply Guy to figure out their project. Put your business in front of them with a full profile: your services, service area, up to 6 photos of your work and a 60-second video so they can meet you before they call.</p>
+        <a class="dir-btn dir-btn-red" href="/directory/join">Get listed</a>
+        <a class="dir-btn" href="/directory/manage" style="margin-left:8px">Edit my listing</a>
+      </div>
+      <div class="dir-perks">
+        <div class="dir-perk"><span class="n">1</span><div><b>Fill out your profile</b><span>Trades, service area, credentials, hours and what makes you different.</span></div></div>
+        <div class="dir-perk"><span class="n">2</span><div><b>Add photos and a 60-second intro</b><span>Record right from your phone. No editing needed.</span></div></div>
+        <div class="dir-perk"><span class="n">3</span><div><b>Rick reviews it, then you're live</b><span>Every listing is checked by hand before homeowners see it.</span></div></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type Pro = { url: string; name: string; trades: string[]; city: string; state: string; phone: string; about: string; has_video: boolean; photo: string; logo: string; photo_count: number; badges: string[] };
+  const form = document.getElementById('dir-search') as HTMLFormElement;
+  const list = document.getElementById('dir-list')!;
+  const title = document.getElementById('dir-title')!;
+  const sub = document.getElementById('dir-sub')!;
+  const more = document.getElementById('dir-more')!;
+  const chips = document.querySelectorAll<HTMLButtonElement>('#dir-chips button');
+  const cityList = document.getElementById('dir-cities')!;
+  const tradeSel = form.elements.namedItem('trade') as HTMLSelectElement;
+  const stateSel = form.elements.namedItem('state') as HTMLSelectElement;
+  const cityIn = form.elements.namedItem('city') as HTMLInputElement;
+  let page = 1;
+
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+  const play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+  function card(p: Pro) {
+    const initials = p.name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    return `<a class="dir-tile" href="${esc(p.url)}">
+      <div class="dir-tile-img">${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy">` : esc(initials)}
+        ${p.has_video ? `<span class="dir-flag">${play}Video intro</span>` : ''}
+        ${p.photo_count > 1 ? `<span class="dir-count">${p.photo_count} photos</span>` : ''}</div>
+      <div class="dir-tile-body">
+        ${p.logo ? `<img class="dir-tile-logo" src="${esc(p.logo)}" alt="" loading="lazy">` : ''}
+        <p class="dir-tile-trade">${esc(p.trades.join(' · '))}</p>
+        <h3>${esc(p.name)}</h3>
+        <p class="dir-loc">${esc(p.city)}, ${esc(p.state)}</p>
+        <p class="dir-blurb">${esc(p.about)}${p.about.length >= 160 ? '…' : ''}</p>
+        ${p.badges.length ? `<div class="dir-badges">${p.badges.map((b) => `<span class="dir-badge">${check}${esc(b)}</span>`).join('')}</div>` : ''}
+        ${p.phone ? `<div class="dir-tile-phone">${esc(p.phone)}</div>` : ''}
+      </div></a>`;
+  }
+
+  function params() {
+    const p = new URLSearchParams();
+    if (tradeSel.value) p.set('trade', tradeSel.value);
+    if (stateSel.value) p.set('state', stateSel.value);
+    if (cityIn.value.trim()) p.set('city', cityIn.value.trim());
+    return p;
+  }
+
+  function heading() {
+    const t = tradeSel.value ? tradeSel.selectedOptions[0].text : 'Outdoor living pros';
+    const where = [cityIn.value.trim(), stateSel.value ? stateSel.selectedOptions[0].text : ''].filter(Boolean).join(', ');
+    title.textContent = where ? `${t} in ${where}` : t;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.trade === tradeSel.value)));
+  }
+
+  async function load(append = false) {
+    const p = params();
+    if (append) page += 1; else { page = 1; list.innerHTML = '<div class="dir-skel"></div><div class="dir-skel"></div><div class="dir-skel"></div>'; }
+    p.set('page', String(page));
+    heading();
+    try {
+      const res = await fetch(`/api/directory/search?${p}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      const html = data.results.map(card).join('');
+      if (append) list.insertAdjacentHTML('beforeend', html); else list.innerHTML = html;
+      sub.textContent = data.total ? `${data.total} ${data.total === 1 ? 'pro' : 'pros'} found` : '';
+      more.hidden = data.page >= data.pages;
+      if (!data.total) {
+        list.innerHTML = `<div class="dir-empty" style="grid-column:1/-1"><h3>No pros listed here yet.</h3>
+          <p>The directory is new and growing every week. Try a nearby city, the whole state, or all outdoor pros. Know a good contractor in your area? Send them this page.</p>
+          <a class="dir-btn dir-btn-dark" href="/directory">See all pros</a> <a class="dir-btn" href="/directory/join" style="margin-left:6px">I'm a pro: get listed</a></div>`;
+      }
+    } catch {
+      list.innerHTML = '<div class="dir-empty" style="grid-column:1/-1"><h3>Something went wrong.</h3><p>Please try again in a minute.</p></div>';
+    }
+  }
+
+  async function loadCities() {
+    try {
+      const res = await fetch(`/api/directory/cities?state=${encodeURIComponent(stateSel.value)}`);
+      const data = await res.json();
+      cityList.innerHTML = (data.cities || []).map((c: { city: string; state: string }) => `<option value="${esc(c.city)}">${stateSel.value ? '' : esc(c.state)}</option>`).join('');
+    } catch { /* the box still works without suggestions */ }
+  }
+
+  function sync() {
+    const p = params();
+    history.replaceState(null, '', p.toString() ? `/directory?${p}` : '/directory');
+    load();
+  }
+
+  // Start from the address (e.g. /directory?state=OH&city=Cincinnati&trade=deck)
+  const start = new URLSearchParams(location.search);
+  tradeSel.value = start.get('trade') || '';
+  stateSel.value = (start.get('state') || '').toUpperCase();
+  cityIn.value = start.get('city') || '';
+  form.addEventListener('submit', (e) => { e.preventDefault(); sync(); });
+  tradeSel.addEventListener('change', sync);
+  stateSel.addEventListener('change', () => { loadCities(); sync(); });
+  chips.forEach((c) => c.addEventListener('click', () => { tradeSel.value = tradeSel.value === c.dataset.trade ? '' : c.dataset.trade!; sync(); }));
+  more.querySelector('button')!.addEventListener('click', () => load(true));
+  loadCities();
+  load();
+</script>

@@ -13,6 +13,7 @@
 //   WELCOME_REPLY_TO   (optional)          where replies to the welcome email go
 
 import { PROJECTS, TIMELINES, QUESTIONS } from './projects.js';
+import { handleDirectory } from './directory.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -360,6 +361,9 @@ async function estimate(request, env, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // Find a Pro directory (worker/directory.js): its API, listing pages, photos and the sitemap.
+    const dir = await handleDirectory(request, env, ctx);
+    if (dir) return dir;
     if (url.pathname === '/api/subscribe') {
       if (request.method !== 'POST') return json({ ok: false, message: 'Method not allowed' }, 405);
       return subscribe(request, env, ctx);

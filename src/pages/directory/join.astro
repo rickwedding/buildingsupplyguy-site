@@ -1,0 +1,461 @@
+---
+// Contractor sign-up for Find a Pro. Also the edit form (/directory/join?edit=<listing id>, after signing in).
+// Everything sent here waits for Rick's approval (worker/directory.js).
+import Base from '../../layouts/Base.astro';
+import { TRADES, SERVICES, STATES, MAX_PHOTOS } from '../../../worker/directory-data.js';
+const thisYear = new Date().getFullYear();
+---
+<Base title="Get Your Business Listed | Find a Pro | Building Supply Guy" description="List your deck, fence, patio, hardscape, outdoor kitchen, pergola, landscaping or pool business in the Building Supply Guy Find a Pro directory. Add photos of your work and a 60-second video intro.">
+  <section class="dir-join-hero">
+    <div class="site-width" style="max-width:860px">
+      <h1 id="join-title">Get your business in front of homeowners.</h1>
+      <p id="join-lede">Fill this out once. Add up to {MAX_PHOTOS} photos of your work and a 60-second video so homeowners can meet you before they call. I review every listing before it goes live, usually within a couple of days.</p>
+      <ol class="dir-steps"><li><b>1</b>Your business</li><li><b>2</b>Where you work</li><li><b>3</b>Credentials</li><li><b>4</b>About you</li><li><b>5</b>Photos</li><li><b>6</b>60-second intro</li></ol>
+    </div>
+  </section>
+
+  <main class="dir-form-page">
+    <div class="dir-form-wrap">
+      <div id="join-alert"></div>
+      <form id="join" novalidate>
+        <div class="dir-hp" aria-hidden="true"><label>Company website <input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+
+        <section class="dir-sec">
+          <h2><span class="n">1</span>Your business</h2>
+          <p class="dir-help">How homeowners will see you.</p>
+          <div class="dir-fields">
+            <label class="dir-field full">Business name <span class="req">*</span><input name="name" required maxlength="100" autocomplete="organization" /></label>
+            <div class="dir-field full">What do you do? <span class="req">*</span> <small>Pick all that apply.</small>
+              <div class="dir-pills">{TRADES.map(([k, l]) => <label class="dir-pill"><input type="checkbox" name="trades" value={k} /><span>{l}</span></label>)}</div>
+            </div>
+            <label class="dir-field">Your name <span class="req">*</span><input name="contact_name" required maxlength="80" autocomplete="name" /></label>
+            <label class="dir-field">Phone <span class="req">*</span><input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="(555) 555-5555" /></label>
+            <label class="dir-field">Email <span class="req">*</span> <small>Private unless you choose to show it. Used to approve and edit your listing.</small><input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+            <label class="dir-field">Website<input name="website" maxlength="300" placeholder="yourcompany.com" autocomplete="url" /></label>
+            <div class="dir-field full">
+              <label class="dir-check"><input type="checkbox" name="show_phone" checked /> Show my phone number on my listing</label>
+              <label class="dir-check"><input type="checkbox" name="show_email" /> Show my email on my listing</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="dir-sec">
+          <h2><span class="n">2</span>Where you work</h2>
+          <p class="dir-help">Homeowners search by city and state. List the other cities, counties or areas you cover so they find you there too.</p>
+          <div class="dir-fields">
+            <label class="dir-field full">Street address <small>Optional. Hidden unless you check the box below.</small><input name="address" maxlength="150" autocomplete="street-address" /></label>
+            <label class="dir-field">City <span class="req">*</span><input name="city" required maxlength="80" autocomplete="address-level2" /></label>
+            <label class="dir-field">State <span class="req">*</span>
+              <select name="state" required><option value="">Choose a state</option>{STATES.map(([k, l]) => <option value={k}>{l}</option>)}</select>
+            </label>
+            <label class="dir-field">ZIP code <span class="req">*</span><input name="zip" required maxlength="10" inputmode="numeric" autocomplete="postal-code" /></label>
+            <label class="dir-field">Hours <small>e.g. Mon–Fri 7–5, Sat by appointment</small><input name="hours" maxlength="150" /></label>
+            <label class="dir-field full">Service area <small>Cities, counties or how far you'll travel</small><textarea name="service_area" maxlength="400" style="min-height:80px" placeholder="Mason, West Chester, Lebanon, Loveland, all of Warren and Butler counties, about 30 miles"></textarea></label>
+            <label class="dir-check full"><input type="checkbox" name="show_address" /> Show my street address on my listing</label>
+          </div>
+        </section>
+
+        <section class="dir-sec">
+          <h2><span class="n">3</span>Credentials</h2>
+          <p class="dir-help">The things homeowners ask about first. Only check what's true; I may ask for proof.</p>
+          <div class="dir-toggles" style="margin-bottom:18px">
+            <label class="dir-toggle"><input type="checkbox" name="licensed" /> Licensed</label>
+            <label class="dir-toggle"><input type="checkbox" name="insured" /> Insured</label>
+            <label class="dir-toggle"><input type="checkbox" name="bonded" /> Bonded</label>
+            <label class="dir-toggle"><input type="checkbox" name="free_estimates" /> Free estimates</label>
+            <label class="dir-toggle"><input type="checkbox" name="financing" /> Financing available</label>
+          </div>
+          <div class="dir-fields">
+            <label class="dir-field">Year you started<input name="year_started" type="number" min="1900" max={thisYear} placeholder={String(thisYear - 10)} /></label>
+            <label class="dir-field">License number<input name="license_number" maxlength="80" /></label>
+            <label class="dir-field full">Warranty <small>e.g. 5-year workmanship warranty</small><input name="warranty" maxlength="150" /></label>
+          </div>
+        </section>
+
+        <section class="dir-sec">
+          <h2><span class="n">4</span>About you</h2>
+          <p class="dir-help">Talk like you would to a homeowner standing in their backyard.</p>
+          <div class="dir-fields">
+            <label class="dir-field full">About your business <span class="req">*</span>
+              <textarea name="about" required maxlength="1500" placeholder="Who you are, how long you've been building, the kind of jobs you love, and what homeowners can expect working with you."></textarea>
+              <span class="dir-counter" data-for="about">0 / 1500</span>
+            </label>
+            <div class="dir-field full">Services you offer
+              <div class="dir-pills">{SERVICES.map((s) => <label class="dir-pill"><input type="checkbox" name="services" value={s} /><span>{s}</span></label>)}</div>
+            </div>
+            <label class="dir-field full">Brands and materials you install <small>e.g. Trex, TimberTech, Unilock, Belgard</small><input name="brands" maxlength="300" /></label>
+            <label class="dir-field">Facebook page<input name="facebook" maxlength="300" placeholder="facebook.com/yourcompany" /></label>
+            <label class="dir-field">Instagram<input name="instagram" maxlength="300" placeholder="instagram.com/yourcompany" /></label>
+            <label class="dir-field">YouTube channel<input name="youtube" maxlength="300" /></label>
+            <label class="dir-field">Google Business profile <small>Link to your reviews</small><input name="google" maxlength="300" /></label>
+          </div>
+        </section>
+
+        <section class="dir-sec">
+          <h2><span class="n">5</span>Logo and photos of your work</h2>
+          <p class="dir-help">Up to {MAX_PHOTOS} photos of jobs you've done. Your best one first: it's the cover on search results. Photos must be yours to use.</p>
+          <div class="dir-logo-row">
+            <div class="dir-slot dir-logo-pick" id="logo-slot" tabindex="0" role="button" aria-label="Add your logo"><span class="plus">+</span><span>Logo</span></div>
+            <div style="font-size:15px;color:#5d666c">Your logo <small>(optional)</small>. A square image looks best.</div>
+          </div>
+          <div class="dir-photos" id="photo-grid"></div>
+          <input type="file" id="photo-input" accept="image/*" multiple hidden />
+          <input type="file" id="logo-input" accept="image/*" hidden />
+        </section>
+
+        <section class="dir-sec" id="video-sec">
+          <h2><span class="n">6</span>Your 60-second intro</h2>
+          <p class="dir-help">The best part of your listing. Homeowners trust people they've seen and heard. Record right here on your phone or computer, or upload a video you already have (60 seconds max). Optional, but listings with a video show first.</p>
+          <div class="dir-studio">
+            <div>
+              <div class="dir-stage" id="stage">
+                <div class="ph"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Hold your phone sideways, find good light, and look at the camera.</div>
+              </div>
+              <div class="dir-studio-ctl" id="studio-ctl">
+                <button type="button" class="dir-btn dir-btn-red" id="cam-open">Record my intro</button>
+                <button type="button" class="dir-btn" id="vid-upload">Upload a video</button>
+              </div>
+              <input type="file" id="video-input" accept="video/*" hidden />
+              <p class="dir-status" id="vid-status"></p>
+            </div>
+            <div class="dir-prompts">
+              <h3>What to say (about 10 seconds each)</h3>
+              <ol id="prompts">
+                <li data-at="0">Your name and your company.</li>
+                <li data-at="10">What you build: decks, fences, patios…</li>
+                <li data-at="22">Where you work: the towns you cover.</li>
+                <li data-at="34">Why homeowners pick you. One real reason.</li>
+                <li data-at="48">How to reach you and a friendly close.</li>
+              </ol>
+              <p class="dir-fine2">Don't worry about being perfect. Real beats polished. You can retake as many times as you like.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="dir-submit">
+          <label class="dir-check"><input type="checkbox" name="agree" /> <span>The information is accurate, and I own or have permission to use the photos and video. I understand Building Supply Guy reviews every listing and may edit or decline it.</span></label>
+          <button type="submit" class="dir-btn dir-btn-red" id="submit-btn">Send my listing for review</button>
+          <div class="dir-progress" id="submit-prog" hidden><div></div></div>
+          <p class="dir-status" id="submit-status" style="color:#e6e8ea"></p>
+        </div>
+      </form>
+      <div id="join-done" hidden></div>
+    </div>
+  </main>
+</Base>
+
+<script>
+  const MAX_PHOTOS = 6;
+  const MAX_SECONDS = 60;
+  const form = document.getElementById('join') as HTMLFormElement;
+  const alertBox = document.getElementById('join-alert')!;
+  const done = document.getElementById('join-done')!;
+  const grid = document.getElementById('photo-grid')!;
+  const photoInput = document.getElementById('photo-input') as HTMLInputElement;
+  const logoInput = document.getElementById('logo-input') as HTMLInputElement;
+  const logoSlot = document.getElementById('logo-slot')!;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const submitStatus = document.getElementById('submit-status')!;
+  const prog = document.getElementById('submit-prog')!;
+  const editId = new URLSearchParams(location.search).get('edit');
+
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const say = (html: string, kind = 'err') => { alertBox.innerHTML = html ? `<div class="dir-alert ${kind}">${html}</div>` : ''; if (html) alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+
+  /* ---------- photos ---------- */
+  type Photo = { id?: string; url: string; blob?: Blob; approved?: boolean };
+  let photos: Photo[] = [];
+  let logo: Photo | null = null;
+  let logoRemoved = false;
+  const removed: string[] = [];
+
+  // Shrink photos in the browser so they upload fast and stay under the size limit.
+  async function shrink(file: File, max: number): Promise<Blob> {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' } as ImageBitmapOptions).catch(async () => {
+      const img = new Image(); img.src = URL.createObjectURL(file); await img.decode(); return img as unknown as ImageBitmap;
+    });
+    for (const [size, q] of [[max, 0.82], [Math.round(max * 0.8), 0.72], [Math.round(max * 0.6), 0.65]]) {
+      const scale = Math.min(1, size / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+      const blob: Blob = await new Promise((r) => c.toBlob((b) => r(b!), 'image/jpeg', q));
+      if (blob.size < 880 * 1024) return blob;
+    }
+    throw new Error('too big');
+  }
+
+  function drawPhotos() {
+    grid.innerHTML = '';
+    photos.forEach((p, i) => {
+      const d = document.createElement('div');
+      d.className = 'dir-slot filled';
+      d.innerHTML = `<img src="${esc(p.url)}" alt="Work photo ${i + 1}"><button type="button" class="x" aria-label="Remove photo">×</button>${i === 0 ? '<span class="tag">Cover</span>' : ''}${p.id && !p.approved ? '<span class="tag" style="left:auto;right:6px;bottom:6px;background:#e0a100">Waiting for approval</span>' : ''}`;
+      d.querySelector('.x')!.addEventListener('click', () => { if (p.id) removed.push(p.id); photos.splice(i, 1); drawPhotos(); });
+      grid.append(d);
+    });
+    for (let i = photos.length; i < MAX_PHOTOS; i++) {
+      const d = document.createElement('div');
+      d.className = 'dir-slot'; d.tabIndex = 0; d.setAttribute('role', 'button');
+      d.innerHTML = `<span class="plus">+</span><span>${i === 0 ? 'Add photos' : `Photo ${i + 1}`}</span>`;
+      d.addEventListener('click', () => photoInput.click());
+      d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); photoInput.click(); } });
+      grid.append(d);
+    }
+  }
+  function drawLogo() {
+    logoSlot.classList.toggle('filled', !!logo);
+    logoSlot.innerHTML = logo ? `<img src="${esc(logo.url)}" alt="Your logo"><button type="button" class="x" aria-label="Remove logo">×</button>` : '<span class="plus">+</span><span>Logo</span>';
+    logoSlot.querySelector('.x')?.addEventListener('click', (e) => { e.stopPropagation(); if (logo?.id) { removed.push(logo.id); logoRemoved = true; } logo = null; drawLogo(); });
+  }
+  photoInput.addEventListener('change', async () => {
+    const files = [...(photoInput.files || [])].slice(0, MAX_PHOTOS - photos.length);
+    if ((photoInput.files?.length || 0) > files.length) say(`You can add up to ${MAX_PHOTOS} photos. I kept the first ${files.length}.`, 'info');
+    for (const f of files) {
+      try { const blob = await shrink(f, 1600); photos.push({ blob, url: URL.createObjectURL(blob) }); drawPhotos(); }
+      catch { say(`Couldn't use ${esc(f.name)}. Try a JPEG or PNG photo.`); }
+    }
+    photoInput.value = '';
+  });
+  logoSlot.addEventListener('click', () => { if (!logo) logoInput.click(); });
+  logoSlot.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !logo) { e.preventDefault(); logoInput.click(); } });
+  logoInput.addEventListener('change', async () => {
+    const f = logoInput.files?.[0];
+    if (f) { try { const blob = await shrink(f, 500); if (logo?.id) removed.push(logo.id); logo = { blob, url: URL.createObjectURL(blob) }; drawLogo(); } catch { say("Couldn't use that logo. Try a JPEG or PNG."); } }
+    logoInput.value = '';
+  });
+
+  /* ---------- 60-second video ---------- */
+  const stage = document.getElementById('stage')!;
+  const ctl = document.getElementById('studio-ctl')!;
+  const vidStatus = document.getElementById('vid-status')!;
+  const videoInput = document.getElementById('video-input') as HTMLInputElement;
+  const promptItems = [...document.querySelectorAll<HTMLLIElement>('#prompts li')];
+  let videoBlob: Blob | null = null;
+  let videoReady = true;
+  let stream: MediaStream | null = null;
+  let rec: MediaRecorder | null = null;
+  let chunks: Blob[] = [];
+  let facing: 'user' | 'environment' = 'user';
+  let raf = 0;
+  let timers: number[] = [];
+  let existingVideo = '';
+
+  const stopStream = () => { stream?.getTracks().forEach((t) => t.stop()); stream = null; };
+  const pickType = () => ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find((t) => (window as any).MediaRecorder?.isTypeSupported?.(t)) || '';
+  const highlight = (sec: number) => promptItems.forEach((li, i) => { const a = Number(li.dataset.at); const b = Number(promptItems[i + 1]?.dataset.at ?? 999); li.classList.toggle('on', sec >= a && sec < b); });
+  const buttons = (html: string) => { ctl.innerHTML = html; };
+
+  function idle() {
+    cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; stopStream(); highlight(-1);
+    if (videoBlob) {
+      stage.innerHTML = `<video controls playsinline src="${URL.createObjectURL(videoBlob)}"></video>`;
+      buttons(`<button type="button" class="dir-btn" data-a="redo">Record again</button><button type="button" class="dir-btn" data-a="upload">Upload a different video</button><button type="button" class="dir-btn" data-a="drop">Remove video</button>`);
+      vidStatus.textContent = '✓ Video ready. It uploads when you send your listing.';
+    } else if (existingVideo) {
+      stage.innerHTML = `<iframe src="${esc(existingVideo)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen title="Your current video"></iframe>`;
+      buttons(`<button type="button" class="dir-btn dir-btn-red" data-a="cam">Record a new intro</button><button type="button" class="dir-btn" data-a="upload">Upload a new video</button>`);
+    } else {
+      stage.innerHTML = `<div class="ph"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Hold your phone sideways, find good light, and look at the camera.</div>`;
+      buttons(`<button type="button" class="dir-btn dir-btn-red" data-a="cam">Record my intro</button><button type="button" class="dir-btn" data-a="upload">Upload a video</button>`);
+    }
+  }
+
+  async function openCam() {
+    if (!navigator.mediaDevices?.getUserMedia || !(window as any).MediaRecorder) { vidStatus.textContent = "This browser can't record. Use Upload a video instead, or open this page in Chrome or Safari."; return; }
+    stopStream();
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: true }); }
+    catch { vidStatus.textContent = 'Allow the camera and microphone for this site, then try again.'; idle(); return; }
+    vidStatus.textContent = 'Camera on. Press Start when you are ready. You get a 3-second countdown.';
+    stage.innerHTML = `<video autoplay muted playsinline class="${facing === 'user' ? 'mirror' : ''}"></video>`;
+    (stage.querySelector('video') as HTMLVideoElement).srcObject = stream;
+    buttons(`<button type="button" class="dir-btn dir-btn-red" data-a="start">● Start recording</button><button type="button" class="dir-btn" data-a="flip">Flip camera</button><button type="button" class="dir-btn" data-a="cancel">Cancel</button>`);
+  }
+
+  function startRec() {
+    buttons(`<button type="button" class="dir-btn" disabled>Get ready…</button>`);
+    const big = document.createElement('div'); big.className = 'dir-count-big'; stage.append(big);
+    [3, 2, 1].forEach((n, i) => timers.push(window.setTimeout(() => { big.textContent = String(n); }, i * 1000)));
+    timers.push(window.setTimeout(() => {
+      big.remove(); chunks = [];
+      const type = pickType();
+      rec = new MediaRecorder(stream!, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined);
+      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = () => { videoBlob = new Blob(chunks, { type: rec!.mimeType || 'video/webm' }); idle(); };
+      rec.start(1000);
+      const dot = document.createElement('div'); dot.className = 'dir-rec-dot'; stage.append(dot);
+      const bar = document.createElement('div'); bar.className = 'dir-rec-bar'; stage.append(bar);
+      buttons(`<button type="button" class="dir-btn dir-btn-dark" data-a="stop">■ Stop</button>`);
+      vidStatus.textContent = 'Recording. Follow the prompts on the right.';
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const sec = (t - t0) / 1000;
+        dot.textContent = `${Math.max(0, Math.ceil(MAX_SECONDS - sec))}s`;
+        bar.style.width = `${Math.min(100, (sec / MAX_SECONDS) * 100)}%`;
+        highlight(sec);
+        if (sec >= MAX_SECONDS) stopRec(); else raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, 3000));
+  }
+  function stopRec() { cancelAnimationFrame(raf); if (rec?.state === 'recording') rec.stop(); }
+
+  function videoLength(file: Blob): Promise<number> {
+    return new Promise((res) => {
+      const v = document.createElement('video'); v.preload = 'metadata';
+      v.onloadedmetadata = () => { if (v.duration === Infinity) { v.currentTime = 1e9; v.ontimeupdate = () => { v.ontimeupdate = null; res(v.duration); }; } else res(v.duration); };
+      v.onerror = () => res(NaN);
+      v.src = URL.createObjectURL(file);
+    });
+  }
+  videoInput.addEventListener('change', async () => {
+    const f = videoInput.files?.[0]; videoInput.value = '';
+    if (!f) return;
+    if (f.size > 500 * 1024 * 1024) { vidStatus.textContent = 'That file is over 500 MB. Trim it or record here instead.'; return; }
+    vidStatus.textContent = 'Checking the video…';
+    const len = await videoLength(f);
+    if (len > MAX_SECONDS + 2) { vidStatus.textContent = `That video is ${Math.round(len)} seconds. Please trim it to 60 seconds or less, or record here.`; return; }
+    videoBlob = f; idle();
+  });
+
+  ctl.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.a;
+    if (!a) return;
+    if (a === 'cam' || a === 'redo') openCam();
+    if (a === 'upload') videoInput.click();
+    if (a === 'start') startRec();
+    if (a === 'stop') stopRec();
+    if (a === 'flip') { facing = facing === 'user' ? 'environment' : 'user'; openCam(); }
+    if (a === 'cancel') idle();
+    if (a === 'drop') { videoBlob = null; vidStatus.textContent = ''; idle(); }
+  });
+
+  fetch('/api/directory/config').then((r) => r.json()).then((c) => {
+    if (!c.video) { videoReady = false; vidStatus.textContent = 'Video intros are switching on shortly. Send your listing now and add a video later from "Edit my listing."'; ctl.innerHTML = ''; }
+  }).catch(() => {});
+
+  /* ---------- counter ---------- */
+  const about = form.elements.namedItem('about') as HTMLTextAreaElement;
+  const counter = document.querySelector('[data-for=about]')!;
+  const count = () => { counter.textContent = `${about.value.length} / 1500`; };
+  about.addEventListener('input', count);
+
+  /* ---------- edit mode ---------- */
+  async function loadEdit() {
+    const res = await fetch(`/api/directory/listings/${encodeURIComponent(editId!)}`);
+    if (res.status === 401) { location.href = '/directory/manage'; return; }
+    const r = await res.json();
+    if (!res.ok) { say(esc(r.error)); form.hidden = true; return; }
+    document.getElementById('join-title')!.textContent = `Edit: ${r.data.name}`;
+    document.getElementById('join-lede')!.textContent = 'Make your changes and send them. Your live listing stays as it is until I approve the changes.';
+    if (r.waiting) say('This listing has changes waiting for approval. Saving again replaces them.', 'info');
+    for (const [k, v] of Object.entries(r.data)) {
+      const el = form.elements.namedItem(k);
+      if (!el) continue;
+      if (el instanceof RadioNodeList) { [...el].forEach((x) => { (x as HTMLInputElement).checked = Array.isArray(v) && v.includes((x as HTMLInputElement).value); }); }
+      else if ((el as HTMLInputElement).type === 'checkbox') (el as HTMLInputElement).checked = !!v;
+      else (el as HTMLInputElement).value = v == null ? '' : String(v);
+    }
+    // Single checkbox groups (only one option) come back as a plain element, not a list.
+    for (const name of ['trades', 'services']) form.querySelectorAll<HTMLInputElement>(`input[name=${name}]`).forEach((x) => { x.checked = (r.data[name] || []).includes(x.value); });
+    photos = r.photos.filter((p: any) => p.kind === 'work');
+    const lg = r.photos.filter((p: any) => p.kind === 'logo');
+    logo = lg[lg.length - 1] || null;
+    existingVideo = r.video || '';
+    if (r.video_pending) vidStatus.textContent = 'Your new video is waiting for approval.';
+    submitBtn.textContent = 'Send my changes for review';
+    (form.elements.namedItem('agree') as HTMLInputElement).checked = false;
+    count(); drawPhotos(); drawLogo(); idle();
+  }
+
+  /* ---------- submit ---------- */
+  function collect() {
+    const fd = new FormData(form);
+    const o: Record<string, unknown> = {};
+    for (const [k, v] of fd.entries()) if (!['trades', 'services'].includes(k)) o[k] = v;
+    o.trades = fd.getAll('trades'); o.services = fd.getAll('services');
+    for (const k of ['show_phone', 'show_email', 'show_address', 'licensed', 'insured', 'bonded', 'free_estimates', 'financing', 'agree']) o[k] = (form.elements.namedItem(k) as HTMLInputElement).checked;
+    return o;
+  }
+  function localCheck(o: Record<string, any>) {
+    const miss = [];
+    if (!o.name?.trim()) miss.push('business name');
+    if (!o.trades.length) miss.push('what you do');
+    if (!o.contact_name?.trim()) miss.push('your name');
+    if (String(o.phone || '').replace(/\D/g, '').length < 10) miss.push('phone with area code');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email || '')) miss.push('a valid email');
+    if (!o.city?.trim()) miss.push('city');
+    if (!o.state) miss.push('state');
+    if (!/^\d{5}(-\d{4})?$/.test(String(o.zip || '').trim())) miss.push('ZIP code');
+    if (String(o.about || '').trim().length < 40) miss.push('about your business (a few sentences)');
+    return miss;
+  }
+  function loadScript(src: string) {
+    return new Promise((res, rej) => { if ((window as any).tus) return res(true); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); });
+  }
+  const step = (text: string, pct: number) => { submitStatus.textContent = text; prog.hidden = false; (prog.firstElementChild as HTMLElement).style.width = `${pct}%`; };
+
+  async function api(method: string, url: string, body?: unknown, headers: Record<string, string> = {}) {
+    const res = await fetch(url, { method, headers: body instanceof Blob ? headers : { 'content-type': 'application/json', ...headers }, body: body instanceof Blob ? body : body ? JSON.stringify(body) : undefined });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+    return data;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const o = collect();
+    const miss = localCheck(o);
+    if (miss.length) { say(`Please fill in: ${miss.join(', ')}.`); return; }
+    if (!o.agree) { say('Please check the box at the bottom to confirm your information.'); return; }
+    if (rec?.state === 'recording') { say('Stop your recording first.'); return; }
+    say('');
+    submitBtn.disabled = true;
+    try {
+      step('Saving your listing…', 5);
+      const r = editId ? await api('PUT', `/api/directory/listings/${editId}`, o) : await api('POST', '/api/directory/listings', o);
+      const id = r.id; const key = { 'x-upload-key': r.key };
+      for (const pid of removed) await api('DELETE', `/api/directory/listings/${id}/photos/${pid}`, undefined, key).catch(() => {});
+      const newPhotos = photos.filter((p) => p.blob);
+      const total = newPhotos.length + (logo?.blob ? 1 : 0);
+      let n = 0;
+      if (logo?.blob) { step('Uploading your logo…', 10); await api('POST', `/api/directory/listings/${id}/photos?kind=logo`, logo.blob, { ...key, 'content-type': 'image/jpeg' }); n++; }
+      for (const p of newPhotos) { step(`Uploading photo ${++n} of ${total}…`, 10 + (n / Math.max(total, 1)) * 30); await api('POST', `/api/directory/listings/${id}/photos?kind=work`, p.blob!, { ...key, 'content-type': 'image/jpeg' }); }
+      let videoFailed = false;
+      if (videoBlob && videoReady) {
+        try {
+          step('Uploading your video…', 42);
+          await loadScript('https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js');
+          const c = await api('POST', `/api/directory/listings/${id}/video`, {}, key);
+          const blob = videoBlob;
+          await new Promise((res, rej) => {
+            const up = new (window as any).tus.Upload(blob, {
+              endpoint: c.endpoint, retryDelays: [0, 3000, 5000, 10000, 20000], chunkSize: 5 * 1024 * 1024,
+              headers: { AuthorizationSignature: c.signature, AuthorizationExpire: String(c.expire), VideoId: c.videoId, LibraryId: String(c.libraryId) },
+              metadata: { filetype: blob.type || 'video/mp4', title: 'Intro video' },
+              onError: rej, onSuccess: res,
+              onProgress: (s: number, t: number) => step(`Uploading your video… ${Math.round((s / t) * 100)}%`, 42 + (s / t) * 55),
+            });
+            up.start();
+          });
+        } catch { videoFailed = true; }
+      }
+      step('Almost done…', 99);
+      await api('POST', `/api/directory/listings/${id}/submitted`, {}, key);
+      form.hidden = true; alertBox.innerHTML = '';
+      done.hidden = false;
+      done.innerHTML = `<div class="dir-sec dir-done"><div class="big"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>
+        <h2>${editId ? 'Changes sent!' : "Got it. You're in line for review."}</h2>
+        <p>I review every listing personally. You'll get an email at <strong>${esc(o.email)}</strong> as soon as it's approved, usually within a couple of days.</p>
+        ${videoFailed ? `<p class="dir-alert err">Your video didn't upload (the connection may have dropped). Your listing was still sent. You can add the video any time from <a href="/directory/manage">Edit my listing</a>.</p>` : ''}
+        <p><a class="dir-btn dir-btn-dark" href="/directory">Back to Find a Pro</a></p></div>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      say(esc((err as Error).message));
+      submitBtn.disabled = false; prog.hidden = true; submitStatus.textContent = '';
+    }
+  });
+
+  drawPhotos(); drawLogo(); idle();
+  if (editId) loadEdit();
+</script>
