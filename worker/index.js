@@ -144,7 +144,7 @@ ${escapeHtml(footerNote)}<br>${escapeHtml(ADDRESS)}${unsubUrl ? `<br><a href="${
 </table></td></tr></table></body></html>`;
 }
 
-const signoff = () => para(`Rick Wedding<br>The Building Supply Guy<br><a href="${SITE}" style="color:${C.text}">buildingsupplyguy.com</a>`);
+const signoff = () => para(`Rick Wedding<br>The Building Supply Guy<br><em>The Trusted Voice in Outdoor Living</em><br><a href="${SITE}" style="color:${C.text}">buildingsupplyguy.com</a>`);
 
 const quoteOffer = () => para(`<strong>Got a quote you're not sure about?</strong> Hit reply and send it to me (a photo or PDF is fine). I'll tell you what I'd ask about before you sign. I read every reply.`);
 
@@ -165,7 +165,7 @@ function welcomeEmail(firstName, projectKey, timeline, unsubUrl) {
       + quoteOffer()
       + para(`From here on, you'll get one short email every week or two: what to buy, what to skip, and what things really cost.`)
       + signoff();
-    text = `${firstName ? `Hi ${firstName},` : 'Hi there,'}\n\nThanks for signing up. Here's your ${p.name} care checklist:\n\n${p.care.map(([a, b]) => `${a}: ${b}`).join('\n')}\n\nAll my guides and calculators: ${SITE}/guides\n\nGot a quote you're not sure about? Hit reply and send it to me. I'll tell you what I'd ask about before you sign.\n\nRick Wedding\nThe Building Supply Guy\n${SITE}`;
+    text = `${firstName ? `Hi ${firstName},` : 'Hi there,'}\n\nThanks for signing up. Here's your ${p.name} care checklist:\n\n${p.care.map(([a, b]) => `${a}: ${b}`).join('\n')}\n\nAll my guides and calculators: ${SITE}/guides\n\nGot a quote you're not sure about? Hit reply and send it to me. I'll tell you what I'd ask about before you sign.\n\nRick Wedding\nThe Building Supply Guy\nThe Trusted Voice in Outdoor Living\n${SITE}`;
   } else {
     const when = { now: `this season`, soon: `in the next 6 to 12 months`, dreaming: `someday` }[timeline] || 'soon';
     const pace = timeline === 'now'
@@ -185,7 +185,7 @@ function welcomeEmail(firstName, projectKey, timeline, unsubUrl) {
       + quoteOffer()
       + para(`From here on, you'll get one short email every week or two: what to buy, what to skip, and what things really cost.`)
       + signoff();
-    text = `${firstName ? `Hi ${firstName},` : 'Hi there,'}\n\nThanks for signing up. Here's your ${p.name} game plan:\n\n${p.plan.map(([a, b], i) => `${i + 1}. ${a}: ${b}`).join('\n')}\n\nRun the numbers: ${SITE}${p.tool}\n\n5 questions to ask every contractor before you sign:\n${QUESTIONS.map((q) => `- ${q}`).join('\n')}\n\nGot a quote you're not sure about? Hit reply and send it to me. I'll tell you what I'd ask about before you sign.\n\nRick Wedding\nThe Building Supply Guy\n${SITE}`;
+    text = `${firstName ? `Hi ${firstName},` : 'Hi there,'}\n\nThanks for signing up. Here's your ${p.name} game plan:\n\n${p.plan.map(([a, b], i) => `${i + 1}. ${a}: ${b}`).join('\n')}\n\nRun the numbers: ${SITE}${p.tool}\n\n5 questions to ask every contractor before you sign:\n${QUESTIONS.map((q) => `- ${q}`).join('\n')}\n\nGot a quote you're not sure about? Hit reply and send it to me. I'll tell you what I'd ask about before you sign.\n\nRick Wedding\nThe Building Supply Guy\nThe Trusted Voice in Outdoor Living\n${SITE}`;
   }
   text += `\n\nYou're getting this because you signed up at buildingsupplyguy.com.\n${ADDRESS}\nUnsubscribe: ${unsubUrl}`;
   const html = layout(preheader, body, "You're getting this because you signed up at buildingsupplyguy.com.", unsubUrl);
@@ -209,7 +209,7 @@ function estimateEmail(data, projectKey, unsubUrl) {
   const note = unsubUrl
     ? "You asked for this estimate at buildingsupplyguy.com and joined Rick's email list."
     : "You asked for this estimate at buildingsupplyguy.com. You're not on the email list.";
-  const text = `Your ${data.tool} results:\n\n${data.results.map(([a, b]) => `${a}: ${b}`).join('\n')}${data.verdict ? `\n${data.verdict}` : ''}\n\nWhat you entered:\n${data.inputs.map(([a, b]) => `${a}: ${b}`).join('\n')}\n\nChange the numbers: ${back}\n\n5 questions to ask every contractor before you sign:\n${QUESTIONS.map((q) => `- ${q}`).join('\n')}\n\nGot a quote you're not sure about? Hit reply and send it to me.\n\nRick Wedding\nThe Building Supply Guy\n${SITE}\n\n${note}\n${ADDRESS}${unsubUrl ? `\nUnsubscribe: ${unsubUrl}` : ''}`;
+  const text = `Your ${data.tool} results:\n\n${data.results.map(([a, b]) => `${a}: ${b}`).join('\n')}${data.verdict ? `\n${data.verdict}` : ''}\n\nWhat you entered:\n${data.inputs.map(([a, b]) => `${a}: ${b}`).join('\n')}\n\nChange the numbers: ${back}\n\n5 questions to ask every contractor before you sign:\n${QUESTIONS.map((q) => `- ${q}`).join('\n')}\n\nGot a quote you're not sure about? Hit reply and send it to me.\n\nRick Wedding\nThe Building Supply Guy\nThe Trusted Voice in Outdoor Living\n${SITE}\n\n${note}\n${ADDRESS}${unsubUrl ? `\nUnsubscribe: ${unsubUrl}` : ''}`;
   return { subject: p === PROJECTS.other ? 'Your numbers from Building Supply Guy' : `Your ${p.name} numbers`, text, html: layout(`Your numbers, plus the 5 questions to ask every contractor.`, body, note, unsubUrl) };
 }
 

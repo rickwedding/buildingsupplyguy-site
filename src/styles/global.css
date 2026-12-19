@@ -556,3 +556,7 @@ img{max-width:100%}
 .about-personal{background:#F7F8F9;border-left:4px solid #FA121A;padding:22px 26px 10px;margin:10px 0 34px}
 .inner-page.imported-content .about-personal h3{margin:0 0 14px;font-size:24px}
 .about-personal ul li{font-size:17px}
+
+/* Tagline: The Trusted Voice in Outdoor Living */
+.footer-tagline{font-weight:700;margin-bottom:6px}
+.about-tagline{font-size:18px;margin-top:-4px}
