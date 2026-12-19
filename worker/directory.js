@@ -94,6 +94,9 @@ function url(v) {
   if (!/^https?:\/\//i.test(s)) s = `https://${s}`;
   try { const u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.toString() : ''; } catch { return ''; }
 }
+const LICENSE_STATUS = ['licensed', 'registered', 'not_required'];
+const licenseStatus = (d) => d.license_status || (d.licensed ? 'licensed' : '');
+const LICENSE_BADGE = { licensed: 'Licensed', registered: 'State registered' };
 const yes = (v) => v === true || v === 'on' || v === 'true' || v === 1 || v === '1';
 
 // Checks and tidies what a contractor sent. Returns { data, errors }.
@@ -118,7 +121,8 @@ function normalize(b) {
     zip: oneLine(b.zip, 10),
     service_area: clean(b.service_area, 400),
     year_started: /^(19|20)\d\d$/.test(String(b.year_started || '')) ? Number(b.year_started) : null,
-    licensed: yes(b.licensed),
+    // licensed | registered | not_required | '' (older listings only sent licensed: true/false)
+    license_status: LICENSE_STATUS.includes(b.license_status) ? b.license_status : (yes(b.licensed) ? 'licensed' : ''),
     license_number: oneLine(b.license_number, 80),
     insured: yes(b.insured),
     bonded: yes(b.bonded),
@@ -134,6 +138,8 @@ function normalize(b) {
     youtube: url(b.youtube),
     google: url(b.google),
   };
+  data.licensed = data.license_status === 'licensed';
+  if (!['licensed', 'registered'].includes(data.license_status)) data.license_number = '';
   if (data.name.length < 2) errors.push('Business name');
   if (!data.trades.length) errors.push('At least one trade');
   if (!data.contact_name) errors.push('Contact name');
@@ -175,7 +181,7 @@ function publicView(env, row, photos) {
     slug: row.slug, url: `/pros/${row.slug}`, name: d.name, trades: d.trades.map((t) => TRADE_NAME[t]).filter(Boolean),
     trade_keys: d.trades, contact_name: d.contact_name, phone: d.show_phone ? d.phone : '', email: d.show_email ? d.email : '',
     website: d.website, address: d.show_address ? d.address : '', city: d.city, state: d.state, state_name: STATE_NAME[d.state],
-    zip: d.show_address ? d.zip : '', service_area: d.service_area, year_started: d.year_started, licensed: d.licensed,
+    zip: d.show_address ? d.zip : '', service_area: d.service_area, year_started: d.year_started, licensed: d.licensed, license_status: licenseStatus(d),
     license_number: d.license_number, insured: d.insured, bonded: d.bonded, free_estimates: d.free_estimates, financing: d.financing,
     warranty: d.warranty, services: d.services, brands: d.brands, about: d.about, hours: d.hours,
     social: { facebook: d.facebook, instagram: d.instagram, youtube: d.youtube, google: d.google },
@@ -307,7 +313,7 @@ async function search(env, url) {
       phone: d.show_phone ? d.phone : '', about: d.about.slice(0, 160), has_video: !!r.video_id,
       photo: cover ? `/directory/photo/${cover.id}` : '', logo: logo ? `/directory/photo/${logo.id}` : '',
       photo_count: ph.filter((x) => x.kind === 'work').length,
-      badges: [d.licensed && 'Licensed', d.insured && 'Insured', d.free_estimates && 'Free estimates'].filter(Boolean),
+      badges: [LICENSE_BADGE[licenseStatus(d)], d.insured && 'Insured', d.free_estimates && 'Free estimates'].filter(Boolean),
     };
   });
   return json({ total: count.n, page, pages: Math.max(1, Math.ceil(count.n / PAGE_SIZE)), results }, 200);
@@ -589,7 +595,7 @@ const icon = {
 const telHref = (p) => `tel:${p.replace(/[^\d+]/g, '')}`;
 
 function listingHtml(v) {
-  const badges = [v.licensed && 'Licensed', v.insured && 'Insured', v.bonded && 'Bonded', v.free_estimates && 'Free estimates', v.financing && 'Financing available']
+  const badges = [LICENSE_BADGE[v.license_status], v.insured && 'Insured', v.bonded && 'Bonded', v.free_estimates && 'Free estimates', v.financing && 'Financing available']
     .filter(Boolean).map((b) => `<span class="dir-badge">${icon.check}${esc(b)}</span>`).join('');
   const where = `${esc(v.city)}, ${esc(v.state)}`;
   const years = v.year_started ? new Date().getFullYear() - v.year_started : 0;
@@ -598,7 +604,11 @@ function listingHtml(v) {
     v.service_area && ['Service area', esc(v.service_area)],
     v.year_started && ['In business since', `${v.year_started}${years > 0 ? ` (${years} year${years === 1 ? '' : 's'})` : ''}`],
     v.hours && ['Hours', esc(v.hours)],
-    v.license_number && ['License #', esc(v.license_number)],
+    v.license_status && ['License', {
+      licensed: `Licensed${v.license_number ? ` · #${esc(v.license_number)}` : ''}`,
+      registered: `Registered with the state${v.license_number ? ` · #${esc(v.license_number)}` : ''}`,
+      not_required: `Not required for this work where they're based (${esc(v.state_name || v.state)})`,
+    }[v.license_status]],
     v.warranty && ['Warranty', esc(v.warranty)],
     v.brands && ['Brands &amp; materials', esc(v.brands)],
   ].filter(Boolean);

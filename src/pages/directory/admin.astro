@@ -24,7 +24,7 @@ import Base from '../../layouts/Base.astro';
   const FIELDS: [string, string][] = [
     ['name', 'Business'], ['trades', 'Trades'], ['contact_name', 'Contact'], ['phone', 'Phone'], ['email', 'Email'], ['website', 'Website'],
     ['address', 'Street address'], ['city', 'City'], ['state', 'State'], ['zip', 'ZIP'], ['service_area', 'Service area'], ['hours', 'Hours'],
-    ['year_started', 'Started'], ['licensed', 'Licensed'], ['license_number', 'License #'], ['insured', 'Insured'], ['bonded', 'Bonded'],
+    ['year_started', 'Started'], ['license_status', 'License'], ['license_number', 'License #'], ['insured', 'Insured'], ['bonded', 'Bonded'],
     ['free_estimates', 'Free estimates'], ['financing', 'Financing'], ['warranty', 'Warranty'], ['services', 'Services'], ['brands', 'Brands'],
     ['about', 'About'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['google', 'Google profile'],
     ['show_phone', 'Show phone'], ['show_email', 'Show email'], ['show_address', 'Show address'],
@@ -32,14 +32,16 @@ import Base from '../../layouts/Base.astro';
   function fmt(k: string, v: any) {
     if (v === true) return 'Yes';
     if (v === false || v == null || v === '') return '—';
+    if (k === 'license_status') return ({ licensed: 'Licensed', registered: 'Registered with the state', not_required: 'Not required where they work' } as Record<string, string>)[v] || '—';
     if (k === 'trades') return v.map((t: string) => trades[t] || t).join(', ');
     if (Array.isArray(v)) return v.join(', ') || '—';
     if (/^https?:\/\//.test(String(v))) return `<a href="${esc(v)}" target="_blank" rel="noopener" style="color:#2753bc">${esc(v)}</a>`;
     return esc(v).replace(/\n/g, '<br>');
   }
   function details(l: any) {
-    const now = l.pending || l.live || {};
-    const old = l.pending && l.live ? l.live : null;
+    const fix = (x: any) => x && { ...x, license_status: x.license_status || (x.licensed ? 'licensed' : '') };
+    const now = fix(l.pending || l.live || {});
+    const old = l.pending && l.live ? fix(l.live) : null;
     return `<dl class="dir-kv">${FIELDS.map(([k, label]) => {
       const a = fmt(k, now[k]); const changed = old && JSON.stringify(old[k] ?? null) !== JSON.stringify(now[k] ?? null);
       return `<dt>${label}</dt><dd class="${changed ? 'chg' : ''}">${changed ? `<s>${fmt(k, old[k])}</s>` : ''}${a}</dd>`;

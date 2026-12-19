@@ -58,8 +58,15 @@ const thisYear = new Date().getFullYear();
         <section class="dir-sec">
           <h2><span class="n">3</span>Credentials</h2>
           <p class="dir-help">The things homeowners ask about first. Only check what's true; I may ask for proof.</p>
+          <div class="dir-field" style="margin-bottom:18px">Contractor license
+            <small>Rules vary by state, and some states and towns don't license this kind of work. Pick what fits you.</small>
+            <div class="dir-seg" role="radiogroup" aria-label="Contractor license">
+              <label><input type="radio" name="license_status" value="licensed" /><span><b>Licensed</b><em>I hold a contractor license</em></span></label>
+              <label><input type="radio" name="license_status" value="registered" /><span><b>Registered</b><em>I'm registered with the state</em></span></label>
+              <label><input type="radio" name="license_status" value="not_required" /><span><b>Not required</b><em>No license needed where I work</em></span></label>
+            </div>
+          </div>
           <div class="dir-toggles" style="margin-bottom:18px">
-            <label class="dir-toggle"><input type="checkbox" name="licensed" /> Licensed</label>
             <label class="dir-toggle"><input type="checkbox" name="insured" /> Insured</label>
             <label class="dir-toggle"><input type="checkbox" name="bonded" /> Bonded</label>
             <label class="dir-toggle"><input type="checkbox" name="free_estimates" /> Free estimates</label>
@@ -67,7 +74,7 @@ const thisYear = new Date().getFullYear();
           </div>
           <div class="dir-fields">
             <label class="dir-field">Year you started<input name="year_started" type="number" min="1900" max={thisYear} placeholder={String(thisYear - 10)} /></label>
-            <label class="dir-field">License number<input name="license_number" maxlength="80" /></label>
+            <label class="dir-field" id="license-num" hidden><span id="license-num-label">License number</span><input name="license_number" maxlength="80" /></label>
             <label class="dir-field full">Warranty <small>e.g. 5-year workmanship warranty</small><input name="warranty" maxlength="150" /></label>
           </div>
         </section>
@@ -334,6 +341,16 @@ const thisYear = new Date().getFullYear();
     if (!c.video) { videoReady = false; vidStatus.textContent = 'Video intros are switching on shortly. Send your listing now and add a video later from "Edit my listing."'; ctl.innerHTML = ''; }
   }).catch(() => {});
 
+  /* ---------- license choice ---------- */
+  const licNum = document.getElementById('license-num')!;
+  const licLabel = document.getElementById('license-num-label')!;
+  function syncLicense() {
+    const v = (form.querySelector('input[name=license_status]:checked') as HTMLInputElement | null)?.value || '';
+    licNum.hidden = !['licensed', 'registered'].includes(v);
+    licLabel.textContent = v === 'registered' ? 'Registration number' : 'License number';
+  }
+  form.querySelectorAll('input[name=license_status]').forEach((r) => r.addEventListener('change', syncLicense));
+
   /* ---------- counter ---------- */
   const about = form.elements.namedItem('about') as HTMLTextAreaElement;
   const counter = document.querySelector('[data-for=about]')!;
@@ -357,6 +374,9 @@ const thisYear = new Date().getFullYear();
       else (el as HTMLInputElement).value = v == null ? '' : String(v);
     }
     // Single checkbox groups (only one option) come back as a plain element, not a list.
+    const ls = r.data.license_status || (r.data.licensed ? 'licensed' : '');
+    form.querySelectorAll<HTMLInputElement>('input[name=license_status]').forEach((x) => { x.checked = x.value === ls; });
+    syncLicense();
     for (const name of ['trades', 'services']) form.querySelectorAll<HTMLInputElement>(`input[name=${name}]`).forEach((x) => { x.checked = (r.data[name] || []).includes(x.value); });
     photos = r.photos.filter((p: any) => p.kind === 'work');
     const lg = r.photos.filter((p: any) => p.kind === 'logo');
@@ -374,7 +394,7 @@ const thisYear = new Date().getFullYear();
     const o: Record<string, unknown> = {};
     for (const [k, v] of fd.entries()) if (!['trades', 'services'].includes(k)) o[k] = v;
     o.trades = fd.getAll('trades'); o.services = fd.getAll('services');
-    for (const k of ['show_phone', 'show_email', 'show_address', 'licensed', 'insured', 'bonded', 'free_estimates', 'financing', 'agree']) o[k] = (form.elements.namedItem(k) as HTMLInputElement).checked;
+    for (const k of ['show_phone', 'show_email', 'show_address', 'insured', 'bonded', 'free_estimates', 'financing', 'agree']) o[k] = (form.elements.namedItem(k) as HTMLInputElement).checked;
     return o;
   }
   function localCheck(o: Record<string, any>) {
