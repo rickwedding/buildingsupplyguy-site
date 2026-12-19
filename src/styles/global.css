@@ -535,3 +535,9 @@ img{max-width:100%}
 .dir-seg input:focus-visible+span{outline:2px solid #fa121a;outline-offset:2px}
 .dir-field[hidden]{display:none}
 @media (max-width:600px){.dir-seg{grid-template-columns:1fr}}
+/* About page: real bullets and a tidy personal card */
+.inner-page.imported-content ul{list-style:disc;padding-left:24px}
+.inner-page.imported-content ul li{margin-bottom:12px}
+.about-personal{background:#F7F8F9;border-left:4px solid #FA121A;padding:22px 26px 10px;margin:10px 0 34px}
+.inner-page.imported-content .about-personal h3{margin:0 0 14px;font-size:24px}
+.about-personal ul li{font-size:17px}
