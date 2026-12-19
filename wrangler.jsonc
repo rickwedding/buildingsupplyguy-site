@@ -16,6 +16,11 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "bsg-directory" }
   ],
+  // Private link to the AI Tool Belt site, used to check if a contractor is a member
+  // (worker aitoolbelt-community, class MemberLookup in its src/index.js).
+  "services": [
+    { "binding": "TOOLBELT", "service": "aitoolbelt-community", "entrypoint": "MemberLookup" }
+  ],
   // Keep any variables added in the Cloudflare dashboard when deploying.
   "keep_vars": true,
   "vars": {

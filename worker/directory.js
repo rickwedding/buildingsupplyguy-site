@@ -241,11 +241,36 @@ async function notifySubmitted(env, ctx, origin, row, isEdit) {
       mailHtml([`<strong>${esc(d.name)}</strong> (${esc(where)}) ${isEdit ? 'changed their listing' : 'asked to join Find a Pro'}.`,
         `Nothing goes live until you approve it.`], ['Review listings', `${origin}/directory/admin`]));
   }
+  const member = await isToolBeltMember(env, row.owner_email);
+  const name = d.contact_name || 'there';
+  const review = `I review every listing personally before it goes live on buildingsupplyguy.com, ${isEdit ? 'including changes' : 'so nothing shows yet'}. You'll get an email as soon as it's approved, usually within 24 hours.`;
+  const text = [`Thanks, ${name}.`, review];
+  const html = [`Thanks, ${esc(name)}.`, review];
+  if (member === true) {
+    const t = `And thank you for being an AI Tool Belt member. It means a lot to have you in the group. See you on the Thursday night calls.`;
+    text.push(t); html.push(`<strong>${t}</strong>`);
+  } else if (member === false) {
+    text.push(TOOLBELT_PLUG_TEXT); html.push(...TOOLBELT_PLUG_HTML);
+  }
+  text.push(`To make changes later: ${origin}/directory/manage`);
+  html.push(`Need to fix something? You can edit your listing any time.`);
   await sendMail(env, ctx, row.owner_email, isEdit ? 'We got your listing changes' : 'We got your Find a Pro listing',
-    `Thanks, ${d.contact_name || 'there'}. I review every listing personally before it goes live on buildingsupplyguy.com. You'll get an email as soon as it's approved, usually within a couple of days.\n\nTo make changes later: ${origin}/directory/manage`,
-    mailHtml([`Thanks, ${esc(d.contact_name || 'there')}.`,
-      `I review every listing personally before it goes live on buildingsupplyguy.com, ${isEdit ? 'including changes' : 'so nothing shows yet'}. You'll get an email as soon as it's approved, usually within a couple of days.`,
-      `Need to fix something? You can edit your listing any time.`], ['Edit my listing', `${origin}/directory/manage`]));
+    text.join('\n\n'), mailHtml(html, ['Edit my listing', `${origin}/directory/manage`]));
+}
+
+/* ---------------- AI Tool Belt ---------------- */
+const TOOLBELT_URL = 'https://aitoolbelt.buildingsupplyguy.com/';
+const TOOLBELT_PLUG_TEXT = `One shameless plug while you wait: I run the AI Tool Belt, a training group and community for outdoor-living pros. Members learn to use AI for quotes, follow-ups and marketing, get comfortable on camera, and join a live call with me every Thursday at 8 pm Eastern. Founding members pay $365 a year, and that price is locked in for life. Take a look: ${TOOLBELT_URL}`;
+const TOOLBELT_PLUG_HTML = [
+  `<span style="display:block;border-top:1px solid #E9ECEE;padding-top:14px"><strong>One shameless plug while you wait.</strong> I run the <strong>AI Tool Belt</strong>, a training group and community for outdoor-living pros. Members learn to use AI for quotes, follow-ups and marketing, get comfortable on camera, and join a live call with me every Thursday at 8 pm Eastern.</span>`,
+  `Founding members pay $365 a year, and that price is locked in for life. <a href="${TOOLBELT_URL}" style="color:#FA121A;font-weight:700">See what's inside the AI Tool Belt &rarr;</a>`,
+];
+
+// true = member, false = not a member, null = couldn't check (then the email has neither the thank-you nor the plug).
+async function isToolBeltMember(env, email) {
+  if (!env.TOOLBELT || !email) return null;
+  try { return !!(await env.TOOLBELT.isMember(email)); }
+  catch (e) { console.log('AI Tool Belt member check failed', e.message); return null; }
 }
 
 /* ---------------- bunny.net ---------------- */

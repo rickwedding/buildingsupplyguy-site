@@ -9,7 +9,7 @@ const thisYear = new Date().getFullYear();
   <section class="dir-join-hero">
     <div class="site-width" style="max-width:860px">
       <h1 id="join-title">Get your business in front of homeowners.</h1>
-      <p id="join-lede">Fill this out once. Add up to {MAX_PHOTOS} photos of your work and a 60-second video so homeowners can meet you before they call. I review every listing before it goes live, usually within a couple of days.</p>
+      <p id="join-lede">Fill this out once. Add up to {MAX_PHOTOS} photos of your work and a 60-second video so homeowners can meet you before they call. I review every listing before it goes live, usually within 24 hours.</p>
       <ol class="dir-steps"><li><b>1</b>Your business</li><li><b>2</b>Where you work</li><li><b>3</b>Credentials</li><li><b>4</b>About you</li><li><b>5</b>Photos</li><li><b>6</b>60-second intro</li></ol>
     </div>
   </section>
@@ -466,7 +466,7 @@ const thisYear = new Date().getFullYear();
       done.hidden = false;
       done.innerHTML = `<div class="dir-sec dir-done"><div class="big"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>
         <h2>${editId ? 'Changes sent!' : "Got it. You're in line for review."}</h2>
-        <p>I review every listing personally. You'll get an email at <strong>${esc(o.email)}</strong> as soon as it's approved, usually within a couple of days.</p>
+        <p>I review every listing personally. You'll get an email at <strong>${esc(o.email)}</strong> as soon as it's approved, usually within 24 hours.</p>
         ${videoFailed ? `<p class="dir-alert err">Your video didn't upload (the connection may have dropped). Your listing was still sent. You can add the video any time from <a href="/directory/manage">Edit my listing</a>.</p>` : ''}
         <p><a class="dir-btn dir-btn-dark" href="/directory">Back to Find a Pro</a></p></div>`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
