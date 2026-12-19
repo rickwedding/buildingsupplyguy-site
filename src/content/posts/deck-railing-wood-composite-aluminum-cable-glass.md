@@ -74,7 +74,7 @@ Measure the open edges of your deck (skip the side against the house). Then coun
 <p class="bsg-fine">The counts allow for each straight run ending on its own post, which also covers the posts on each side of a stair opening. Check the maximum post spacing in your railing maker's instructions; some systems allow 8 ft, many cable systems need closer. Prices are national ballparks, installed.</p>
 </div>
 
-<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Ask your builder exactly how the railing posts are attached. A 4x4 post held on with two nails or a couple of screws will wobble within a year, no matter how nice the railing is. You want through-bolts or a tested post-to-joist hardware kit, plus blocking between the joists. Push on a post at a home show and you'll feel the difference.</p></div>
+<div class="bsg-tip"><div class="bsg-kicker">BUILDING SUPPLY GUY INSIDER TIP</div><p>Ask your builder how every railing post is attached. Each post needs solid blocking between the joists and should be fastened with GRK or equivalent structural screws, not nails or regular deck screws. A 4x4 held on with a couple of nails will wobble within a year, no matter how nice the railing is. If it's blocked and properly screwed, it stays solid. Push on a post at a home show and you'll feel the difference.</p></div>
 
 ## The bottom line
 
