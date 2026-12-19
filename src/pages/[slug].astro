@@ -13,6 +13,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const { Content } = await render(post);
 const words = wordCount(post);
+// Signup forms on a post start with that post's project picked (keys match worker/projects.js).
+const project = ({ 'Decks': 'deck', 'Railings': 'railing', 'Fencing': 'fence', 'Concrete and Patios': 'concrete', 'Pavers and Hardscape': 'pavers', 'Outdoor Kitchens': 'kitchen', 'Pergolas': 'pergola', 'Landscaping': 'landscaping' } as Record<string, string>)[post.data.category] || '';
 // Long posts get a quiet signup strip partway down, in addition to the full one at the end.
 const showMidSignup = words >= 1000;
 const site = Astro.site!.toString().replace(/\/$/, '');
@@ -45,13 +47,70 @@ const jsonLd = {
       <span>By Rick Wedding · <strong>Updated:</strong> {shortDate(post.data.date)} · {words.toLocaleString('en-US')} words · {readMinutes(words)} min read</span>
       <a href={`/guides#${categoryId(post.data.category)}`}>{post.data.category}</a>
     </div>
-    <article class="imported-content">
+    <article class="imported-content" data-project={project}>
       <Content />
     </article>
+    <script is:inline>
+      // Adds "Email me these numbers" under every calculator. Sends to /api/estimate (worker/index.js).
+      (function () {
+        var article = document.querySelector('.article-page .imported-content');
+        if (!article) return;
+        var clean = function (t) { return (t || '').replace(/\s+/g, ' ').trim(); };
+        article.querySelectorAll('.bsg-tool').forEach(function (tool) {
+          var box = document.createElement('form');
+          box.className = 'bsg-mail';
+          box.noValidate = true;
+          box.innerHTML = '<p>Email me these numbers</p><div class="bsg-mail-row"><input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address"><button type="submit" class="bsg-btn">Send</button></div>' +
+            '<label class="bsg-optin"><input type="checkbox" name="subscribe" checked> Also send me Rick\'s free game plan emails for this project. Unsubscribe anytime.</label><p class="bsg-mail-status" aria-live="polite"></p>';
+          tool.appendChild(box);
+          var status = box.querySelector('.bsg-mail-status');
+          box.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var email = box.email.value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = 'Please enter a valid email address.'; status.dataset.state = 'error'; return; }
+            var inputs = [];
+            tool.querySelectorAll('.bsg-grid label').forEach(function (l) {
+              var f = l.querySelector('input,select'); if (!f) return;
+              var name = clean(Array.prototype.filter.call(l.childNodes, function (n) { return n.nodeType === 3 || (n.tagName === 'SPAN' && !n.closest('select')); }).map(function (n) { return n.textContent; }).join(' '));
+              var val = f.tagName === 'SELECT' ? f.options[f.selectedIndex].text : f.value;
+              if (name && val) inputs.push([name.replace(/:\s*[\d.]+\s*%?$/, ''), clean(val) + (f.type === 'range' ? '%' : '')]);
+            });
+            tool.querySelectorAll('input[type=checkbox]:checked').forEach(function (c) {
+              if (c.closest('.bsg-mail')) return;
+              var t = c.parentNode.querySelector('span'); if (t) inputs.push(['Checked', clean(t.textContent)]);
+            });
+            var results = [];
+            tool.querySelectorAll('.bsg-out > div').forEach(function (d) {
+              var b = d.querySelector('b'), sp = d.querySelector('span');
+              if (b) results.push([clean(sp ? sp.textContent : ''), clean(b.textContent)]);
+            });
+            var verdictEl = tool.querySelector('.bsg-result');
+            var payload = {
+              email: email,
+              subscribe: box.subscribe.checked,
+              project: article.dataset.project || 'other',
+              tool: clean((tool.querySelector('h4') || {}).textContent),
+              toolId: tool.id,
+              path: location.pathname.replace(/\.html$/, ''),
+              inputs: inputs.slice(0, 16),
+              results: results.map(function (r) { return [r[0] || 'Result', r[1]]; }).slice(0, 8),
+              verdict: verdictEl ? clean(verdictEl.innerText.split(/\n+/).map(function (l) { l = clean(l); return l && !/[.!?]$/.test(l) ? l + '.' : l; }).join(' ')) : ''
+            };
+            var btn = box.querySelector('button'); btn.disabled = true;
+            status.textContent = 'Sending…'; status.dataset.state = '';
+            fetch('/api/estimate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+              .then(function (r) { return r.json(); })
+              .then(function (d) { status.textContent = d.message || (d.ok ? 'Sent!' : 'Something went wrong.'); status.dataset.state = d.ok ? '' : 'error'; })
+              .catch(function () { status.textContent = 'Something went wrong. Please try again.'; status.dataset.state = 'error'; })
+              .finally(function () { btn.disabled = false; });
+          });
+        });
+      })();
+    </script>
     {showMidSignup && (
       <aside class="mid-signup" id="mid-signup" hidden>
-        <p><strong>Finding this useful?</strong> Get one short email a week with straight answers like these.</p>
-        <SignupForm id="signup-mid" button="Sign Me Up" />
+        <p><strong>Planning this project?</strong> Get my free step-by-step game plan for it, plus the questions to ask every contractor.</p>
+        <SignupForm id="signup-mid" button="Send It" project={project} />
       </aside>
     )}
     {showMidSignup && (
@@ -82,6 +141,6 @@ const jsonLd = {
       <img src="/rick-portrait.jpg" alt="Rick Wedding" class="author-photo" width="120" height="150" loading="lazy" />
       <div><strong>Rick Wedding</strong><p>Rick Wedding is the founder of Building Supply Guy and has been in the building materials industry since 1987. His mission is to make selecting products and services for your home less complicated.</p></div>
     </div>
-    <Hero formId="signup-post" portrait={false} />
+    <Hero formId="signup-post" portrait={false} project={project} />
   </main>
 </Base>

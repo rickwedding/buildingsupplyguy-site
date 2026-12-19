@@ -1,9 +1,44 @@
 ---
 // Newsletter signup form. Posts to /api/subscribe (worker/index.js), which adds the
-// person to Resend Contacts and sends a welcome email.
-const { id = 'signup', button = 'Send Me the Newsletter' } = Astro.props;
+// person to Resend Contacts (with their project and timing) and sends a welcome email
+// built for that project.
+// Keys must match PROJECTS in worker/projects.js.
+const { id = 'signup', button = 'Send My Game Plan', project = '' } = Astro.props;
+const projects = [
+  ['deck', 'A deck'],
+  ['railing', 'Deck railing'],
+  ['fence', 'A fence'],
+  ['concrete', 'A concrete patio'],
+  ['pavers', 'A paver patio or hardscape'],
+  ['kitchen', 'An outdoor kitchen'],
+  ['pergola', 'A pergola or shade'],
+  ['landscaping', 'Landscaping'],
+  ['other', 'Not sure yet'],
+];
+const timings = [
+  ['now', 'This season'],
+  ['soon', 'In the next 6 to 12 months'],
+  ['dreaming', 'Just dreaming'],
+  ['done', "It's built. Help me keep it looking good"],
+];
 ---
 <form class="signup-form" id={id} action="/api/subscribe" method="post" novalidate>
+  <div class="signup-picks">
+    <label>
+      <span>What are you planning?</span>
+      <select name="project" required>
+        <option value="" disabled selected={!project}>Pick a project</option>
+        {projects.map(([k, l]) => <option value={k} selected={k === project}>{l}</option>)}
+      </select>
+    </label>
+    <label>
+      <span>When?</span>
+      <select name="timeline" required>
+        <option value="" disabled selected>Pick one</option>
+        {timings.map(([k, l]) => <option value={k}>{l}</option>)}
+      </select>
+    </label>
+  </div>
   <div class="signup-row">
     <label class="visually-hidden" for={`${id}-email`}>Email address</label>
     <input id={`${id}-email`} name="email" type="email" autocomplete="email" placeholder="Your email address" required />
@@ -25,6 +60,13 @@ const { id = 'signup', button = 'Send Me the Newsletter' } = Astro.props;
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
+      const project = (form.elements.namedItem('project') as HTMLSelectElement).value;
+      const timeline = (form.elements.namedItem('timeline') as HTMLSelectElement).value;
+      if (!project || !timeline) {
+        status.textContent = 'Pick your project and when, so I can send the right game plan.';
+        status.dataset.state = 'error';
+        return;
+      }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         status.textContent = 'Please enter a valid email address.';
         status.dataset.state = 'error';
@@ -38,7 +80,7 @@ const { id = 'signup', button = 'Send Me the Newsletter' } = Astro.props;
         const data = await res.json();
         status.textContent = data.message || (data.ok ? "You're in!" : 'Something went wrong. Please try again.');
         status.dataset.state = data.ok ? 'ok' : 'error';
-        if (data.ok) form.reset();
+        if (data.ok) (form.elements.namedItem('email') as HTMLInputElement).value = '';
       } catch {
         status.textContent = 'Something went wrong. Please try again.';
         status.dataset.state = 'error';

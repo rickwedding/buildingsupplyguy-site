@@ -3,16 +3,16 @@
 // Used under the header, and again at the end of each post (styled smaller there by CSS).
 // The form adds people to Resend (see worker/index.js).
 import SignupForm from './SignupForm.astro';
-const { formId = 'signup-hero', portrait = true } = Astro.props;
+const { formId = 'signup-hero', portrait = true, project = '' } = Astro.props;
 ---
 <section class="site-hero">
   <div class={`site-width hero-inner${portrait ? '' : ' no-portrait'}`}>
     {portrait && <img src="/rick-portrait.jpg" alt="Rick Wedding, the Building Supply Guy" class="hero-portrait" width="336" height="420" />}
     <div class="hero-copy">
-      <p class="hero-eyebrow">A weekly email for homeowners</p>
-      <h2>Know what to buy and who to call before you spend a dime.</h2>
-      <p>I've spent 39 years in building supply, from whole-house material packages to decks and outdoor living. Every week I'll send you one short email with straight answers on products, costs and choosing a contractor, so your next project goes right the first time.</p>
-      <SignupForm id={formId} />
+      <p class="hero-eyebrow">Free project game plan from Rick</p>
+      <h2>Planning a deck, fence or patio? I'll walk you through it.</h2>
+      <p>Tell me what you're planning and when. I'll send you a step-by-step game plan for your project, the questions to ask every contractor, and a link to the right calculator. After that, one short email every week or two. And if you get a quote you're not sure about, reply and send it to me. I've spent 39 years in building supply, and I'll tell you what I'd ask about.</p>
+      <SignupForm id={formId} project={project} />
       <p class="hero-note">No spam, ever. Unsubscribe with one click.</p>
     </div>
   </div>
