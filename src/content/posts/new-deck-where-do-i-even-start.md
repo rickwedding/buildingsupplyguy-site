@@ -6,7 +6,7 @@ category: "Decks"
 image: "/feature-new-deck.jpg"
 ---
 
-"Where do I even start?" After 39 years in building supply, that's the question I hear more than any other, and with decks I hear it every spring. A homeowner has a picture saved on their phone, a rough number in their head and no idea what comes first.
+"Where do I even start?" After 39 years in building supply, the last 20 almost entirely in outdoor living, that's the question I hear more than any other, and with decks I hear it every spring. A homeowner has a picture saved on their phone, a rough number in their head and no idea what comes first.
 
 Here's the order I'd take it in. Follow these steps and you'll walk into your first meeting with a builder knowing what to ask for, what it should roughly cost and what to watch for.
 
