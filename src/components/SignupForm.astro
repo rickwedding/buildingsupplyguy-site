@@ -5,40 +5,40 @@
 // Keys must match PROJECTS in worker/projects.js.
 const { id = 'signup', button = 'Send My Game Plan', project = '' } = Astro.props;
 const projects = [
-  ['deck', 'A deck'],
-  ['railing', 'Deck railing'],
-  ['fence', 'A fence'],
-  ['concrete', 'A concrete patio'],
-  ['pavers', 'A paver patio or hardscape'],
-  ['kitchen', 'An outdoor kitchen'],
-  ['pergola', 'A pergola or shade'],
+  ['deck', 'Deck'],
+  ['railing', 'Railing'],
+  ['fence', 'Fence'],
+  ['concrete', 'Concrete patio'],
+  ['pavers', 'Pavers'],
+  ['kitchen', 'Outdoor kitchen'],
+  ['pergola', 'Pergola'],
   ['landscaping', 'Landscaping'],
   ['other', 'Not sure yet'],
 ];
 const timings = [
   ['now', 'This season'],
-  ['soon', 'In the next 6 to 12 months'],
+  ['soon', 'Next 6 to 12 months'],
   ['dreaming', 'Just dreaming'],
-  ['done', "It's built. Help me keep it looking good"],
+  ['done', 'Already built'],
 ];
 ---
 <form class="signup-form" id={id} action="/api/subscribe" method="post" novalidate>
-  <div class="signup-picks">
-    <label>
-      <span>What are you planning?</span>
-      <select name="project" required>
-        <option value="" disabled selected={!project}>Pick a project</option>
-        {projects.map(([k, l]) => <option value={k} selected={k === project}>{l}</option>)}
-      </select>
-    </label>
-    <label>
-      <span>When?</span>
-      <select name="timeline" required>
-        <option value="" disabled selected>Pick one</option>
-        {timings.map(([k, l]) => <option value={k}>{l}</option>)}
-      </select>
-    </label>
-  </div>
+  <fieldset class="signup-step">
+    <legend>What are you planning?</legend>
+    <div class="signup-chips">
+      {projects.map(([k, l]) => (
+        <label class="chip"><input type="radio" name="project" value={k} checked={k === project} /><span>{l}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <fieldset class="signup-step">
+    <legend>When?</legend>
+    <div class="signup-chips">
+      {timings.map(([k, l]) => (
+        <label class="chip"><input type="radio" name="timeline" value={k} /><span>{l}</span></label>
+      ))}
+    </div>
+  </fieldset>
   <div class="signup-row">
     <label class="visually-hidden" for={`${id}-email`}>Email address</label>
     <input id={`${id}-email`} name="email" type="email" autocomplete="email" placeholder="Your email address" required />
@@ -60,8 +60,8 @@ const timings = [
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
-      const project = (form.elements.namedItem('project') as HTMLSelectElement).value;
-      const timeline = (form.elements.namedItem('timeline') as HTMLSelectElement).value;
+      const project = (form.elements.namedItem('project') as RadioNodeList).value;
+      const timeline = (form.elements.namedItem('timeline') as RadioNodeList).value;
       if (!project || !timeline) {
         status.textContent = 'Pick your project and when, so I can send the right game plan.';
         status.dataset.state = 'error';

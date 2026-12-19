@@ -9,9 +9,8 @@ const { formId = 'signup-hero', portrait = true, project = '' } = Astro.props;
   <div class={`site-width hero-inner${portrait ? '' : ' no-portrait'}`}>
     {portrait && <img src="/rick-portrait.jpg" alt="Rick Wedding, the Building Supply Guy" class="hero-portrait" width="336" height="420" />}
     <div class="hero-copy">
-      <p class="hero-eyebrow">Free project game plan from Rick</p>
       <h2>Planning a deck, fence or patio? I'll walk you through it.</h2>
-      <p>Tell me what you're planning and when. I'll send you a step-by-step game plan for your project, the questions to ask every contractor, and a link to the right calculator. After that, one short email every week or two. And if you get a quote you're not sure about, reply and send it to me. I've spent 39 years in building supply, and I'll tell you what I'd ask about.</p>
+      <p>Pick your project and I'll email you a step-by-step game plan, the questions to ask every contractor, and the right calculator. Got a quote you're not sure about? Reply and send it to me. I've spent 39 years in building supply.</p>
       <SignupForm id={formId} project={project} />
       <p class="hero-note">No spam, ever. Unsubscribe with one click.</p>
     </div>
