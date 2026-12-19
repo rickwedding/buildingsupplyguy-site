@@ -106,7 +106,44 @@ import { TRADES, STATES } from '../../worker/directory-data.js';
     return p;
   }
 
+  // Nicer dropdowns on computers. Phones keep their own built-in picker, which works well there.
+  const refreshers: (() => void)[] = [];
+  function enhance(sel: HTMLSelectElement) {
+    const wrap = document.createElement('div'); wrap.className = 'dir-dd';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'dir-dd-btn';
+    btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    const ul = document.createElement('ul'); ul.className = 'dir-dd-list'; ul.setAttribute('role', 'listbox'); ul.hidden = true;
+    const opts = [...sel.options];
+    const items = opts.map((o, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = o.text; li.dataset.i = String(i); ul.append(li); return li; });
+    let active = 0;
+    const setActive = (i: number) => { items[active]?.classList.remove('active'); active = Math.max(0, Math.min(items.length - 1, i)); items[active].classList.add('active'); items[active].scrollIntoView({ block: 'nearest' }); };
+    const refresh = () => { btn.textContent = sel.selectedOptions[0]?.text || opts[0].text; items.forEach((li, i) => li.setAttribute('aria-selected', String(i === sel.selectedIndex))); };
+    const close = () => { ul.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    const open = () => { document.querySelectorAll<HTMLElement>('.dir-dd-list').forEach((l) => { l.hidden = true; }); ul.hidden = false; btn.setAttribute('aria-expanded', 'true'); setActive(Math.max(0, sel.selectedIndex)); };
+    const pick = (i: number) => { close(); btn.focus(); if (sel.selectedIndex !== i) { sel.selectedIndex = i; refresh(); sel.dispatchEvent(new Event('change')); } };
+    btn.addEventListener('click', (e) => { e.preventDefault(); ul.hidden ? open() : close(); });
+    ul.addEventListener('mousedown', (e) => e.preventDefault());
+    ul.addEventListener('click', (e) => { const li = (e.target as HTMLElement).closest('li'); if (li) pick(Number(li.dataset.i)); });
+    ul.addEventListener('mousemove', (e) => { const li = (e.target as HTMLElement).closest('li'); if (li && Number(li.dataset.i) !== active) { items[active]?.classList.remove('active'); active = Number(li.dataset.i); li.classList.add('active'); } });
+    btn.addEventListener('keydown', (e) => {
+      if (ul.hidden) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); } return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(items.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active); }
+      else if (e.key === 'Escape' || e.key === 'Tab') close();
+      else if (e.key.length === 1) { const k = e.key.toLowerCase(); const n = items.findIndex((li, i) => i > active && li.textContent!.toLowerCase().startsWith(k)); const f = n >= 0 ? n : items.findIndex((li) => li.textContent!.toLowerCase().startsWith(k)); if (f >= 0) setActive(f); }
+    });
+    btn.addEventListener('blur', close);
+    sel.hidden = true; sel.tabIndex = -1;
+    sel.before(wrap); wrap.append(btn, ul, sel);
+    refresh(); refreshers.push(refresh);
+  }
+  if (matchMedia('(pointer: fine)').matches) { enhance(tradeSel); enhance(stateSel); }
+
   function heading() {
+    refreshers.forEach((r) => r());
     const t = tradeSel.value ? tradeSel.selectedOptions[0].text : 'Outdoor living pros';
     const where = [cityIn.value.trim(), stateSel.value ? stateSel.selectedOptions[0].text : ''].filter(Boolean).join(', ');
     title.textContent = where ? `${t} in ${where}` : t;
