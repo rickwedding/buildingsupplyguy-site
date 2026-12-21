@@ -260,9 +260,9 @@ async function notifySubmitted(env, ctx, origin, row, isEdit) {
 
 /* ---------------- AI Tool Belt ---------------- */
 const TOOLBELT_URL = 'https://aitoolbelt.buildingsupplyguy.com/';
-const TOOLBELT_PLUG_TEXT = `One shameless plug while you wait: I run the AI Tool Belt, a training group and community for outdoor-living pros. Members learn to use AI for quotes, follow-ups and marketing, get comfortable on camera, and join a live call with me every Thursday at 8 pm Eastern. Founding members pay $365 a year, and that price is locked in for life. Take a look: ${TOOLBELT_URL}`;
+const TOOLBELT_PLUG_TEXT = `One shameless plug while you wait: I run the AI Tool Belt, a training group and community for outdoor-living pros. Members learn to use AI for quotes, follow-ups and marketing, get comfortable on camera, and join a live call with me every Thursday at 8 pm Eastern (Replay Available). Founding members pay $365 a year, and that price is locked in for life. Take a look: ${TOOLBELT_URL}`;
 const TOOLBELT_PLUG_HTML = [
-  `<span style="display:block;border-top:1px solid #E9ECEE;padding-top:14px"><strong>One shameless plug while you wait.</strong> I run the <strong>AI Tool Belt</strong>, a training group and community for outdoor-living pros. Members learn to use AI for quotes, follow-ups and marketing, get comfortable on camera, and join a live call with me every Thursday at 8 pm Eastern.</span>`,
+  `<span style="display:block;border-top:1px solid #E9ECEE;padding-top:14px"><strong>One shameless plug while you wait.</strong> I run the <strong>AI Tool Belt</strong>, a training group and community for outdoor-living pros. Members learn to use AI for quotes, follow-ups and marketing, get comfortable on camera, and join a live call with me every Thursday at 8 pm Eastern (Replay Available).</span>`,
   `Founding members pay $365 a year, and that price is locked in for life. <a href="${TOOLBELT_URL}" style="color:#FA121A;font-weight:700">See what's inside the AI Tool Belt &rarr;</a>`,
 ];
 
