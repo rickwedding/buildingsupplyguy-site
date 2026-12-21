@@ -112,12 +112,13 @@ const thisYear = new Date().getFullYear();
 
         <section class="dir-sec" id="video-sec">
           <h2><span class="n">6</span>Your 60-second intro</h2>
-          <p class="dir-help">The best part of your listing. Homeowners trust people they've seen and heard. Record right here on your phone or computer, or upload a video you already have (60 seconds max). Optional, but listings with a video show first.</p>
+          <p class="dir-help">The best part of your listing. Homeowners trust people they've seen and heard. Record right here on your phone or computer, or upload a video you already have. Videos are vertical, like a phone video, and you can trim the start and end before sending (60 seconds max). Optional, but listings with a video show first.</p>
           <div class="dir-studio">
             <div>
               <div class="dir-stage" id="stage">
-                <div class="ph"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Hold your phone sideways, find good light, and look at the camera.</div>
+                <div class="ph"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Hold your phone upright, find good light, and look at the camera.</div>
               </div>
+              <div class="dir-trim" id="trim" hidden></div>
               <div class="dir-studio-ctl" id="studio-ctl">
                 <button type="button" class="dir-btn dir-btn-red" id="cam-open">Record my intro</button>
                 <button type="button" class="dir-btn" id="vid-upload">Upload a video</button>
@@ -232,14 +233,22 @@ const thisYear = new Date().getFullYear();
     logoInput.value = '';
   });
 
-  /* ---------- 60-second video ---------- */
+  /* ---------- 60-second vertical video + simple editor ---------- */
+  // Every intro ends up vertical (9:16), like a phone video. After recording or
+  // uploading, the contractor can trim the start and end and slide the frame.
+  // The edit is made in the browser by playing the clip into a canvas and
+  // recording that canvas, so nothing extra has to be installed.
+  const RATIO = 9 / 16;
+  const MAX_UPLOAD_SECONDS = 600; // longer uploads are fine; they get trimmed to 60s here
   const stage = document.getElementById('stage')!;
   const ctl = document.getElementById('studio-ctl')!;
   const vidStatus = document.getElementById('vid-status')!;
+  const trimBox = document.getElementById('trim')!;
   const videoInput = document.getElementById('video-input') as HTMLInputElement;
   const promptItems = [...document.querySelectorAll<HTMLLIElement>('#prompts li')];
   let videoBlob: Blob | null = null;
   let videoReady = true;
+  let busy = false; // true while the editor is open or a video is being made
   let stream: MediaStream | null = null;
   let rec: MediaRecorder | null = null;
   let chunks: Blob[] = [];
@@ -247,33 +256,44 @@ const thisYear = new Date().getFullYear();
   let raf = 0;
   let timers: number[] = [];
   let existingVideo = '';
+  // editor state
+  let source: Blob | null = null;
+  let srcDur = 0;
+  let tStart = 0;
+  let tEnd = 0;
+  let pan = 0.5; // 0 = left/top edge, 1 = right/bottom edge
+  let panAxis: 'x' | 'y' | '' = '';
+  let edVid: HTMLVideoElement | null = null;
 
   const stopStream = () => { stream?.getTracks().forEach((t) => t.stop()); stream = null; };
   const pickType = () => ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find((t) => (window as any).MediaRecorder?.isTypeSupported?.(t)) || '';
   const highlight = (sec: number) => promptItems.forEach((li, i) => { const a = Number(li.dataset.at); const b = Number(promptItems[i + 1]?.dataset.at ?? 999); li.classList.toggle('on', sec >= a && sec < b); });
   const buttons = (html: string) => { ctl.innerHTML = html; };
+  const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const placeholder = `<div class="ph"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Hold your phone upright, find good light, and look at the camera.</div>`;
 
   function idle() {
     cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; stopStream(); highlight(-1);
+    busy = false; trimBox.hidden = true; trimBox.innerHTML = ''; edVid = null; stage.classList.remove('editing');
     if (videoBlob) {
       stage.innerHTML = `<video controls playsinline src="${URL.createObjectURL(videoBlob)}"></video>`;
-      buttons(`<button type="button" class="dir-btn" data-a="redo">Record again</button><button type="button" class="dir-btn" data-a="upload">Upload a different video</button><button type="button" class="dir-btn" data-a="drop">Remove video</button>`);
+      buttons(`<button type="button" class="dir-btn" data-a="reedit"${source ? '' : ' hidden'}>Edit again</button><button type="button" class="dir-btn" data-a="redo">Record again</button><button type="button" class="dir-btn" data-a="upload">Upload a different video</button><button type="button" class="dir-btn" data-a="drop">Remove video</button>`);
       vidStatus.textContent = '✓ Video ready. It uploads when you send your listing.';
     } else if (existingVideo) {
       stage.innerHTML = `<iframe src="${esc(existingVideo)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen title="Your current video"></iframe>`;
       buttons(`<button type="button" class="dir-btn dir-btn-red" data-a="cam">Record a new intro</button><button type="button" class="dir-btn" data-a="upload">Upload a new video</button>`);
     } else {
-      stage.innerHTML = `<div class="ph"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></svg>Hold your phone sideways, find good light, and look at the camera.</div>`;
+      stage.innerHTML = placeholder;
       buttons(`<button type="button" class="dir-btn dir-btn-red" data-a="cam">Record my intro</button><button type="button" class="dir-btn" data-a="upload">Upload a video</button>`);
     }
   }
 
   async function openCam() {
     if (!navigator.mediaDevices?.getUserMedia || !(window as any).MediaRecorder) { vidStatus.textContent = "This browser can't record. Use Upload a video instead, or open this page in Chrome or Safari."; return; }
-    stopStream();
-    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: true }); }
+    stopStream(); busy = true; trimBox.hidden = true;
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: true }); }
     catch { vidStatus.textContent = 'Allow the camera and microphone for this site, then try again.'; idle(); return; }
-    vidStatus.textContent = 'Camera on. Press Start when you are ready. You get a 3-second countdown.';
+    vidStatus.textContent = 'Camera on. What you see in the frame is what gets kept. Press Start when you are ready.';
     stage.innerHTML = `<video autoplay muted playsinline class="${facing === 'user' ? 'mirror' : ''}"></video>`;
     (stage.querySelector('video') as HTMLVideoElement).srcObject = stream;
     buttons(`<button type="button" class="dir-btn dir-btn-red" data-a="start">● Start recording</button><button type="button" class="dir-btn" data-a="flip">Flip camera</button><button type="button" class="dir-btn" data-a="cancel">Cancel</button>`);
@@ -286,14 +306,14 @@ const thisYear = new Date().getFullYear();
     timers.push(window.setTimeout(() => {
       big.remove(); chunks = [];
       const type = pickType();
-      rec = new MediaRecorder(stream!, type ? { mimeType: type, videoBitsPerSecond: 2500000 } : undefined);
+      rec = new MediaRecorder(stream!, type ? { mimeType: type, videoBitsPerSecond: 4000000 } : undefined);
       rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-      rec.onstop = () => { videoBlob = new Blob(chunks, { type: rec!.mimeType || 'video/webm' }); idle(); };
+      rec.onstop = () => { const b = new Blob(chunks, { type: rec!.mimeType || 'video/webm' }); stopStream(); openEditor(b); };
       rec.start(1000);
       const dot = document.createElement('div'); dot.className = 'dir-rec-dot'; stage.append(dot);
       const bar = document.createElement('div'); bar.className = 'dir-rec-bar'; stage.append(bar);
       buttons(`<button type="button" class="dir-btn dir-btn-dark" data-a="stop">■ Stop</button>`);
-      vidStatus.textContent = 'Recording. Follow the prompts on the right.';
+      vidStatus.textContent = 'Recording. Follow the prompts.';
       const t0 = performance.now();
       const tick = (t: number) => {
         const sec = (t - t0) / 1000;
@@ -309,32 +329,198 @@ const thisYear = new Date().getFullYear();
 
   function videoLength(file: Blob): Promise<number> {
     return new Promise((res) => {
-      const v = document.createElement('video'); v.preload = 'metadata';
-      v.onloadedmetadata = () => { if (v.duration === Infinity) { v.currentTime = 1e9; v.ontimeupdate = () => { v.ontimeupdate = null; res(v.duration); }; } else res(v.duration); };
+      const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true;
+      v.onloadedmetadata = () => { if (v.duration === Infinity || isNaN(v.duration)) { v.currentTime = 1e9; v.ontimeupdate = () => { v.ontimeupdate = null; res(v.duration); }; } else res(v.duration); };
       v.onerror = () => res(NaN);
       v.src = URL.createObjectURL(file);
     });
   }
+
+  /* ----- editor: trim + reframe ----- */
+  // The part of the source frame that is kept, for a given pan.
+  function cropRect(vw: number, vh: number) {
+    if (vw / vh > RATIO) { const sw = vh * RATIO; return { sx: (vw - sw) * pan, sy: 0, sw, sh: vh }; }
+    const sh = vw / RATIO; return { sx: 0, sy: (vh - sh) * pan, sw: vw, sh };
+  }
+
+  async function openEditor(blob: Blob) {
+    busy = true; highlight(-1);
+    vidStatus.textContent = 'Loading your video…';
+    const len = await videoLength(blob);
+    source = blob; srcDur = isFinite(len) && len > 0 ? len : 0;
+    tStart = 0; tEnd = srcDur ? Math.min(srcDur, MAX_SECONDS) : 0; pan = 0.5;
+    showEditor();
+  }
+
+  function showEditor() {
+    if (!source) { idle(); return; }
+    busy = true; stage.classList.add('editing');
+    stage.innerHTML = `<video playsinline preload="auto" src="${URL.createObjectURL(source)}"></video><div class="dir-pan-hint" hidden>↔ Drag to center yourself</div>`;
+    const v = edVid = stage.querySelector('video') as HTMLVideoElement;
+    const hint = stage.querySelector('.dir-pan-hint') as HTMLElement;
+    const applyPan = () => { v.style.objectPosition = panAxis === 'x' ? `${pan * 100}% 50%` : panAxis === 'y' ? `50% ${pan * 100}%` : '50% 50%'; };
+    v.addEventListener('loadedmetadata', () => {
+      if (!srcDur && isFinite(v.duration)) { srcDur = v.duration; tEnd = Math.min(srcDur, MAX_SECONDS); drawTrim(); }
+      const r = v.videoWidth / v.videoHeight;
+      panAxis = Math.abs(r - RATIO) < 0.02 ? '' : r > RATIO ? 'x' : 'y';
+      hint.hidden = !panAxis; hint.textContent = panAxis === 'y' ? '↕ Drag to center yourself' : '↔ Drag to center yourself';
+      applyPan(); refreshTrim(); v.currentTime = Math.max(0.05, tStart);
+    }, { once: true });
+    // Drag on the video to slide the frame.
+    let drag: { x: number; y: number; p: number } | null = null;
+    stage.onpointerdown = (e) => { if (!panAxis || !stage.classList.contains('editing')) return; drag = { x: e.clientX, y: e.clientY, p: pan }; stage.setPointerCapture(e.pointerId); hint.hidden = true; };
+    stage.onpointermove = (e) => {
+      if (!drag || !edVid) return;
+      const box = stage.getBoundingClientRect();
+      const vw = edVid.videoWidth, vh = edVid.videoHeight;
+      // How far (in screen pixels) the hidden part of the video extends.
+      const scale = Math.max(box.width / vw, box.height / vh);
+      const slack = panAxis === 'x' ? vw * scale - box.width : vh * scale - box.height;
+      const moved = panAxis === 'x' ? e.clientX - drag.x : e.clientY - drag.y;
+      if (slack > 0) { pan = Math.min(1, Math.max(0, drag.p - moved / slack)); applyPan(); syncPanSlider(); }
+    };
+    stage.onpointerup = stage.onpointercancel = () => { drag = null; };
+    v.addEventListener('timeupdate', () => {
+      if (!v.paused && v.currentTime >= tEnd) { v.pause(); v.currentTime = tEnd; playBtn(); }
+      const ph = trimBox.querySelector<HTMLElement>('.dir-trim-head'); if (ph && srcDur) ph.style.left = `${(v.currentTime / srcDur) * 100}%`;
+    });
+    drawTrim();
+    buttons(`<button type="button" class="dir-btn dir-btn-red" data-a="use">✓ Use this video</button><button type="button" class="dir-btn" data-a="redo">Record again</button><button type="button" class="dir-btn" data-a="upload">Upload a different video</button><button type="button" class="dir-btn" data-a="drop">Start over</button>`);
+    vidStatus.textContent = 'Trim the start and end, slide the frame so you are centered, then press Use this video.';
+  }
+
+  function playBtn() { const b = trimBox.querySelector<HTMLButtonElement>('[data-t=play]'); if (b) b.textContent = edVid && !edVid.paused ? '❚❚ Pause' : '▶ Play'; }
+  function syncPanSlider() { const s = trimBox.querySelector<HTMLInputElement>('[data-t=pan]'); if (s) s.value = String(Math.round(pan * 100)); }
+
+  function drawTrim() {
+    trimBox.hidden = false;
+    if (!srcDur) { trimBox.innerHTML = '<p class="dir-fine2">Loading…</p>'; return; }
+    const step = srcDur > 120 ? 0.5 : 0.1;
+    trimBox.innerHTML = `
+      <div class="dir-trim-top"><button type="button" class="dir-btn" data-t="play">▶ Play</button><span class="dir-trim-len" data-t="len"></span></div>
+      <div class="dir-trim-track"><div class="dir-trim-keep"></div><div class="dir-trim-head"></div></div>
+      <label class="dir-trim-row"><span>Start</span><input type="range" data-t="start" min="0" max="${srcDur}" step="${step}" value="${tStart}"><b data-t="st"></b></label>
+      <label class="dir-trim-row"><span>End</span><input type="range" data-t="end" min="0" max="${srcDur}" step="${step}" value="${tEnd}"><b data-t="et"></b></label>
+      <label class="dir-trim-row" data-t="panrow"${panAxis ? '' : ' hidden'}><span>Frame</span><input type="range" data-t="pan" min="0" max="100" step="1" value="${Math.round(pan * 100)}"><b></b></label>`;
+    refreshTrim();
+  }
+  function refreshTrim() {
+    if (!srcDur) return;
+    const len = tEnd - tStart;
+    const keep = trimBox.querySelector<HTMLElement>('.dir-trim-keep');
+    if (keep) { keep.style.left = `${(tStart / srcDur) * 100}%`; keep.style.width = `${(len / srcDur) * 100}%`; }
+    const q = (k: string) => trimBox.querySelector<HTMLElement>(`[data-t=${k}]`);
+    if (q('st')) q('st')!.textContent = clock(tStart);
+    if (q('et')) q('et')!.textContent = clock(tEnd);
+    const L = q('len');
+    if (L) { L.textContent = `Length ${clock(len)}${len > MAX_SECONDS + 0.5 ? ' · too long, 60 seconds max' : ''}`; L.classList.toggle('bad', len > MAX_SECONDS + 0.5); }
+    const pr = q('panrow'); if (pr) pr.hidden = !panAxis;
+  }
+  trimBox.addEventListener('input', (e) => {
+    const el = e.target as HTMLInputElement; const t = el.dataset.t; const val = Number(el.value);
+    if (t === 'start') { tStart = Math.min(val, tEnd - 1); if (tEnd - tStart > MAX_SECONDS) tEnd = tStart + MAX_SECONDS; el.value = String(tStart); if (edVid) { edVid.pause(); edVid.currentTime = tStart; } }
+    if (t === 'end') { tEnd = Math.max(val, tStart + 1); if (tEnd - tStart > MAX_SECONDS) tStart = tEnd - MAX_SECONDS; el.value = String(tEnd); if (edVid) { edVid.pause(); edVid.currentTime = Math.max(tStart, tEnd - 0.1); } }
+    if (t === 'start' || t === 'end') { (trimBox.querySelector('[data-t=start]') as HTMLInputElement).value = String(tStart); (trimBox.querySelector('[data-t=end]') as HTMLInputElement).value = String(tEnd); playBtn(); }
+    if (t === 'pan' && edVid) { pan = val / 100; edVid.style.objectPosition = panAxis === 'x' ? `${val}% 50%` : `50% ${val}%`; }
+    refreshTrim();
+  });
+  trimBox.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-t=play]') && edVid) {
+      if (edVid.paused) { if (edVid.currentTime < tStart || edVid.currentTime >= tEnd - 0.05) edVid.currentTime = tStart; edVid.play(); } else edVid.pause();
+      playBtn();
+    }
+  });
+
+  // Make the final vertical clip: play the kept part into a 9:16 canvas and record it.
+  async function render(): Promise<Blob> {
+    const AC = (window as any).AudioContext || (window as any).webkitAudioContext;
+    const ac: AudioContext = new AC(); ac.resume(); // started inside the click so phones allow sound
+    const v = document.createElement('video');
+    v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(source!);
+    v.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px';
+    document.body.append(v);
+    // Hook up the sound and start playback right away, while the tap still counts (phones need this).
+    const dest = ac.createMediaStreamDestination();
+    ac.createMediaElementSource(v).connect(dest); // sound goes into the recording only, not the speakers
+    const loaded = new Promise((res, rej) => { v.onloadeddata = res; v.onerror = rej; });
+    v.play().then(() => v.pause()).catch(() => {});
+    try {
+      await loaded;
+      const { sx, sy, sw, sh } = cropRect(v.videoWidth, v.videoHeight);
+      const H = Math.min(1280, Math.round(sh / 2) * 2); const W = Math.round((H * RATIO) / 2) * 2;
+      const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+      const g = canvas.getContext('2d')!;
+      const out = new MediaStream([...(canvas as any).captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+      const type = pickType();
+      const mr = new MediaRecorder(out, type ? { mimeType: type, videoBitsPerSecond: 4000000 } : undefined);
+      const parts: Blob[] = []; mr.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+      const finished = new Promise<Blob>((res) => { mr.onstop = () => res(new Blob(parts, { type: mr.mimeType || 'video/webm' })); });
+      v.pause();
+      v.currentTime = tStart;
+      await new Promise((res) => { v.onseeked = res; setTimeout(res, 1500); });
+      const draw = () => g.drawImage(v, sx, sy, sw, sh, 0, 0, W, H);
+      draw();
+      mr.start(1000);
+      await v.play();
+      await new Promise<void>((res) => {
+        const bar = stage.querySelector<HTMLElement>('.dir-rec-bar');
+        const frame = () => {
+          draw();
+          const done = (v.currentTime - tStart) / (tEnd - tStart);
+          if (bar) bar.style.width = `${Math.min(100, done * 100)}%`;
+          vidStatus.textContent = `Making your vertical video… ${Math.min(100, Math.round(done * 100))}%. Keep this page open.`;
+          if (v.currentTime >= tEnd || v.ended) { v.pause(); res(); return; }
+          if ((v as any).requestVideoFrameCallback) (v as any).requestVideoFrameCallback(frame); else requestAnimationFrame(frame);
+        };
+        frame();
+        v.onended = () => res();
+      });
+      mr.stop();
+      return await finished;
+    } finally { v.remove(); ac.close().catch(() => {}); }
+  }
+
+  async function useVideo() {
+    if (!source) return;
+    if (tEnd - tStart > MAX_SECONDS + 0.5) { vidStatus.textContent = 'Please trim it to 60 seconds or less first.'; return; }
+    const r = edVid ? edVid.videoWidth / edVid.videoHeight : RATIO;
+    const untouched = tStart < 0.3 && tEnd > srcDur - 0.3 && Math.abs(r - RATIO) < 0.02;
+    if (untouched) { videoBlob = source; idle(); return; } // already vertical and not trimmed: keep the original
+    const canEdit = !!(HTMLCanvasElement.prototype as any).captureStream && !!(window as any).MediaRecorder && !!((window as any).AudioContext || (window as any).webkitAudioContext);
+    if (!canEdit) {
+      vidStatus.textContent = srcDur <= MAX_SECONDS + 2 ? "This browser can't edit video, so your video will be used as it is." : "This browser can't edit video. Open this page in Chrome or Safari, or upload a video that is already 60 seconds or less.";
+      if (srcDur <= MAX_SECONDS + 2) { videoBlob = source; idle(); }
+      return;
+    }
+    edVid?.pause(); stage.classList.remove('editing'); trimBox.hidden = true;
+    stage.insertAdjacentHTML('beforeend', '<div class="dir-making">Making your vertical video…</div><div class="dir-rec-bar"></div>');
+    buttons('<button type="button" class="dir-btn" disabled>Working…</button>');
+    try { videoBlob = await render(); idle(); }
+    catch { vidStatus.textContent = "Couldn't make the edited video in this browser. Try again, or upload a vertical video of 60 seconds or less."; showEditor(); }
+  }
+
   videoInput.addEventListener('change', async () => {
     const f = videoInput.files?.[0]; videoInput.value = '';
     if (!f) return;
-    if (f.size > 500 * 1024 * 1024) { vidStatus.textContent = 'That file is over 500 MB. Trim it or record here instead.'; return; }
+    if (f.size > 500 * 1024 * 1024) { vidStatus.textContent = 'That file is over 500 MB. Pick a shorter video or record here instead.'; return; }
     vidStatus.textContent = 'Checking the video…';
     const len = await videoLength(f);
-    if (len > MAX_SECONDS + 2) { vidStatus.textContent = `That video is ${Math.round(len)} seconds. Please trim it to 60 seconds or less, or record here.`; return; }
-    videoBlob = f; idle();
+    if (len > MAX_UPLOAD_SECONDS) { vidStatus.textContent = `That video is ${Math.round(len / 60)} minutes long. Pick one under 10 minutes and trim it here, or record here.`; return; }
+    stopStream(); openEditor(f);
   });
 
   ctl.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest<HTMLButtonElement>('button')?.dataset.a;
     if (!a) return;
-    if (a === 'cam' || a === 'redo') openCam();
+    if (a === 'cam' || a === 'redo') { edVid?.pause(); openCam(); }
     if (a === 'upload') videoInput.click();
     if (a === 'start') startRec();
     if (a === 'stop') stopRec();
     if (a === 'flip') { facing = facing === 'user' ? 'environment' : 'user'; openCam(); }
-    if (a === 'cancel') idle();
-    if (a === 'drop') { videoBlob = null; vidStatus.textContent = ''; idle(); }
+    if (a === 'cancel') { source ? showEditor() : idle(); }
+    if (a === 'use') useVideo();
+    if (a === 'reedit') showEditor();
+    if (a === 'drop') { videoBlob = null; source = null; vidStatus.textContent = ''; idle(); }
   });
 
   fetch('/api/directory/config').then((r) => r.json()).then((c) => {
@@ -429,6 +615,7 @@ const thisYear = new Date().getFullYear();
     if (miss.length) { say(`Please fill in: ${miss.join(', ')}.`); return; }
     if (!o.agree) { say('Please check the box at the bottom to confirm your information.'); return; }
     if (rec?.state === 'recording') { say('Stop your recording first.'); return; }
+    if (busy) { say('Finish your video first: press <strong>Use this video</strong>, or <strong>Start over</strong> to skip it.'); document.getElementById('video-sec')!.scrollIntoView({ behavior: 'smooth' }); return; }
     say('');
     submitBtn.disabled = true;
     try {
