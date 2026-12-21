@@ -64,8 +64,8 @@ Plug in your size and material. These are national ballpark ranges for a deck bu
 <h4>New deck budget estimator</h4>
 <p class="bsg-sub">A starting range before you get real quotes.</p>
 <div class="bsg-grid">
-<label>Deck length (ft)<input type="number" min="4" max="80" step="1" data-f="l" value="20"></label>
-<label>Deck depth (ft)<input type="number" min="4" max="40" step="1" data-f="d" value="16"></label>
+<label>Length along the house (ft)<input type="number" min="4" max="80" step="1" data-f="l" value="20"></label>
+<label>Depth out from the house (ft)<input type="number" min="4" max="40" step="1" data-f="d" value="16"></label>
 <label>Decking<select data-f="m"><option value="22,35">Pressure-treated pine</option><option value="30,45">Cedar</option><option value="40,60" selected>Capped composite</option><option value="50,75">PVC</option></select></label>
 <label>Height off the ground<select data-f="h"><option value="1">Low (a step or two)</option><option value="1.1" selected>Medium (3 to 6 ft)</option><option value="1.3">High (second story)</option></select></label>
 <label>Railing (linear ft, 0 if none)<input type="number" min="0" max="300" step="1" data-f="r" value="64"></label>
