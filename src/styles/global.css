@@ -166,6 +166,8 @@ img{max-width:100%}
 .bsg-table td{padding:10px 12px;border-bottom:1px solid #DDE1E4}
 .bsg-table tr:nth-child(even) td{background:#F4F5F6}
 .bsg-table td:last-child{white-space:nowrap;font-weight:700}
+.bsg-table th,.bsg-table td{word-break:normal;overflow-wrap:break-word}
+@media (max-width:600px){.bsg-table{font-size:15px}.bsg-table th,.bsg-table td{padding:9px 8px;vertical-align:top}.bsg-table td:last-child{white-space:normal}}
 .bsg-alert{background:#FA121A;color:#fff;padding:18px 22px;margin:8px 0 26px;font-size:17px;line-height:1.5}
 .bsg-alert strong{font-size:19px}
 .bsg-tip{background:#383E42;color:#fff;padding:22px 24px;margin:26px 0}
