@@ -2,20 +2,9 @@
 import Base from '../../layouts/Base.astro';
 const title = 'Deck Designer walkthrough';
 const desc = 'See how to build a complete deck plan in about two minutes: framing, footings, 3D view, material list and permit drawings.';
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'VideoObject',
-  name: title,
-  description: desc,
-  thumbnailUrl: 'https://buildingsupplyguy.com/videos/deck-designer-walkthrough.jpg',
-  contentUrl: 'https://buildingsupplyguy.com/videos/deck-designer-walkthrough.mp4',
-  uploadDate: '2026-12-23',
-  duration: 'PT1M31S',
-};
 ---
-<Base title={`${title} | Building Supply Guy`} description={desc} image="/videos/deck-designer-walkthrough.jpg" jsonLd={jsonLd}>
+<Base title={`${title} | Building Supply Guy`} description={desc} image="/videos/deck-designer-walkthrough.jpg" noindex>
   <main class="inner-page watch-page">
-    <p class="watch-back"><a href="/watch">← All videos</a></p>
     <h1>Deck Designer walkthrough</h1>
     <p class="watch-lede">Build a complete deck plan in about two minutes: pick the shape, size, height, stairs and railing, and the framing, footings, 3D view, material list and permit drawings are done for you.</p>
     <div class="watch-player">
@@ -30,7 +19,6 @@ const jsonLd = {
 
 <style>
   .watch-page { max-width: 1040px; margin: 0 auto; }
-  .watch-back { margin: 0 0 8px; }
   .watch-page { padding-top: 24px; }
   .watch-page h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.6rem) !important; font-weight: 800 !important; line-height: 1.15; color: #383E42; }
   .watch-lede { font-size: 1.1rem; max-width: 760px; }

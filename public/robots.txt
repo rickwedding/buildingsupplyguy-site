@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://buildingsupplyguy.com/sitemap.xml
+Disallow: /videos/
