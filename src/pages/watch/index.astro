@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+const videos = [
+  { href: '/watch/deck-designer', title: 'Deck Designer walkthrough', length: '1:31', thumb: '/videos/deck-designer-walkthrough.jpg', blurb: 'Build a complete deck plan in about two minutes.' },
+];
+---
+<Base title="Watch | Building Supply Guy" description="Short videos from Rick Wedding, the Building Supply Guy." image="/videos/deck-designer-walkthrough.jpg">
+  <main class="inner-page watch-list">
+    <h1>Watch</h1>
+    <p>Short videos from Rick Wedding, the Building Supply Guy.</p>
+    <div class="vgrid">
+      {videos.map((v) => (
+        <a class="vcard" href={v.href}>
+          <span class="vthumb"><img src={v.thumb} alt="" width="1280" height="720" loading="lazy"><span class="vlen">{v.length}</span><span class="vplay" aria-hidden="true">▶</span></span>
+          <strong>{v.title}</strong>
+          <span>{v.blurb}</span>
+        </a>
+      ))}
+    </div>
+  </main>
+</Base>
+
+<style>
+  .watch-list { max-width: 1040px; margin: 0 auto; padding-top: 24px; }
+  .watch-list h1 { font-size: clamp(1.8rem, 4vw, 2.6rem) !important; font-weight: 800 !important; color: #383E42; margin: 0 0 6px; }
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+  .vcard { display: grid; gap: 6px; text-decoration: none; color: inherit; }
+  .vcard strong { font-size: 1.1rem; }
+  .vcard > span:last-child { color: #5D666C; }
+  .vthumb { position: relative; display: block; border-radius: 10px; overflow: hidden; background: #000; }
+  .vthumb img { display: block; width: 100%; height: auto; }
+  .vlen { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.75); color: #fff; font-size: .85rem; padding: 2px 6px; border-radius: 4px; }
+  .vplay { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: #E30613; color: #fff; display: grid; place-items: center; font-size: 26px; padding-left: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  .vcard:hover .vplay { transform: scale(1.08); }
+</style>
