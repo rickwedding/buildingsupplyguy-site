@@ -1,0 +1,275 @@
+---
+// Contractor CRM. Same sign-in as the directory's approval screen (DIRECTORY_ADMIN_EMAILS in wrangler.jsonc).
+// Data and sending: worker/crm.js.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Contractor CRM | Building Supply Guy" noindex>
+  <main class="dir-admin crm">
+    <div class="dir-admin-top">
+      <h1>Contractor CRM</h1>
+      <div id="crm-user"></div>
+    </div>
+    <div id="crm-alerts" role="status"></div>
+    <div id="crm-root"><div class="dir-skel" style="height:220px"></div></div>
+  </main>
+  <dialog id="crm-dialog" class="crm-dialog"></dialog>
+</Base>
+
+<style is:global>
+  .crm{color:#1f2124}
+  .crm-intro{color:#5d666c;font-size:15px;margin:0 0 16px;max-width:760px}
+  .crm input[type=text],.crm input[type=search],.crm select,.crm textarea,.crm-dialog select,.crm-dialog textarea{font:16px/1.4 Arial,Helvetica,sans-serif;color:#1f2124;background:#fff;border:1.5px solid #b9c0c5;border-radius:4px;padding:10px 12px;width:100%;min-width:0;height:auto}
+  .crm :is(input,select,textarea):focus-visible,.crm-dialog :is(select,textarea):focus-visible{outline:3px solid rgba(39,83,188,.35);outline-offset:1px}
+  .crm-filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;margin:0 0 14px}
+  .crm-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;min-height:46px}
+  .crm-bar p{margin:0;font-size:15px;color:#5d666c;flex:1 1 200px}
+  .crm-table{width:100%;border-collapse:collapse;font:15px/1.45 Arial,Helvetica,sans-serif}
+  .crm-table th{text-align:left;font-size:13px;color:#5d666c;padding:8px 10px;border-bottom:2px solid #e3e6e8;white-space:nowrap}
+  .crm-table td{padding:12px 10px;border-bottom:1px solid #e3e6e8;vertical-align:top;overflow-wrap:anywhere}
+  .crm-table tbody tr:hover{background:#f6f7f8}
+  .crm-table input[type=checkbox]{width:20px;height:20px;accent-color:#383e42;margin:0;cursor:pointer}
+  .crm-table .pick{width:40px}
+  .crm-table .who{min-width:190px}.crm-table .who small{white-space:nowrap}
+  .crm-table small{display:block;color:#5d666c;font-size:14px}
+  .crm-link{background:none;border:0;padding:0;font:700 16px/1.35 Arial,Helvetica,sans-serif;color:#2753bc;cursor:pointer;text-align:left}
+  .crm-link:hover{text-decoration:underline}
+  .crm-tag{display:inline-block;border-radius:3px;padding:3px 8px;font:700 13px/1.3 Arial,Helvetica,sans-serif;background:#eef0f2;color:#383e42;margin:0 4px 4px 0;white-space:nowrap}
+  .crm-tag.interested{background:#e4f3ea;color:#1f6b40}.crm-tag.contacted{background:#e8eefb;color:#1d3f86}.crm-tag.no{background:#fff3d6;color:#6d5000}
+  .crm-write{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+  .crm-write label,.crm-dialog label{display:block;font:700 15px/1.4 Arial,Helvetica,sans-serif;margin:0 0 16px}
+  .crm-write label :is(input,textarea,select),.crm-dialog label :is(textarea,select){margin-top:6px;font-weight:400}
+  .crm-write textarea{min-height:300px;resize:vertical}
+  .crm-hint{font-size:14px;color:#5d666c;margin:-8px 0 16px}
+  .crm-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .crm-mail{border:1px solid #dde1e4;background:#e9ecee;padding:18px}
+  .crm-mail>div{background:#fff;max-width:560px;margin:auto}
+  .crm-mail .top{background:#383e42;color:#fff;font:700 16px Arial;letter-spacing:2px;padding:16px 22px}
+  .crm-mail .body{padding:22px;font:16px/1.6 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+  .crm-mail .body p{margin:0 0 16px}
+  .crm-mail .foot{border-top:1px solid #dde1e4;padding:14px 22px;font:12px/1.6 Arial;color:#5d666c}
+  .crm-dialog{margin:auto;border:0;border-radius:8px;padding:0;width:min(680px,calc(100vw - 24px));max-height:90dvh;color:#1f2124;font:16px/1.5 Arial,Helvetica,sans-serif}
+  .crm-dialog::backdrop{background:rgba(29,34,37,.7)}
+  .crm-dialog .in{padding:24px 26px}
+  .crm-dialog h2{font:800 26px/1.2 Arial,Helvetica,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
+  .crm-dialog h3{font:700 17px/1.3 Arial,Helvetica,sans-serif;margin:24px 0 8px}
+  .crm-dialog dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;margin:16px 0;overflow-wrap:anywhere}
+  .crm-dialog dt{color:#5d666c}.crm-dialog dd{margin:0}
+  .crm-dialog a{color:#2753bc}
+  .crm-note{border-top:1px solid #e3e6e8;padding:10px 0;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+  .crm-note p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .crm-note small,.crm-soft{color:#5d666c;font-size:14px}
+  .crm .dir-btn,.crm-dialog .dir-btn{min-height:44px}
+  @media(max-width:860px){
+    .crm-filters{grid-template-columns:1fr 1fr}.crm-filters>:first-child{grid-column:1/-1}
+    .crm-write{grid-template-columns:minmax(0,1fr)}
+    .crm-table thead{display:none}
+    .crm-table tr{display:grid;grid-template-columns:36px minmax(0,1fr);border-bottom:1px solid #e3e6e8;padding:12px 0}
+    .crm-table td{border:0;padding:2px 0;grid-column:2}.crm-table td.pick{grid-column:1;grid-row:1/span 5;width:auto;padding-top:4px}
+    .crm-table.plain tr{grid-template-columns:minmax(0,1fr)}.crm-table.plain td{grid-column:1}
+    .crm-dialog dl{grid-template-columns:minmax(0,1fr);gap:2px}.crm-dialog dd{margin-bottom:8px}
+  }
+</style>
+
+<script>
+  import { TRADES } from '../../worker/directory-data.js';
+  type Person = any;
+  const $ = (q: string, el: ParentNode = document) => el.querySelector(q) as any;
+  const root = $('#crm-root'); const alerts = $('#crm-alerts'); const dialog = $('#crm-dialog') as HTMLDialogElement;
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const TRADE: Record<string, string> = Object.fromEntries(TRADES);
+  const STAGES: [string, string][] = [['new', 'New'], ['contacted', 'Contacted'], ['interested', 'Interested'], ['not_now', 'Not now']];
+  const STAGE = Object.fromEntries(STAGES);
+  const LISTING: Record<string, string> = { pending: 'waiting for approval', approved: 'live', rejected: 'declined', hidden: 'hidden' };
+  const WORK: Record<string, string> = { new: 'waiting for approval', approved: 'approved', declined: 'declined' };
+  const OFF: Record<string, string> = { member: 'Joined AI Tool Belt', joined: 'Marked as a member by you', removed: 'Removed by you' };
+  const day = (t: number) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const count = (n: number, w = 'person', ws = 'people') => `${n} ${n === 1 ? w : ws}`;
+
+  let people: Person[] = [];
+  let tab = 'people';
+  const f = { q: '', trade: '', state: '', stage: '', from: '' };
+  const picked = new Set<string>();
+  // The email being written. It's kept in this browser until it's sent.
+  const KEY = 'bsg-crm-draft';
+  let draft = { subject: '', body: 'Hi [first name],\n\n\n\nRick Wedding\nThe Building Supply Guy', to: 'all' };
+  try { draft = { ...draft, ...JSON.parse(localStorage.getItem(KEY) || '{}'), to: 'all' }; } catch {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ subject: draft.subject, body: draft.body })); } catch {} };
+  let sendKey = crypto.randomUUID();
+
+  async function api(method: string, path: string, body?: unknown) {
+    const res = await fetch(`/api/crm/${path}`, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) { const e: any = new Error(d.error || 'Something went wrong. Please try again.'); e.status = res.status; throw e; }
+    return d;
+  }
+  const say = (t: string, kind = 'ok') => { alerts.innerHTML = t ? `<div class="dir-alert ${kind}">${esc(t)}</div>` : ''; if (t) alerts.scrollIntoView({ block: 'nearest' }); };
+
+  const active = () => people.filter((p) => !p.off);
+  const gone = () => people.filter((p) => p.off);
+  const shown = () => active().filter((p) => (!f.q || [p.name, p.business, p.email, p.phone, p.city].join(' ').toLowerCase().includes(f.q.toLowerCase()))
+    && (!f.trade || p.trades.includes(f.trade)) && (!f.state || p.state === f.state) && (!f.stage || p.stage === f.stage) && (!f.from || p.sources.some((s: any) => s.kind === f.from)));
+  const filtered = () => Object.values(f).some(Boolean);
+  const mailTag = (p: Person) => p.mail === 'unsub' ? '<span class="crm-tag no">Unsubscribed</span>' : p.mail === 'ask' ? '<span class="crm-tag no">Ask before emailing</span>' : '';
+  const cameFrom = (p: Person) => p.sources.map((s: any) => s.kind).filter((k: string, i: number, a: string[]) => a.indexOf(k) === i).map((k: string) => k === 'listing' ? 'Find a Pro' : 'Show Us Your Work').join(', ');
+
+  function draw() {
+    const tabs: [string, string, number | null][] = [['people', 'Contractors', active().length], ['write', 'Write an email', null], ['sent', 'Sent', null], ['off', 'Off the list', gone().length]];
+    root.innerHTML = `<div class="dir-tabs" role="tablist">${tabs.map(([k, l, n]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}${n === null ? '' : `<span class="c">${n}</span>`}</button>`).join('')}</div><div id="crm-pane"></div>`;
+    ({ people: drawPeople, write: drawWrite, sent: drawSent, off: drawOff } as any)[tab]();
+  }
+
+  function drawPeople() {
+    const opt = (list: [string, string][], v: string) => list.map(([k, l]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('');
+    const states = [...new Set(active().map((p) => p.state).filter(Boolean))].sort() as string[];
+    const trades = TRADES.filter(([k]) => active().some((p) => p.trades.includes(k))) as [string, string][];
+    $('#crm-pane').innerHTML = `<p class="crm-intro">Everyone who listed their business or sent project photos and isn't in the AI Tool Belt. New people show up here on their own.</p>
+      <div class="crm-filters"><input type="search" id="q" placeholder="Search name, business, city" aria-label="Search" value="${esc(f.q)}">
+        <select data-f="trade" aria-label="Trade">${opt([['', 'All trades'], ...trades], f.trade)}</select>
+        <select data-f="state" aria-label="State">${opt([['', 'All states'], ...states.map((s): [string, string] => [s, s])], f.state)}</select>
+        <select data-f="stage" aria-label="Status">${opt([['', 'Any status'], ...STAGES], f.stage)}</select>
+        <select data-f="from" aria-label="Came from">${opt([['', 'All sources'], ['listing', 'Find a Pro'], ['work', 'Show Us Your Work']], f.from)}</select></div>
+      <div id="crm-list"></div>`;
+    $('#q').addEventListener('input', (e: any) => { f.q = e.target.value.trim(); drawList(); });
+    drawList();
+  }
+  function drawList() {
+    const list = shown(); const on = list.filter((p) => picked.has(p.id)).length;
+    const target = picked.size ? [...picked].length : list.length;
+    $('#crm-list').innerHTML = !active().length ? `<div class="dir-empty"><h3>No contractors yet.</h3><p>They'll appear here when someone lists their business on Find a Pro or sends photos on Show Us Your Work.</p></div>`
+      : `<div class="crm-bar"><p>${picked.size ? `${count(picked.size)} picked` : filtered() ? `${list.length} of ${count(active().length)}` : count(list.length)}</p>
+        ${picked.size ? '<button class="dir-btn" data-act="clear">Clear picks</button>' : ''}
+        ${list.length || picked.size ? `<button class="dir-btn dir-btn-red" data-act="email">Email ${picked.size || filtered() ? `these ${target}` : 'everyone'}</button>` : ''}</div>
+        ${list.length ? `<table class="crm-table"><thead><tr><th class="pick"><input type="checkbox" data-all aria-label="Pick everyone shown"${on === list.length ? ' checked' : ''}></th><th>Contractor</th><th>Contact</th><th>Trades</th><th>Status</th><th>Last emailed</th></tr></thead><tbody>
+        ${list.map((p) => `<tr><td class="pick"><input type="checkbox" data-pick="${p.id}" aria-label="Pick ${esc(p.business || p.email)}"${picked.has(p.id) ? ' checked' : ''}></td>
+          <td><button class="crm-link" data-open="${p.id}">${esc(p.business || p.name || p.email)}</button><small>${esc([p.name, [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</small><small>${esc(cameFrom(p))}, ${day(p.created)}</small></td>
+          <td class="who">${esc(p.email)}${p.phone ? `<small>${esc(p.phone)}</small>` : ''}</td><td>${esc(p.trades.map((t: string) => TRADE[t] || t).join(', '))}</td>
+          <td><span class="crm-tag ${p.stage}">${STAGE[p.stage]}</span>${mailTag(p)}${p.notes ? `<small>${count(p.notes, 'note', 'notes')}</small>` : ''}</td><td>${p.last_email ? day(p.last_email) : 'Not yet'}</td></tr>`).join('')}</tbody></table>`
+        : '<div class="dir-empty"><h3>Nobody matches.</h3><p>Try fewer filters.</p></div>'}`;
+  }
+
+  /* ---- write ---- */
+  const recipients = () => { const to = draft.to === 'picked' ? active().filter((p) => picked.has(p.id)) : active(); return { yes: to.filter((p) => p.mail === 'yes'), no: to.filter((p) => p.mail !== 'yes') }; };
+  function drawWrite() {
+    if (draft.to === 'picked' && !picked.size) draft.to = 'all';
+    const { yes, no } = recipients(); const unsub = no.filter((p) => p.mail === 'unsub').length; const ask = no.length - unsub;
+    $('#crm-pane').innerHTML = `<div class="crm-write"><form id="mail">
+      <label>Send to<select name="to"><option value="all">Everyone in the CRM (${active().length})</option>${picked.size ? `<option value="picked"${draft.to === 'picked' ? ' selected' : ''}>The people you picked (${active().filter((p) => picked.has(p.id)).length})</option>` : ''}</select></label>
+      <p class="crm-hint">${no.length ? `Goes to ${count(yes.length)}. Left out: ${[unsub && `${unsub} unsubscribed`, ask && `${ask} whose form said we wouldn't add them to a list`].filter(Boolean).join(', ')}.` : 'AI Tool Belt members are checked again and left out when you press Send.'}</p>
+      <label>Subject<input type="text" name="subject" maxlength="150" value="${esc(draft.subject)}"></label>
+      <label>Message<textarea name="body" maxlength="20000">${esc(draft.body)}</textarea></label>
+      <p class="crm-hint">[first name] becomes each person's first name. Paste a full web address, starting with https://, and it becomes a link.</p>
+      <div class="crm-acts"><button class="dir-btn dir-btn-red" type="submit"${yes.length ? '' : ' disabled'}>Send to ${count(yes.length)}</button><button class="dir-btn" type="button" data-act="test">Send me a test</button></div></form>
+      <div><p class="crm-hint" style="margin:0 0 8px" id="pv-sub"></p><div class="crm-mail"><div><div class="top">BUILDING SUPPLY GUY</div><div class="body" id="pv"></div><div class="foot">You're getting this because you listed your business or sent project photos to Building Supply Guy.<br>Your mailing address<br><u>Unsubscribe</u></div></div></div></div></div>`;
+    const form = $('#mail'); preview();
+    form.addEventListener('input', () => { draft.subject = form.elements.subject.value; draft.body = form.elements.body.value; keep(); preview(); });
+    form.elements.to.addEventListener('change', () => { draft.to = form.elements.to.value; drawWrite(); });
+    form.addEventListener('submit', (e: Event) => { e.preventDefault(); send(form); });
+  }
+  function preview() {
+    const p = recipients().yes[0]; const word = String(p?.name || '').trim().split(/\s+/)[0]; const first = /^\p{L}[\p{L}'’-]{1,29}\.?$/u.test(word) ? word : 'there';
+    const fill = (s: string) => esc(s.replace(/\[first name\]/gi, first)).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]]/g, (u) => `<u>${u}</u>`);
+    $('#pv-sub').innerHTML = `<b>Subject:</b> ${fill(draft.subject) || 'none yet'}`;
+    $('#pv').innerHTML = draft.body.split(/\n{2,}/).filter((b) => b.trim()).map((b) => `<p>${fill(b.trim()).replace(/\n/g, '<br>')}</p>`).join('');
+  }
+  async function send(form: any) {
+    const { yes } = recipients(); if (!draft.subject.trim() || !draft.body.trim()) { say('Add a subject and a message first.', 'err'); return; }
+    if (!confirm(`Send "${draft.subject.trim()}" to ${count(yes.length)}? You can't take it back once it goes.`)) return;
+    const btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const r = await api('POST', 'emails', { key: sendKey, subject: draft.subject, body: draft.body, ids: yes.map((p) => p.id) });
+      sendKey = crypto.randomUUID(); draft = { subject: '', body: 'Hi [first name],\n\n\n\nRick Wedding\nThe Building Supply Guy', to: 'all' }; try { localStorage.removeItem(KEY); } catch {}
+      picked.clear(); tab = 'sent'; await load(); report(r);
+    } catch (e: any) { say(e instanceof TypeError ? "The connection dropped. Look under Sent before trying again, because it may have gone out." : e.message, 'err'); btn.disabled = false; btn.textContent = `Send to ${count(yes.length)}`; }
+  }
+  const report = (r: any) => say(r.problem ? `Sent to ${count(r.sent)}. ${count(r.left)} didn't get it: ${r.problem}. Use "Send to the rest" below to try again.` : `Sent to ${count(r.sent)}.${r.skipped ? ` Left out ${count(r.skipped)} who joined the AI Tool Belt, unsubscribed or came off the list.` : ''}`, r.problem ? 'err' : 'ok');
+
+  /* ---- sent and off the list ---- */
+  async function drawSent() {
+    const pane = $('#crm-pane'); pane.innerHTML = '<div class="dir-skel" style="height:120px"></div>';
+    try {
+      const { emails } = await api('GET', 'emails'); if (tab !== 'sent') return;
+      pane.innerHTML = emails.length ? `<table class="crm-table plain"><thead><tr><th>Subject</th><th>Date</th><th>Sent to</th><th></th></tr></thead><tbody>${emails.map((m: any) => { const left = m.total - (m.sent || 0); return `<tr><td><button class="crm-link" data-mail="${esc(m.id)}">${esc(m.subject)}</button></td><td>${day(m.created)}</td><td>${count(m.sent || 0)}${left ? `<small>${left} didn't go</small>` : ''}</td><td>${left ? `<button class="dir-btn" data-retry="${esc(m.id)}">Send to the rest</button>` : ''}</td></tr>`; }).join('')}</tbody></table>`
+        : '<div class="dir-empty"><h3>No emails sent yet.</h3></div>';
+    } catch (e: any) { pane.innerHTML = `<div class="dir-alert err">${esc(e.message)}</div>`; }
+  }
+  function drawOff() {
+    const list = gone();
+    $('#crm-pane').innerHTML = `<p class="crm-intro">AI Tool Belt members come off the list on their own and don't get these emails. If someone cancels, they go back on the list with their notes.</p>
+      ${list.length ? `<table class="crm-table plain"><thead><tr><th>Contractor</th><th>Email</th><th>Why</th><th></th></tr></thead><tbody>${list.map((p) => `<tr><td><button class="crm-link" data-open="${p.id}">${esc(p.business || p.name || p.email)}</button><small>${esc(p.name)}</small></td><td>${esc(p.email)}</td><td>${OFF[p.off]}</td><td>${p.off === 'member' ? '' : `<button class="dir-btn" data-off="" data-id="${p.id}">Put back</button>`}</td></tr>`).join('')}</tbody></table>` : '<div class="dir-empty"><h3>Nobody here.</h3></div>'}`;
+  }
+
+  /* ---- one person ---- */
+  async function open(id: string) {
+    const p = people.find((x) => x.id === id); if (!p) return;
+    const link = (u: string, t = u) => /^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>` : esc(u);
+    const rows: [string, string][] = [['Email', `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`], ['Phone', p.phone && `<a href="tel:${esc(p.phone.replace(/[^\d+]/g, ''))}">${esc(p.phone)}</a>`], ['Location', esc([p.city, p.state].filter(Boolean).join(', '))],
+      ['Trades', esc(p.trades.map((t: string) => TRADE[t] || t).join(', '))], ['Website', p.website && link(p.website)], ['Instagram', p.instagram && link(/^https?:/.test(p.instagram) ? p.instagram : `https://www.instagram.com/${p.instagram}`)], ['Facebook', p.facebook && link(p.facebook)],
+      ['Came from', p.sources.map((s: any) => `${s.kind === 'listing' ? `Find a Pro listing, ${LISTING[s.status] || s.status}` : `Show Us Your Work, ${WORK[s.status] || s.status}`} (${day(s.created)})${s.url ? ` <a href="${esc(s.url)}" target="_blank">See it</a>` : ''}`).join('<br>')]];
+    const d = await api('GET', `people/${id}`).catch((e: any) => { say(e.message, 'err'); return null; }); if (!d) return;
+    dialog.innerHTML = `<div class="in" data-id="${p.id}"><h2>${esc(p.business || p.email)}</h2><p class="crm-soft" style="margin:0">${esc(p.name)}</p>
+      ${p.off ? `<p style="margin:12px 0 0"><span class="crm-tag no">${OFF[p.off]}</span></p>` : ''}
+      <dl>${rows.filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      <label>Status<select id="stage">${STAGES.map(([k, l]) => `<option value="${k}"${k === p.stage ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      ${p.mail === 'unsub' ? '<div class="dir-alert info">They unsubscribed, so group emails skip them.</div>' : p.mail === 'ask' ? `<div class="dir-alert info">When they sent their photos, the form said we wouldn't add them to a list, so group emails skip them. If they tell you it's fine, turn emails on.<br><button class="dir-btn" style="margin-top:10px" data-ok>They said it's okay</button></div>` : ''}
+      <h3>Notes</h3><form id="note"><textarea name="body" rows="3" maxlength="4000" aria-label="New note" placeholder="Called Tuesday, wants to talk after the busy season"></textarea><button class="dir-btn" style="margin:8px 0 12px">Add note</button></form>
+      ${d.notes.map((n: any) => `<div class="crm-note"><div><p>${esc(n.body)}</p><small>${day(n.created)}</small></div><button class="crm-link" style="font-size:14px" data-note="${n.id}">Delete</button></div>`).join('')}
+      ${d.emails.length ? `<h3>Emails sent</h3>${d.emails.map((m: any) => `<div class="crm-note"><p>${esc(m.subject)}</p><small>${day(m.sent)}</small></div>`).join('')}` : ''}
+      <p id="crm-err" class="dir-status" data-state="error" role="alert"></p>
+      <div class="crm-acts" style="margin-top:22px">${!p.off ? `<button class="dir-btn" data-off="joined" data-id="${p.id}">They joined AI Tool Belt</button><button class="dir-btn" data-off="removed" data-id="${p.id}">Remove from CRM</button>` : p.off !== 'member' ? `<button class="dir-btn" data-off="" data-id="${p.id}">Put back on the list</button>` : ''}<button class="dir-btn dir-btn-dark" style="margin-left:auto" data-close>Close</button></div></div>`;
+    if (!dialog.open) dialog.showModal();
+    const go = async (fn: () => Promise<unknown>, again = true) => { try { await fn(); await load(true); if (again) open(id); } catch (e: any) { $('#crm-err').textContent = e.message; } };
+    $('#stage').addEventListener('change', (e: any) => go(() => api('POST', `people/${id}`, { stage: e.target.value }), false));
+    $('#note').addEventListener('submit', (e: any) => { e.preventDefault(); go(() => api('POST', `people/${id}/notes`, { body: e.target.elements.body.value })); });
+    $('[data-ok]', dialog)?.addEventListener('click', () => { if (confirm('Turn on group emails for them? Only do this if they told you it\'s okay.')) go(() => api('POST', `people/${id}`, { mail_ok: true })); });
+    dialog.querySelectorAll('[data-note]').forEach((b: any) => b.addEventListener('click', () => { if (confirm('Delete this note?')) go(() => api('DELETE', `notes/${b.dataset.note}`)); }));
+  }
+  async function setOff(id: string, off: string) {
+    if (off === 'removed' && !confirm('Take them off the CRM? Group emails will skip them. You can put them back from Off the list.')) return;
+    try { await api('POST', `people/${id}`, { off }); picked.delete(id); dialog.close(); await load(); } catch (e: any) { say(e.message, 'err'); dialog.close(); }
+  }
+  dialog.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t === dialog || t.closest('[data-close]')) dialog.close(); const b = t.closest<HTMLElement>('[data-off]'); if (b) setOff(b.dataset.id!, b.dataset.off!); });
+
+  root.addEventListener('change', (e: any) => {
+    const t = e.target;
+    if (t.dataset.f) { (f as any)[t.dataset.f] = t.value; drawList(); }
+    if (t.dataset.pick) { t.checked ? picked.add(t.dataset.pick) : picked.delete(t.dataset.pick); drawList(); $(`[data-pick="${t.dataset.pick}"]`)?.focus(); }
+    if ('all' in t.dataset) { shown().forEach((p) => t.checked ? picked.add(p.id) : picked.delete(p.id)); drawList(); }
+  });
+  root.addEventListener('click', async (e: any) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.tab) { tab = d.tab; say(''); draw(); }
+    else if (d.open) open(d.open);
+    else if ('off' in d) setOff(d.id, d.off);
+    else if (d.act === 'clear') { picked.clear(); drawList(); }
+    else if (d.act === 'email') { if (!picked.size && filtered()) shown().forEach((p) => picked.add(p.id)); draft.to = picked.size ? 'picked' : 'all'; tab = 'write'; say(''); draw(); }
+    else if (d.act === 'test') { b.disabled = true; try { const r = await api('POST', 'emails/test', { subject: draft.subject, body: draft.body }); say(`Test sent to ${r.to}.`); } catch (x: any) { say(x.message, 'err'); } b.disabled = false; }
+    else if (d.retry) { if (!confirm('Send this email to the people who didn\'t get it?')) return; b.disabled = true; try { const r = await api('POST', `emails/${d.retry}/retry`); await load(); report(r); } catch (x: any) { say(x.message, 'err'); b.disabled = false; } }
+    else if (d.mail) {
+      try {
+        const m = await api('GET', `emails/${d.mail}`); const who = (id: string) => people.find((p) => p.id === id)?.business || '';
+        dialog.innerHTML = `<div class="in"><h2>${esc(m.email.subject)}</h2><p class="crm-soft">${day(m.email.created)}</p><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.email.body)}</p><h3>Who got it</h3>${m.people.map((p: any) => `<div class="crm-note"><p>${esc(who(p.person_id) || p.email)}<br><span class="crm-soft">${esc(p.email)}</span></p><small>${p.status === 'sent' ? day(p.sent) : "Didn't go"}</small></div>`).join('')}<div class="crm-acts" style="margin-top:18px"><button class="dir-btn dir-btn-dark" data-close>Close</button></div></div>`;
+        dialog.showModal();
+      } catch (x: any) { say(x.message, 'err'); }
+    }
+  });
+
+  function signIn() {
+    root.innerHTML = `<div class="dir-sec" style="max-width:560px"><p style="margin:0 0 14px">Sign in with your admin email. You'll get a link that brings you back here.</p>
+      <form id="login" style="display:flex;gap:10px;flex-wrap:wrap"><input name="email" type="email" required aria-label="Email" autocomplete="email" style="flex:1 1 240px;font:16px Arial;border:1.5px solid #b9c0c5;border-radius:4px;padding:11px"><button class="dir-btn dir-btn-red">Email me a link</button></form><p class="dir-status" id="st" role="status"></p></div>`;
+    $('#login').addEventListener('submit', async (e: any) => {
+      e.preventDefault(); const st = $('#st');
+      const r = await fetch('/api/directory/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: e.target.elements.email.value, admin: true, next: 'crm' }) }).catch(() => null);
+      const d = await r?.json().catch(() => ({})); st.textContent = r?.ok ? 'If that\'s an admin email, a sign-in link is on its way.' : d?.error || 'That didn\'t go through. Please try again.';
+    });
+  }
+  async function load(quiet = false) {
+    try {
+      const d = await api('GET', 'people'); people = d.people;
+      for (const id of picked) if (!active().some((p) => p.id === id)) picked.delete(id);
+      $('#crm-user').innerHTML = '<a class="dir-btn" href="/directory/admin">Review listings</a>';
+      if (!quiet || tab !== 'write') draw();
+      if (d.problems.length) say(d.problems.join(' '), 'err');
+    } catch (e: any) { if (e.status === 401) signIn(); else root.innerHTML = `<div class="dir-alert err">${esc(e.message)}</div>`; }
+  }
+  load();
+</script>

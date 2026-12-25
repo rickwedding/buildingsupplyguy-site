@@ -46,14 +46,14 @@ export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '
 const clean = (v, n) => String(v ?? '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, n);
 const oneLine = (v, n) => clean(v, n).replace(/\s+/g, ' ');
 
-class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
-const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
+export class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
+export const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers },
 });
 
 /* ---------------- database ---------------- */
 let schemaReady = false;
-async function ensureSchema(env) {
+export async function ensureSchema(env) {
   if (schemaReady) return;
   if (!env.DB) throw new HttpError(503, 'The directory database is not connected yet.');
   await env.DB.batch([
@@ -192,7 +192,7 @@ function publicView(env, row, photos) {
 }
 
 /* ---------------- auth (magic links, no passwords) ---------------- */
-const admins = (env) => String(env.DIRECTORY_ADMIN_EMAILS || 'rick@buildingsupplyguy.com').toLowerCase().split(/[,\s]+/).filter(Boolean);
+export const admins = (env) => String(env.DIRECTORY_ADMIN_EMAILS || 'rick@buildingsupplyguy.com').toLowerCase().split(/[,\s]+/).filter(Boolean);
 const COOKIE = 'bsg_dir';
 
 async function currentUser(request, env) {
@@ -468,7 +468,7 @@ async function login(request, env, ctx, url) {
   await limit(env, `login:${email}`, 5, 3600000);
   const isAdmin = admins(env).includes(email);
   if (b.admin && isAdmin) {
-    await sendLoginLink(env, ctx, url.origin, email, 'admin', '/directory/admin');
+    await sendLoginLink(env, ctx, url.origin, email, 'admin', b.next === 'crm' ? '/crm' : '/directory/admin');
   } else {
     const has = await env.DB.prepare(`SELECT id FROM dir_listings WHERE owner_email=? LIMIT 1`).bind(email).first();
     if (has || isAdmin) await sendLoginLink(env, ctx, url.origin, email, isAdmin ? 'admin' : 'owner', '/directory/manage');
@@ -510,7 +510,7 @@ async function logout(request, env) {
 }
 
 /* ---------------- admin ---------------- */
-async function requireAdmin(request, env) {
+export async function requireAdmin(request, env) {
   const u = await currentUser(request, env);
   if (!u?.admin) throw new HttpError(401, 'Admins only. Please sign in.');
   return u;

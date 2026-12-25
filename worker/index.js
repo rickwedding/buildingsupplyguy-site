@@ -14,6 +14,8 @@
 
 import { PROJECTS, TIMELINES, QUESTIONS } from './projects.js';
 import { handleDirectory } from './directory.js';
+import { handleCrm } from './crm.js';
+import { SITE, ADDRESS, C, F, escapeHtml, para, layout } from './mail-layout.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -44,10 +46,6 @@ async function unsubscribeToken(env, email) {
 async function unsubscribeUrl(env, origin, email) {
   const t = await unsubscribeToken(env, email);
   return `${origin}/unsubscribe?e=${encodeURIComponent(email)}&t=${t}`;
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function page(title, body) {
@@ -92,21 +90,12 @@ async function unsubscribe(request, env) {
 <p><a href="/">Never mind, take me to the site</a></p>`);
 }
 
-const SITE = 'https://buildingsupplyguy.com';
-const ADDRESS = 'Building Supply Guy · 2621 Autumn Harvest Dr, Loveland, OH 45140';
-const C = { dark: '#383E42', red: '#FA121A', gray: '#5D666C', light: '#F4F5F6', line: '#DDE1E4', text: '#1f2124' };
-const F = 'font-family:Arial,Helvetica,sans-serif';
-
 const track = (path, campaign) =>
   `${SITE}${path.split('#')[0]}${path.includes('?') ? '&' : '?'}utm_source=newsletter&utm_medium=email&utm_campaign=${campaign}${path.includes('#') ? '#' + path.split('#')[1] : ''}`;
 
 function button(href, label) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 20px"><tr><td style="background:${C.red};border-radius:3px">
 <a href="${href}" style="display:inline-block;padding:13px 22px;${F};font-size:16px;font-weight:700;color:#fff;text-decoration:none">${escapeHtml(label)}</a></td></tr></table>`;
-}
-
-function para(html) {
-  return `<p style="margin:0 0 16px;${F};font-size:16px;line-height:1.6;color:${C.text}">${html}</p>`;
 }
 
 function box(kicker, inner) {
@@ -130,18 +119,6 @@ function rows(list) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${list.map(([a, b]) => `<tr>
 <td valign="top" style="padding:8px 12px 8px 0;border-bottom:1px solid ${C.line};${F};font-size:15px;font-weight:700;color:${C.dark};width:30%">${escapeHtml(a)}</td>
 <td valign="top" style="padding:8px 0;border-bottom:1px solid ${C.line};${F};font-size:15px;line-height:1.5;color:${C.text}">${escapeHtml(b)}</td></tr>`).join('')}</table>`;
-}
-
-function layout(preheader, body, footerNote, unsubUrl) {
-  return `<!doctype html><html><body style="margin:0;padding:0;background:#E9ECEE">
-<div style="display:none;max-height:0;overflow:hidden">${escapeHtml(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E9ECEE"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff">
-<tr><td style="background:${C.dark};padding:18px 28px"><a href="${SITE}" style="${F};font-size:18px;font-weight:700;letter-spacing:2px;color:#fff;text-decoration:none">BUILDING SUPPLY GUY</a></td></tr>
-<tr><td style="padding:28px 28px 8px">${body}</td></tr>
-<tr><td style="padding:18px 28px 26px;border-top:1px solid ${C.line};${F};font-size:12px;line-height:1.6;color:${C.gray}">
-${escapeHtml(footerNote)}<br>${escapeHtml(ADDRESS)}${unsubUrl ? `<br><a href="${unsubUrl}" style="color:${C.gray}">Unsubscribe</a>` : ''}</td></tr>
-</table></td></tr></table></body></html>`;
 }
 
 const signoff = () => para(`Rick Wedding<br>The Building Supply Guy<br><em>The Trusted Voice in Outdoor Living</em><br><a href="${SITE}" style="color:${C.text}">buildingsupplyguy.com</a>`);
@@ -364,6 +341,9 @@ export default {
     // Find a Pro directory (worker/directory.js): its API, listing pages, photos and the sitemap.
     const dir = await handleDirectory(request, env, ctx);
     if (dir) return dir;
+    // Contractor CRM (worker/crm.js): its API and the contractor unsubscribe page.
+    const crm = await handleCrm(request, env, page);
+    if (crm) return crm;
     if (url.pathname === '/api/subscribe') {
       if (request.method !== 'POST') return json({ ok: false, message: 'Method not allowed' }, 405);
       return subscribe(request, env, ctx);
