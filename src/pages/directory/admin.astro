@@ -102,7 +102,7 @@ import Base from '../../layouts/Base.astro';
       root.innerHTML = `${d.video_ready ? '' : '<div class="dir-alert info">Video uploads are off until the bunny.net key (BUNNY_STREAM_API_KEY) is added to this site in Cloudflare. Listings still work without video.</div>'}
         <div class="dir-tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}<span class="c">${c[k] || 0}</span></button>`).join('')}</div>
         ${d.listings.length ? d.listings.map(card).join('') : `<div class="dir-empty"><h3>Nothing here.</h3><p>${tab === 'pending' ? "No new listings waiting. You'll get an email when one comes in." : ''}</p></div>`}`;
-      userBox.innerHTML = `<a class="dir-btn" href="/crm">Contractor CRM</a> <a class="dir-btn" href="/directory" target="_blank">Open directory</a>`;
+      userBox.innerHTML = `<a class="dir-btn" href="/dashboard">Dashboard</a> <a class="dir-btn" href="/crm">Contractor CRM</a> <a class="dir-btn" href="/directory" target="_blank">Open directory</a>`;
     } catch (e: any) {
       if (e.status === 401) signIn(); else root.innerHTML = `<div class="dir-alert err">${esc(e.message)}</div>`;
     }

@@ -162,6 +162,14 @@ async function everyone(env) {
   });
 }
 
+// For the dashboard: how many are on the list, and how many arrived this week.
+export async function crmSummary(env) {
+  await schema(env);
+  await sync(env);
+  const on = (await everyone(env)).filter((p) => !p.off);
+  return { people: on.length, fresh: on.filter((p) => p.created > now() - 7 * 86400000).length };
+}
+
 /* ---------------- emails ---------------- */
 const firstName = (n) => (/^\p{L}[\p{L}'’-]{1,29}\.?$/u.test(String(n || '').trim().split(/\s+/)[0]) ? String(n).trim().split(/\s+/)[0] : 'there');
 const fill = (s, p) => s.replace(/\[first name\]/gi, firstName(p.name));

@@ -266,7 +266,7 @@ import Base from '../layouts/Base.astro';
     try {
       const d = await api('GET', 'people'); people = d.people;
       for (const id of picked) if (!active().some((p) => p.id === id)) picked.delete(id);
-      $('#crm-user').innerHTML = '<a class="dir-btn" href="/directory/admin">Review listings</a>';
+      $('#crm-user').innerHTML = '<a class="dir-btn" href="/dashboard">Dashboard</a> <a class="dir-btn" href="/directory/admin">Review listings</a>';
       if (!quiet || tab !== 'write') draw();
       if (d.problems.length) say(d.problems.join(' '), 'err');
     } catch (e: any) { if (e.status === 401) signIn(); else root.innerHTML = `<div class="dir-alert err">${esc(e.message)}</div>`; }

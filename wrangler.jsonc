@@ -21,7 +21,11 @@
   "services": [
     { "binding": "TOOLBELT", "service": "aitoolbelt-community", "entrypoint": "MemberLookup" },
     // Contractors who sent photos on "Show us your work" (worker social-studio, class CrewContacts), for the CRM.
-    { "binding": "SOCIAL", "service": "social-studio", "entrypoint": "CrewContacts" }
+    { "binding": "SOCIAL", "service": "social-studio", "entrypoint": "CrewContacts" },
+    // Read-only summaries for Rick's dashboard (worker/dashboard.js).
+    { "binding": "SOCIAL_VIEW", "service": "social-studio", "entrypoint": "Overview" },
+    { "binding": "TOOLBELT_VIEW", "service": "aitoolbelt-community", "entrypoint": "Overview" },
+    { "binding": "PODCAST_VIEW", "service": "my-podcast-studio", "entrypoint": "Overview" }
   ],
   // Keep any variables added in the Cloudflare dashboard when deploying.
   "keep_vars": true,

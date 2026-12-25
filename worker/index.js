@@ -15,6 +15,7 @@
 import { PROJECTS, TIMELINES, QUESTIONS } from './projects.js';
 import { handleDirectory } from './directory.js';
 import { handleCrm } from './crm.js';
+import { handleDashboard } from './dashboard.js';
 import { SITE, ADDRESS, C, F, escapeHtml, para, layout } from './mail-layout.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -344,6 +345,9 @@ export default {
     // Contractor CRM (worker/crm.js): its API and the contractor unsubscribe page.
     const crm = await handleCrm(request, env, page);
     if (crm) return crm;
+    // Rick's dashboard (worker/dashboard.js).
+    const dash = await handleDashboard(request, env);
+    if (dash) return dash;
     if (url.pathname === '/api/subscribe') {
       if (request.method !== 'POST') return json({ ok: false, message: 'Method not allowed' }, 405);
       return subscribe(request, env, ctx);

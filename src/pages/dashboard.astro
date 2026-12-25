@@ -1,0 +1,121 @@
+---
+// Rick's dashboard. Same sign-in as /crm. Data: worker/dashboard.js.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Dashboard | Building Supply Guy" noindex>
+  <main class="dir-admin dash">
+    <div class="dir-admin-top"><h1>Dashboard</h1><p id="d-date"></p></div>
+    <div id="d-alert" role="status"></div>
+    <div id="d-root"><div class="dir-skel" style="height:260px"></div></div>
+  </main>
+</Base>
+
+<style is:global>
+  .dash{color:#1f2124;font:16px/1.45 Arial,Helvetica,sans-serif}
+  .dash #d-date{margin:0;color:#5d666c}
+  .dash h2{font:800 22px/1.25 Arial,Helvetica,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+  .dash section{margin:0 0 38px;min-width:0}
+  .dash ul{list-style:none;margin:0;padding:0}
+  .dash small{display:block;color:#5d666c;font-size:14px}
+  .d-need{border:1px solid #dde1e4;border-top:6px solid #e30613;border-radius:4px}
+  .d-need.clear{border-top-color:#2e8b57}
+  .d-need li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;font-size:18px;font-weight:700}
+  .d-need li+li{border-top:1px solid #e3e6e8}
+  .dash .dir-btn{min-height:44px}
+  .d-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .d-tools li{display:flex;flex-direction:column;border:1px solid #dde1e4;border-radius:4px;background:#fff}
+  .d-tools .main{flex:1;display:block;padding:16px 18px;text-decoration:none;color:#1f2124}
+  .d-tools .main:hover{background:#f4f5f6}.d-tools .main:hover b{text-decoration:underline}
+  .d-tools b{display:block;font-size:19px;color:#2753bc;margin:0 0 4px}
+  .d-tools .stat{display:block;margin-top:8px;font-weight:700;font-size:15px}
+  .d-tools .more{display:flex;flex-wrap:wrap;border-top:1px solid #e3e6e8;padding:0 10px}
+  .d-tools .more a{padding:12px 8px;font-size:14px;color:#2753bc}
+  .d-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 44px;align-items:start}
+  .d-row{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #e3e6e8;text-decoration:none;color:#1f2124}
+  a.d-row:hover b{text-decoration:underline}
+  .d-row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+  .d-row img,.d-row .nopic{width:52px;height:65px;object-fit:cover;border-radius:3px;background:#e9ecee;flex:none}
+  .d-tag{flex:none;border-radius:3px;padding:4px 8px;font-size:13px;font-weight:700;background:#e4f3ea;color:#1f6b40}
+  .d-tag.wait{background:#fff3d6;color:#6d5000}
+  .d-todo{align-items:flex-start}
+  .d-todo label{flex:1;display:flex;gap:12px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+  .d-todo input{width:22px;height:22px;accent-color:#383e42;flex:none;margin:0}
+  .d-todo.done span{color:#5d666c;text-decoration:line-through}
+  .d-todo .late{color:#9b0a12;font-weight:700}
+  .d-x{background:none;border:0;color:#5d666c;font:14px Arial;padding:4px;cursor:pointer;text-decoration:underline}
+  .d-add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:14px}
+  .d-add input{font:16px Arial,Helvetica,sans-serif;border:1.5px solid #b9c0c5;border-radius:4px;padding:9px 11px;min-width:0;background:#fff;color:#1f2124}
+  .d-share li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e3e6e8;padding:6px 0}
+  .d-share a{color:#2753bc}
+  .d-empty{color:#5d666c;margin:0}
+  .dash :is(a,button,input):focus-visible{outline:3px solid #2753bc;outline-offset:2px}
+  @media(max-width:1000px){.d-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:760px){.d-cols{grid-template-columns:minmax(0,1fr)}.d-need li{flex-wrap:wrap;padding:14px 16px}}
+  @media(max-width:480px){.d-tools{grid-template-columns:minmax(0,1fr)}.d-add{grid-template-columns:minmax(0,1fr) auto}.d-add [name=text]{grid-column:1/-1}}
+</style>
+
+<script>
+  const $ = (q: string) => document.querySelector(q) as any;
+  const root = $('#d-root');
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const TZ = { timeZone: 'America/New_York' };
+  const ymd = (t: number) => new Date(t).toLocaleDateString('en-CA', TZ);
+  const when = (t: number) => {
+    const d = ymd(t); const day = d === ymd(Date.now()) ? 'Today' : d === ymd(Date.now() + 864e5) ? 'Tomorrow' : new Date(t).toLocaleDateString('en-US', { ...TZ, weekday: 'short', month: 'short', day: 'numeric' });
+    return `${day}, ${new Date(t).toLocaleTimeString('en-US', { ...TZ, hour: 'numeric', minute: '2-digit' })}`;
+  };
+  const dueText = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const out = (u: string) => u.startsWith('/') ? `href="${esc(u)}"` : `href="${esc(u)}" target="_blank" rel="noopener"`;
+  const STATUS: Record<string, string> = { review: 'Needs your OK', scheduled: 'Approved', publishing: 'Going out now' };
+
+  async function api(method: string, path = '', body?: unknown) {
+    const res = await fetch(`/api/dashboard${path}`, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) { const e: any = new Error(d.error || 'Something went wrong. Please try again.'); e.status = res.status; throw e; }
+    return d;
+  }
+  const say = (t: string) => { $('#d-alert').innerHTML = t ? `<div class="dir-alert err">${esc(t)}</div>` : ''; };
+
+  function draw(d: any) {
+    const today = ymd(Date.now());
+    const post = (p: any, tag: string) => `<li><a class="d-row" ${out(p.url)}>${p.pic ? `<img src="${esc(p.pic)}" alt="" loading="lazy">` : '<span class="nopic"></span>'}<div><b>${esc(p.title)}</b><small>${when(p.at)}</small></div>${tag}</a></li>`;
+    root.innerHTML = `
+      <section><h2>Needs you</h2><ul class="d-need${d.needs.length ? '' : ' clear'}">${d.needs.map((x: any) => `<li><span>${esc(x.text)}</span><a class="dir-btn dir-btn-red" ${out(x.url)}>${esc(x.button)}</a></li>`).join('') || '<li>Nothing is waiting on you.</li>'}</ul></section>
+      <section><h2>Your tools</h2><ul class="d-tools">${d.tools.map((t: any) => `<li><a class="main" ${out(t.url)}><b>${esc(t.name)}</b>${esc(t.what)}${t.stat ? `<span class="stat">${esc(t.stat)}</span>` : ''}</a>${t.more ? `<div class="more">${t.more.map(([l, u]: string[]) => `<a ${out(u)}>${esc(l)}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></section>
+      <div class="d-cols"><div>
+        <section><h2>Social posts</h2>${!d.posts ? '<p class="d-empty">BSG Social didn\'t answer just now.</p>' : `<ul>${d.posts.next.map((p: any) => post(p, `<span class="d-tag${p.status === 'review' ? ' wait' : ''}">${STATUS[p.status] || ''}</span>`)).join('') || '<li class="d-empty">No posts are planned.</li>'}</ul>
+          ${d.posts.last.length ? `<h2 style="margin-top:26px;font-size:18px">Already posted</h2><ul>${d.posts.last.map((p: any) => post(p, '')).join('')}</ul>` : ''}`}</section>
+      </div><div>
+        <section><h2>Coming up</h2><ul>${d.coming.map((c: any) => `<li><a class="d-row" ${out(c.url)}><div><b>${esc(c.title)}</b><small>${when(c.at)}</small><small>${esc(c.note)}</small></div></a></li>`).join('') || '<li class="d-empty">No calls, webinars or episodes are scheduled.</li>'}</ul></section>
+        <section><h2>Reminders</h2><ul>${d.todos.map((t: any) => `<li class="d-row d-todo${t.done ? ' done' : ''}"><label><input type="checkbox" data-done="${t.id}"${t.done ? ' checked' : ''}><span>${esc(t.text)}${t.due ? `<small class="${!t.done && t.due < today ? 'late' : ''}">${!t.done && t.due < today ? 'Was due' : 'Due'} ${dueText(t.due)}</small>` : ''}</span></label><button class="d-x" data-del="${t.id}" aria-label="Delete reminder: ${esc(t.text)}">Delete</button></li>`).join('') || '<li class="d-empty">No reminders.</li>'}</ul>
+          <form class="d-add" id="d-add"><input name="text" maxlength="300" required placeholder="Add a reminder" aria-label="Reminder"><input name="due" type="date" aria-label="Due date, optional"><button class="dir-btn">Add</button></form></section>
+        <section><h2>Links to share</h2><ul class="d-share">${d.share.map(([l, u]: string[]) => `<li><a ${out(u)}>${esc(l)}</a><button class="dir-btn" data-copy="${esc(u)}" aria-label="Copy link: ${esc(l)}">Copy</button></li>`).join('')}</ul></section>
+      </div></div>`;
+    say(d.missing.length ? `Couldn't reach ${d.missing.join(', ')} just now, so that part may be missing. Everything else is current.` : '');
+  }
+
+  function signIn() {
+    root.innerHTML = `<div class="dir-sec" style="max-width:560px"><p style="margin:0 0 14px">Sign in with your admin email. You'll get a link that brings you back here.</p>
+      <form id="login" style="display:flex;gap:10px;flex-wrap:wrap"><input name="email" type="email" required aria-label="Email" autocomplete="email" style="flex:1 1 240px;font:16px Arial;border:1.5px solid #b9c0c5;border-radius:4px;padding:11px"><button class="dir-btn dir-btn-red">Email me a link</button></form><p class="dir-status" id="st" role="status"></p></div>`;
+    $('#login').addEventListener('submit', async (e: any) => {
+      e.preventDefault();
+      const r = await fetch('/api/directory/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: e.target.elements.email.value, admin: true, next: 'dashboard' }) }).catch(() => null);
+      const d = await r?.json().catch(() => ({})); $('#st').textContent = r?.ok ? 'If that\'s an admin email, a sign-in link is on its way.' : d?.error || 'That didn\'t go through. Please try again.';
+    });
+  }
+  async function load() {
+    try { draw(await api('GET')); $('#d-date').textContent = new Date().toLocaleDateString('en-US', { ...TZ, weekday: 'long', month: 'long', day: 'numeric' }); }
+    catch (e: any) { if (e.status === 401) signIn(); else say(e.message); }
+  }
+  const act = async (fn: () => Promise<unknown>) => { try { await fn(); await load(); } catch (e: any) { say(e.message); } };
+  root.addEventListener('submit', (e: any) => { if (e.target.id !== 'd-add') return; e.preventDefault(); const f = e.target.elements; act(() => api('POST', '/todos', { text: f.text.value, due: f.due.value })); });
+  root.addEventListener('change', (e: any) => { const id = e.target.dataset.done; if (id) act(() => api('POST', `/todos/${id}`, { done: e.target.checked })); });
+  root.addEventListener('click', async (e: any) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.del) act(() => api('DELETE', `/todos/${b.dataset.del}`));
+    if (b.dataset.copy) { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Couldn\'t copy'; } setTimeout(() => { b.textContent = 'Copy'; }, 1800); }
+  });
+  // Coming back from one of the tools shows the latest numbers, unless a reminder is being typed.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#d-add') && !$('#d-add').elements.text.value) load(); });
+  load();
+</script>

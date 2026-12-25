@@ -468,7 +468,7 @@ async function login(request, env, ctx, url) {
   await limit(env, `login:${email}`, 5, 3600000);
   const isAdmin = admins(env).includes(email);
   if (b.admin && isAdmin) {
-    await sendLoginLink(env, ctx, url.origin, email, 'admin', b.next === 'crm' ? '/crm' : '/directory/admin');
+    await sendLoginLink(env, ctx, url.origin, email, 'admin', { crm: '/crm', dashboard: '/dashboard' }[b.next] || '/directory/admin');
   } else {
     const has = await env.DB.prepare(`SELECT id FROM dir_listings WHERE owner_email=? LIMIT 1`).bind(email).first();
     if (has || isAdmin) await sendLoginLink(env, ctx, url.origin, email, isAdmin ? 'admin' : 'owner', '/directory/manage');
